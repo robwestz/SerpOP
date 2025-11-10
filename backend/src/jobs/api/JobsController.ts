@@ -190,8 +190,8 @@ export class JobsController {
   async getJobs(
     @Query('queue') queueName?: QueueName,
     @Query('status') status?: 'waiting' | 'active' | 'completed' | 'failed' | 'delayed',
-    @Query('page') page: number = 1,
-    @Query('limit') limit: number = 50
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number = 1,
+    @Query('limit', new DefaultValuePipe(50), ParseIntPipe) limit: number = 50
   ): Promise<ApiResponse<PaginatedResponse<any>>> {
     try {
       const start = (page - 1) * limit;
