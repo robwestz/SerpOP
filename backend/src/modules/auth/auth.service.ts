@@ -8,7 +8,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, DataSource } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { User } from '../../database/entities/user.entity';
 import { Tenant } from '../../database/entities/tenant.entity';
@@ -33,6 +33,7 @@ export class AuthService {
     private userTenantRepository: Repository<UserTenant>,
     private jwtService: JwtService,
     private configService: ConfigService,
+    private dataSource: DataSource,
   ) {}
 
   /**
@@ -52,7 +53,7 @@ export class AuthService {
       throw new ConflictException('User with this email already exists');
     }
 
-    // Create tenant
+    // Check if tenant slug already exists
     const tenantSlug = this.generateSlug(registerDto.tenantName);
     const existingTenant = await this.tenantRepository.findOne({
       where: { slug: tenantSlug },
@@ -62,60 +63,61 @@ export class AuthService {
       throw new ConflictException('Tenant with this name already exists');
     }
 
-    const tenant = this.tenantRepository.create({
-      name: registerDto.tenantName,
-      slug: tenantSlug,
-      active: true,
+    // Use transaction to ensure atomic operation (prevents orphaned data)
+    return await this.dataSource.transaction(async (manager) => {
+      // Create tenant
+      const tenant = manager.create(Tenant, {
+        name: registerDto.tenantName,
+        slug: tenantSlug,
+        active: true,
+      });
+      await manager.save(tenant);
+
+      // Create user (hash password before saving)
+      const hashedPassword = await this.hashPassword(registerDto.password);
+      const user = manager.create(User, {
+        email: registerDto.email,
+        password: hashedPassword,
+        firstName: registerDto.firstName,
+        lastName: registerDto.lastName,
+        active: true,
+      });
+      await manager.save(user);
+
+      // Associate user with tenant as owner
+      const userTenant = manager.create(UserTenant, {
+        userId: user.id,
+        tenantId: tenant.id,
+        role: UserRole.OWNER,
+        active: true,
+        joinedAt: new Date(),
+      });
+      await manager.save(userTenant);
+
+      // Generate tokens (outside transaction - doesn't need rollback)
+      const tokens = await this.generateTokens(user, tenant.id, UserRole.OWNER);
+
+      // Save refresh token
+      await user.setRefreshToken(tokens.refreshToken);
+      await manager.save(user);
+
+      this.logger.log(`User registered successfully: ${user.email}`);
+
+      return {
+        user: {
+          id: user.id,
+          email: user.email,
+          firstName: user.firstName,
+          lastName: user.lastName,
+        },
+        tenant: {
+          id: tenant.id,
+          name: tenant.name,
+          slug: tenant.slug,
+        },
+        ...tokens,
+      };
     });
-
-    await this.tenantRepository.save(tenant);
-
-    // Create user (hash password before saving)
-    const hashedPassword = await this.hashPassword(registerDto.password);
-    const user = this.userRepository.create({
-      email: registerDto.email,
-      password: hashedPassword,
-      firstName: registerDto.firstName,
-      lastName: registerDto.lastName,
-      active: true,
-    });
-
-    await this.userRepository.save(user);
-
-    // Associate user with tenant as owner
-    const userTenant = this.userTenantRepository.create({
-      userId: user.id,
-      tenantId: tenant.id,
-      role: UserRole.OWNER,
-      active: true,
-      joinedAt: new Date(),
-    });
-
-    await this.userTenantRepository.save(userTenant);
-
-    // Generate tokens
-    const tokens = await this.generateTokens(user, tenant.id, UserRole.OWNER);
-
-    // Save refresh token
-    await user.setRefreshToken(tokens.refreshToken);
-    await this.userRepository.save(user);
-
-    this.logger.log(`User registered successfully: ${user.email}`);
-
-    return {
-      user: {
-        id: user.id,
-        email: user.email,
-        firstName: user.firstName,
-        lastName: user.lastName,
-      },
-      tenant: {
-        id: tenant.id,
-        name: tenant.name,
-        slug: tenant.slug,
-      },
-      ...tokens,
-    };
   }
 
   /**
