@@ -9,6 +9,7 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
 import { User } from '../../database/entities/user.entity';
 import { Tenant } from '../../database/entities/tenant.entity';
 import { UserTenant, UserRole } from '../../database/entities/user-tenant.entity';
@@ -69,10 +70,11 @@ export class AuthService {
 
     await this.tenantRepository.save(tenant);
 
-    // Create user
+    // Create user (hash password before saving)
+    const hashedPassword = await this.hashPassword(registerDto.password);
     const user = this.userRepository.create({
       email: registerDto.email,
-      password: registerDto.password,
+      password: hashedPassword,
       firstName: registerDto.firstName,
       lastName: registerDto.lastName,
       active: true,
@@ -278,6 +280,16 @@ export class AuthService {
       refreshToken,
       expiresIn: this.configService.get<string>('jwt.expiresIn'),
     };
+  }
+
+  /**
+   * Hash password using bcrypt
+   * @param password - Plain text password
+   * @returns Hashed password
+   */
+  private async hashPassword(password: string): Promise<string> {
+    const saltRounds = this.configService.get<number>('bcrypt.rounds') || 10;
+    return bcrypt.hash(password, saltRounds);
   }
 
   /**
