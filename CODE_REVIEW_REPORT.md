@@ -7,7 +7,7 @@
 
 ---
 
-## Executive Summary
+## Sammanfattning
 
 **Övergripande betyg: B-** (Bra grund men behöver förbättringar)
 
@@ -606,14 +606,6 @@ async post<T, D = unknown>(url: string, data?: D, config = {}): Promise<T>
 **För frågor om denna rapport:** Se detaljerade rapporter från varje team i deras respektive sektioner ovan.
 
 ---
-
-## Appendix: Detaljerade Team-rapporter
-
-Fullständiga rapporter från varje team finns i:
-- Backend: Se sektion 1 ovan för complete backend report
-- Frontend: Se sektion 2 ovan för complete frontend report
-- Security: Se sektion 3 ovan för complete security audit
-- Testing: Se sektion 4 ovan för complete test analysis
 
 ---
 

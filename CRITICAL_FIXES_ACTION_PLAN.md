@@ -177,8 +177,17 @@ export class RateLimitGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    // Remove mock redis, use this.redis instead
+    const request = context.switchToHttp().getRequest();
+    const user = request.user;
+
+    // Get rate limit config from decorator or use defaults
+    const maxRequests = this.reflector.get<number>('rateLimit', context.getHandler()) || 100;
+    const windowMs = 60000; // 1 minute window
+
+    // Create identifier from user ID or IP address
+    const identifier = user?.id || request.ip || 'anonymous';
     const key = `rate-limit:${identifier}`;
+
     const current = await this.redis.incr(key);
 
     if (current === 1) {
@@ -270,12 +279,24 @@ const enriched = await Promise.all(
 
 // AFTER (Optimized):
 async listTenants(options: ListTenantsOptions) {
-  const tenants = await this.tenantRepository.find({
-    where: query,
-    skip: offset,
-    take: limit,
-  });
+  // Extract pagination and query params
+  const { page = 1, limit = 20, search, plan, status, sortBy, sortOrder } = options;
+  const offset = (page - 1) * limit;
 
+  // Build query
+  const qb = this.tenantRepository.createQueryBuilder('tenant');
+
+  if (search) {
+    qb.andWhere('(tenant.name ILIKE :search OR tenant.email ILIKE :search)', {
+      search: `%${search}%`,
+    });
+  }
+  if (plan) qb.andWhere('tenant.plan = :plan', { plan });
+  if (status) qb.andWhere('tenant.status = :status', { status });
+
+  qb.skip(offset).take(limit);
+
+  const [tenants, total] = await qb.getManyAndCount();
   const tenantIds = tenants.map(t => t.id);
 
   // Single aggregation query for user counts
