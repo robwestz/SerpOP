@@ -5,15 +5,20 @@ import { ContentController } from './content.controller';
 import { ContentScore } from './entities/content-score.entity';
 import { Project } from '../../database/entities/project.entity';
 import { ReadabilityAnalyzer } from './readability.analyzer';
+import { SeiXModule } from '../sei-x/sei-x.module';
+import { SemanticContentService } from './semantic-content.service';
 
 /**
  * Content Module
- * Provides content optimization and analysis functionality
+ * Provides content optimization and analysis functionality with AI-powered semantic intelligence
  */
 @Module({
-  imports: [TypeOrmModule.forFeature([ContentScore, Project])],
+  imports: [
+    TypeOrmModule.forFeature([ContentScore, Project]),
+    SeiXModule, // Import SEI-X for semantic content analysis
+  ],
   controllers: [ContentController],
-  providers: [ContentOptimizerService, ReadabilityAnalyzer],
-  exports: [ContentOptimizerService, ReadabilityAnalyzer],
+  providers: [ContentOptimizerService, ReadabilityAnalyzer, SemanticContentService],
+  exports: [ContentOptimizerService, ReadabilityAnalyzer, SemanticContentService],
 })
 export class ContentModule {}
