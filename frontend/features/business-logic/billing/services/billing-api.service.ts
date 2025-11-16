@@ -1,9 +1,15 @@
 /**
  * Billing API Service
  * Handles all billing and payment-related API calls
+ *
+ * Features:
+ * - Idempotency keys for all payment operations
+ * - Retry logic with exponential backoff
+ * - Request cancellation support
  */
 
 import { apiClient } from '@/lib/api/client'
+import { withRetry, RetryStrategies } from '@/lib/api/retry'
 import {
   PaymentMethod,
   AddPaymentMethodRequest,
@@ -40,6 +46,86 @@ const ENDPOINTS = {
   BILLING_SETTINGS: '/billing/settings',
   STRIPE_SETUP_INTENT: '/billing/stripe/setup-intent',
 } as const
+
+// ============================================================================
+// Idempotency Key Management
+// ============================================================================
+
+/**
+ * Generate a unique idempotency key
+ */
+function generateIdempotencyKey(operation: string, userId: string): string {
+  // Generate UUID v4 (simplified implementation)
+  const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0
+    const v = c === 'x' ? r : (r & 0x3) | 0x8
+    return v.toString(16)
+  })
+
+  return `${operation}-${userId}-${uuid}-${Date.now()}`
+}
+
+/**
+ * Get or create idempotency key for an operation
+ * Stores in sessionStorage to survive page refresh
+ */
+function getOrCreateIdempotencyKey(operation: string, userId: string): string {
+  if (typeof window === 'undefined') {
+    return generateIdempotencyKey(operation, userId)
+  }
+
+  const storageKey = `idempotency-${operation}-${userId}`
+  let key = sessionStorage.getItem(storageKey)
+
+  if (!key) {
+    key = generateIdempotencyKey(operation, userId)
+    sessionStorage.setItem(storageKey, key)
+  }
+
+  return key
+}
+
+/**
+ * Clear idempotency key after successful operation
+ */
+function clearIdempotencyKey(operation: string, userId: string): void {
+  if (typeof window === 'undefined') return
+
+  const storageKey = `idempotency-${operation}-${userId}`
+  sessionStorage.removeItem(storageKey)
+}
+
+/**
+ * Get current user ID from localStorage
+ */
+function getCurrentUserId(): string {
+  if (typeof window === 'undefined') return 'anonymous'
+  return localStorage.getItem('userId') || 'anonymous'
+}
+
+/**
+ * Add idempotency header to config
+ */
+function withIdempotency(operation: string, config: any = {}) {
+  const userId = getCurrentUserId()
+  const idempotencyKey = getOrCreateIdempotencyKey(operation, userId)
+
+  return {
+    ...config,
+    headers: {
+      ...config.headers,
+      'Idempotency-Key': idempotencyKey,
+    },
+  }
+}
+
+/**
+ * Clear idempotency key after successful operation
+ */
+function onIdempotentSuccess(operation: string): void {
+  const userId = getCurrentUserId()
+  clearIdempotencyKey(operation, userId)
+}
 
 // ============================================================================
 // Payment Methods API
@@ -79,12 +165,23 @@ export const getPaymentMethod = async (
 
 /**
  * Create Stripe Setup Intent for adding payment method
+ * Uses idempotency key to prevent duplicate setup intents
  */
 export const createSetupIntent = async (): Promise<StripeSetupIntent> => {
+  const operation = 'create-setup-intent'
+
   try {
-    const response = await apiClient.post<StripeSetupIntent>(
-      ENDPOINTS.STRIPE_SETUP_INTENT
+    const response = await withRetry(
+      () =>
+        apiClient.post<StripeSetupIntent>(
+          ENDPOINTS.STRIPE_SETUP_INTENT,
+          {},
+          withIdempotency(operation)
+        ),
+      RetryStrategies.standard
     )
+
+    onIdempotentSuccess(operation)
     return response
   } catch (error) {
     console.error('Error creating setup intent:', error)
@@ -94,15 +191,25 @@ export const createSetupIntent = async (): Promise<StripeSetupIntent> => {
 
 /**
  * Add a new payment method
+ * Uses idempotency key to prevent duplicate payment methods
  */
 export const addPaymentMethod = async (
   request: AddPaymentMethodRequest
 ): Promise<AddPaymentMethodResponse> => {
+  const operation = `add-payment-method-${request.stripePaymentMethodId || 'new'}`
+
   try {
-    const response = await apiClient.post<AddPaymentMethodResponse>(
-      ENDPOINTS.PAYMENT_METHODS,
-      request
+    const response = await withRetry(
+      () =>
+        apiClient.post<AddPaymentMethodResponse>(
+          ENDPOINTS.PAYMENT_METHODS,
+          request,
+          withIdempotency(operation)
+        ),
+      RetryStrategies.standard
     )
+
+    onIdempotentSuccess(operation)
     return response
   } catch (error) {
     console.error('Error adding payment method:', error)
@@ -112,16 +219,26 @@ export const addPaymentMethod = async (
 
 /**
  * Update an existing payment method
+ * Uses idempotency key to prevent duplicate updates
  */
 export const updatePaymentMethod = async (
   paymentMethodId: string,
   request: UpdatePaymentMethodRequest
 ): Promise<PaymentMethod> => {
+  const operation = `update-payment-method-${paymentMethodId}`
+
   try {
-    const response = await apiClient.put<PaymentMethod>(
-      `${ENDPOINTS.PAYMENT_METHODS}/${paymentMethodId}`,
-      request
+    const response = await withRetry(
+      () =>
+        apiClient.put<PaymentMethod>(
+          `${ENDPOINTS.PAYMENT_METHODS}/${paymentMethodId}`,
+          request,
+          withIdempotency(operation)
+        ),
+      RetryStrategies.standard
     )
+
+    onIdempotentSuccess(operation)
     return response
   } catch (error) {
     console.error('Error updating payment method:', error)
@@ -131,14 +248,25 @@ export const updatePaymentMethod = async (
 
 /**
  * Set a payment method as default
+ * Uses idempotency key to prevent duplicate default updates
  */
 export const setDefaultPaymentMethod = async (
   paymentMethodId: string
 ): Promise<PaymentMethod> => {
+  const operation = `set-default-payment-${paymentMethodId}`
+
   try {
-    const response = await apiClient.post<PaymentMethod>(
-      `${ENDPOINTS.PAYMENT_METHODS}/${paymentMethodId}/set-default`
+    const response = await withRetry(
+      () =>
+        apiClient.post<PaymentMethod>(
+          `${ENDPOINTS.PAYMENT_METHODS}/${paymentMethodId}/set-default`,
+          {},
+          withIdempotency(operation)
+        ),
+      RetryStrategies.standard
     )
+
+    onIdempotentSuccess(operation)
     return response
   } catch (error) {
     console.error('Error setting default payment method:', error)
@@ -236,16 +364,35 @@ export const getInvoiceDownloadUrl = async (
 
 /**
  * Pay an open invoice
+ * Uses idempotency key to prevent duplicate charges - CRITICAL!
  */
 export const payInvoice = async (
   invoiceId: string,
   paymentMethodId?: string
 ): Promise<Invoice> => {
+  const operation = `pay-invoice-${invoiceId}`
+
   try {
-    const response = await apiClient.post<Invoice>(
-      `${ENDPOINTS.INVOICES}/${invoiceId}/pay`,
-      { paymentMethodId }
+    const response = await withRetry(
+      () =>
+        apiClient.post<Invoice>(
+          `${ENDPOINTS.INVOICES}/${invoiceId}/pay`,
+          { paymentMethodId },
+          withIdempotency(operation)
+        ),
+      {
+        ...RetryStrategies.aggressive,
+        // Don't retry on 4xx errors (except 408, 429)
+        shouldRetry: (error: any) => {
+          const status = error?.response?.status
+          if (!status) return true // Network errors - retry
+          if ([408, 429, 500, 502, 503, 504].includes(status)) return true
+          return false // Don't retry other errors
+        },
+      }
     )
+
+    onIdempotentSuccess(operation)
     return response
   } catch (error) {
     console.error('Error paying invoice:', error)
@@ -309,14 +456,34 @@ export const getTransaction = async (
 
 /**
  * Retry a failed transaction
+ * Uses idempotency key to prevent duplicate retry attempts - CRITICAL!
  */
 export const retryTransaction = async (
   transactionId: string
 ): Promise<Transaction> => {
+  const operation = `retry-transaction-${transactionId}`
+
   try {
-    const response = await apiClient.post<Transaction>(
-      `${ENDPOINTS.TRANSACTIONS}/${transactionId}/retry`
+    const response = await withRetry(
+      () =>
+        apiClient.post<Transaction>(
+          `${ENDPOINTS.TRANSACTIONS}/${transactionId}/retry`,
+          {},
+          withIdempotency(operation)
+        ),
+      {
+        ...RetryStrategies.aggressive,
+        // Custom retry logic for payment retries
+        shouldRetry: (error: any) => {
+          const status = error?.response?.status
+          if (!status) return true // Network errors - retry
+          if ([408, 429, 500, 502, 503, 504].includes(status)) return true
+          return false // Don't retry 4xx errors
+        },
+      }
     )
+
+    onIdempotentSuccess(operation)
     return response
   } catch (error) {
     console.error('Error retrying transaction:', error)

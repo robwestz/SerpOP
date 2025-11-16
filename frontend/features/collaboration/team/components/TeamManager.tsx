@@ -22,6 +22,9 @@ import type {
   BulkOperationRequest,
 } from '../types';
 import { getRoleColor, getStatusColor, canManageRole } from '../types';
+import { TableSkeleton } from '@/components/ui/skeleton';
+import { CheckCircle, XCircle, Minus, Circle } from 'lucide-react';
+import { FeatureErrorBoundary } from '@/components/FeatureErrorBoundary';
 
 // ============================================================================
 // TYPES
@@ -62,7 +65,7 @@ const ITEMS_PER_PAGE_OPTIONS = [10, 25, 50, 100];
 // COMPONENT
 // ============================================================================
 
-export const TeamManager: React.FC<TeamManagerProps> = ({
+const TeamManagerContent: React.FC<TeamManagerProps> = ({
   teamId,
   currentUserRole,
   currentUserId,
@@ -314,9 +317,30 @@ export const TeamManager: React.FC<TeamManagerProps> = ({
       const isCurrentUser = member.userId === currentUserId;
       const canManage = canManageMember(member);
 
+      // Static Tailwind class mappings (required for production build)
+      const roleColorClasses: Record<string, string> = {
+        owner: 'bg-purple-100 text-purple-800',
+        admin: 'bg-blue-100 text-blue-800',
+        member: 'bg-green-100 text-green-800',
+        viewer: 'bg-gray-100 text-gray-800',
+      };
+
+      const statusColorClasses: Record<string, string> = {
+        active: 'bg-green-100 text-green-800',
+        idle: 'bg-yellow-100 text-yellow-800',
+        offline: 'bg-gray-100 text-gray-800',
+      };
+
+      const statusDotClasses: Record<string, string> = {
+        active: 'bg-green-500',
+        idle: 'bg-yellow-500',
+        offline: 'bg-gray-500',
+      };
+
       return (
         <tr
           key={member.id}
+          role="row"
           className={`
             border-b hover:bg-gray-50 transition-colors
             ${isSelected ? 'bg-blue-50' : ''}
@@ -324,20 +348,34 @@ export const TeamManager: React.FC<TeamManagerProps> = ({
           `}
         >
           {/* Checkbox */}
-          <td className="px-4 py-3">
+          <td role="cell" className="px-4 py-3">
+            <label htmlFor={`select-${member.id}`} className="sr-only">
+              Select {member.name}
+            </label>
             <input
+              id={`select-${member.id}`}
               type="checkbox"
               checked={isSelected}
               onChange={() => handleSelectMember(member.id)}
               disabled={isCurrentUser}
               className="rounded border-gray-300"
+              aria-label={`Select ${member.name}`}
             />
           </td>
 
           {/* Member info */}
           <td
+            role="cell"
             className="px-4 py-3 cursor-pointer"
             onClick={() => onMemberClick?.(member)}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onMemberClick?.(member);
+              }
+            }}
+            aria-label={`View details for ${member.name}`}
           >
             <div className="flex items-center gap-3">
               <div className="relative">
@@ -363,57 +401,66 @@ export const TeamManager: React.FC<TeamManagerProps> = ({
           </td>
 
           {/* Role */}
-          <td className="px-4 py-3">
+          <td role="cell" className="px-4 py-3">
             <span
               className={`
-                inline-flex px-2 py-1 text-xs font-semibold rounded-full
-                bg-${getRoleColor(member.role)}-100 text-${getRoleColor(member.role)}-800
+                inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full
+                ${roleColorClasses[member.role] || 'bg-gray-100 text-gray-800'}
               `}
+              role="status"
+              aria-label={`Role: ${member.role}`}
             >
-              {member.role}
+              <Circle className="h-3 w-3" aria-hidden="true" />
+              <span>{member.role}</span>
             </span>
           </td>
 
           {/* Status */}
-          <td className="px-4 py-3">
+          <td role="cell" className="px-4 py-3">
             <span
               className={`
                 inline-flex items-center gap-2 px-2 py-1 text-xs font-medium rounded-full
-                bg-${getStatusColor(member.status)}-100 text-${getStatusColor(member.status)}-800
+                ${statusColorClasses[member.status] || 'bg-gray-100 text-gray-800'}
               `}
+              role="status"
+              aria-label={`Status: ${member.status}`}
             >
-              <span
-                className={`w-2 h-2 rounded-full bg-${getStatusColor(member.status)}-500`}
-              />
-              {member.status}
+              {member.status === 'active' ? (
+                <CheckCircle className="h-3 w-3" aria-hidden="true" />
+              ) : member.status === 'idle' ? (
+                <Minus className="h-3 w-3" aria-hidden="true" />
+              ) : (
+                <XCircle className="h-3 w-3" aria-hidden="true" />
+              )}
+              <span>{member.status}</span>
             </span>
           </td>
 
           {/* Department */}
-          <td className="px-4 py-3 text-sm text-gray-600">
+          <td role="cell" className="px-4 py-3 text-sm text-gray-600">
             {member.metadata?.department || '-'}
           </td>
 
           {/* Joined date */}
-          <td className="px-4 py-3 text-sm text-gray-600">
+          <td role="cell" className="px-4 py-3 text-sm text-gray-600">
             {new Date(member.joinedAt).toLocaleDateString()}
           </td>
 
           {/* Actions */}
-          <td className="px-4 py-3">
+          <td role="cell" className="px-4 py-3">
             {canManage && (
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setMemberToChangeRole(member)}
                   className="text-blue-600 hover:text-blue-800 text-sm"
-                  title="Change role"
+                  aria-label={`Change role for ${member.name}`}
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => handleRemoveMember(member)}
                   className="text-red-600 hover:text-red-800 text-sm"
-                  title="Remove member"
+                  aria-label={`Remove ${member.name} from team`}
                 >
                   Remove
                 </button>
@@ -587,68 +634,96 @@ export const TeamManager: React.FC<TeamManagerProps> = ({
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-4 py-3 text-left">
-                <input
-                  type="checkbox"
-                  checked={allSelected}
-                  ref={(el) => {
-                    if (el) el.indeterminate = someSelected;
-                  }}
-                  onChange={handleSelectAll}
-                  className="rounded border-gray-300"
-                />
-              </th>
-              {COLUMNS.slice(1).map((column) => (
-                <th
-                  key={column.key}
-                  className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                  style={{ width: column.width }}
-                >
-                  {column.sortable ? (
-                    <button
-                      onClick={() => handleSort(column.key)}
-                      className="flex items-center gap-1 hover:text-gray-700"
-                    >
-                      {column.label}
-                      {filters.sortBy === column.key && (
-                        <span>{filters.sortOrder === 'asc' ? '↑' : '↓'}</span>
-                      )}
-                    </button>
-                  ) : (
-                    column.label
-                  )}
+        {isLoading ? (
+          <TableSkeleton rows={10} columns={7} showHeader={true} />
+        ) : (
+          <table className="w-full" role="table" aria-label="Team members">
+            <thead className="bg-gray-50 border-b" role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" className="px-4 py-3 text-left">
+                  <label htmlFor="select-all-members" className="sr-only">
+                    Select all members
+                  </label>
+                  <input
+                    id="select-all-members"
+                    type="checkbox"
+                    checked={allSelected}
+                    ref={(el) => {
+                      if (el) el.indeterminate = someSelected;
+                    }}
+                    onChange={handleSelectAll}
+                    className="rounded border-gray-300"
+                    aria-label="Select all members"
+                  />
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {isLoading ? (
-              <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-8 text-center">
-                  <div className="flex items-center justify-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
-                  </div>
-                </td>
+                {COLUMNS.slice(1).map((column) => (
+                  <th
+                    key={column.key}
+                    role="columnheader"
+                    className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                    style={{ width: column.width }}
+                    aria-sort={
+                      filters.sortBy === column.key
+                        ? filters.sortOrder === 'asc'
+                          ? 'ascending'
+                          : 'descending'
+                        : 'none'
+                    }
+                  >
+                    {column.sortable ? (
+                      <button
+                        onClick={() => handleSort(column.key)}
+                        className="flex items-center gap-1 hover:text-gray-700"
+                        aria-label={`Sort by ${column.label}`}
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleSort(column.key);
+                          }
+                        }}
+                      >
+                        {column.label}
+                        {filters.sortBy === column.key && (
+                          <span aria-hidden="true">
+                            {filters.sortOrder === 'asc' ? '↑' : '↓'}
+                          </span>
+                        )}
+                      </button>
+                    ) : (
+                      column.label
+                    )}
+                  </th>
+                ))}
               </tr>
-            ) : members.length === 0 ? (
-              <tr>
-                <td colSpan={COLUMNS.length} className="px-4 py-8 text-center text-gray-500">
-                  No members found
-                </td>
-              </tr>
-            ) : (
-              members.map(renderMemberRow)
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody role="rowgroup">
+              {members.length === 0 ? (
+                <tr role="row">
+                  <td role="cell" colSpan={COLUMNS.length} className="px-4 py-8 text-center text-gray-500">
+                    No members found
+                  </td>
+                </tr>
+              ) : (
+                members.map(renderMemberRow)
+              )}
+            </tbody>
+          </table>
+        )}
       </div>
 
       {/* Pagination */}
       {!isLoading && members.length > 0 && renderPagination()}
     </div>
+  );
+};
+
+// Export wrapped with error boundary
+export const TeamManager: React.FC<TeamManagerProps> = (props) => {
+  return (
+    <FeatureErrorBoundary featureName="Team Manager">
+      <TeamManagerContent {...props} />
+    </FeatureErrorBoundary>
   );
 };
 

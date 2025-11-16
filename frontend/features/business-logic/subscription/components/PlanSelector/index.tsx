@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
-import { Skeleton } from '@/components/ui/skeleton'
+import { CardSkeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
 import {
@@ -408,12 +408,10 @@ export const PlanSelector: React.FC<PlanSelectorProps> = ({
     return (
       <div className={cn('space-y-8', className)}>
         <div className="flex justify-center">
-          <Skeleton className="h-10 w-64" />
+          <div className="h-10 w-64 animate-pulse bg-gray-200 rounded" aria-label="Loading" />
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-[600px]" />
-          ))}
+          <CardSkeleton count={3} />
         </div>
       </div>
     )
@@ -433,11 +431,12 @@ export const PlanSelector: React.FC<PlanSelectorProps> = ({
       </div>
 
       {/* Billing Cycle Toggle */}
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-4" role="group" aria-labelledby="billing-cycle-label">
+        <span id="billing-cycle-label" className="sr-only">Select billing cycle</span>
         <Label
           htmlFor="billing-cycle"
           className={cn(
-            'text-base',
+            'text-base cursor-pointer',
             billingCycle === BillingCycle.MONTHLY && 'font-semibold'
           )}
         >
@@ -451,16 +450,17 @@ export const PlanSelector: React.FC<PlanSelectorProps> = ({
               checked ? BillingCycle.ANNUAL : BillingCycle.MONTHLY
             )
           }
+          aria-label="Toggle between monthly and annual billing"
         />
         <Label
           htmlFor="billing-cycle"
           className={cn(
-            'text-base',
+            'text-base cursor-pointer',
             billingCycle === BillingCycle.ANNUAL && 'font-semibold'
           )}
         >
           Annual
-          <Badge variant="secondary" className="ml-2">
+          <Badge variant="secondary" className="ml-2" aria-label="Savings information">
             Save up to 20%
           </Badge>
         </Label>
