@@ -15,6 +15,7 @@
  */
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
+import { withRetry, RetryStrategies } from '@/lib/api/retry';
 import type {
   GA4Connection,
   GA4ConnectionConfig,
@@ -119,10 +120,16 @@ class GA4ApiService {
 
   /**
    * Get all GA4 connections for the current tenant
+   * With retry logic for transient failures
    */
   async getConnections(): Promise<GA4Connection[]> {
-    const response = await this.client.get<GA4Connection[]>('/connections');
-    return response.data;
+    return withRetry(
+      async () => {
+        const response = await this.client.get<GA4Connection[]>('/connections');
+        return response.data;
+      },
+      RetryStrategies.standard
+    );
   }
 
   /**
@@ -212,16 +219,22 @@ class GA4ApiService {
 
   /**
    * Trigger manual sync for a connection
+   * With aggressive retry for critical sync operations
    */
   async triggerSync(
     connectionId: string,
     dateRange?: GA4DateRange
   ): Promise<{ jobId: string; status: string }> {
-    const response = await this.client.post<{ jobId: string; status: string }>(
-      `/connections/${connectionId}/sync`,
-      { dateRange }
+    return withRetry(
+      async () => {
+        const response = await this.client.post<{ jobId: string; status: string }>(
+          `/connections/${connectionId}/sync`,
+          { dateRange }
+        );
+        return response.data;
+      },
+      RetryStrategies.aggressive
     );
-    return response.data;
   }
 
   // ==========================================================================
@@ -230,17 +243,29 @@ class GA4ApiService {
 
   /**
    * Run a GA4 report with custom dimensions and metrics
+   * With retry logic and rate limit handling
    */
   async runReport(connectionId: string, request: GA4ApiRequest): Promise<GA4Report> {
-    const response = await this.client.post<GA4Report>(
-      `/connections/${connectionId}/report`,
-      request
+    return withRetry(
+      async () => {
+        const response = await this.client.post<GA4Report>(
+          `/connections/${connectionId}/report`,
+          request
+        );
+        return response.data;
+      },
+      {
+        ...RetryStrategies.rateLimit,
+        onRetry: (error, attempt, delay) => {
+          console.log(`[GA4] Retrying report (attempt ${attempt}) after ${delay}ms`);
+        },
+      }
     );
-    return response.data;
   }
 
   /**
    * Get aggregated metrics for a connection
+   * With retry logic for reliability
    */
   async getMetrics(
     connectionId: string,
@@ -251,14 +276,19 @@ class GA4ApiService {
     previous?: GA4Metrics;
     change?: Partial<Record<keyof GA4Metrics, number>>;
   }> {
-    const response = await this.client.post(
-      `/connections/${connectionId}/metrics`,
-      {
-        dateRange,
-        comparisonRange,
-      }
+    return withRetry(
+      async () => {
+        const response = await this.client.post(
+          `/connections/${connectionId}/metrics`,
+          {
+            dateRange,
+            comparisonRange,
+          }
+        );
+        return response.data;
+      },
+      RetryStrategies.standard
     );
-    return response.data;
   }
 
   /**

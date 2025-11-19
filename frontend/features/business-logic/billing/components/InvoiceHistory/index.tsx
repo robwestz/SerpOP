@@ -42,7 +42,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Skeleton } from '@/components/ui/skeleton'
+import { TableSkeleton } from '@/components/ui/skeleton'
 import {
   Pagination,
   PaginationContent,
@@ -268,23 +268,32 @@ const InvoiceRow: React.FC<InvoiceRowProps> = ({ invoice, onViewDetails }) => {
 
   return (
     <TableRow
+      role="row"
       className="cursor-pointer hover:bg-muted/50"
       onClick={() => onViewDetails(invoice)}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onViewDetails(invoice);
+        }
+      }}
+      aria-label={`Invoice ${invoice.invoiceNumber}`}
     >
-      <TableCell>
+      <TableCell role="cell">
         <div className="flex items-center gap-2">
-          <FileText className="w-4 h-4 text-muted-foreground" />
+          <FileText className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
           <span className="font-medium">#{invoice.invoiceNumber}</span>
         </div>
       </TableCell>
-      <TableCell>
+      <TableCell role="cell">
         <div className="flex flex-col">
           <span>{formatInvoiceDate(invoice.created)}</span>
           {invoice.dueDate && (
             <span className="text-xs text-muted-foreground">
               Due: {formatInvoiceDate(invoice.dueDate)}
               {overdue && (
-                <Badge variant="destructive" className="ml-2 text-xs">
+                <Badge variant="destructive" className="ml-2 text-xs" role="status" aria-label="Overdue invoice">
                   Overdue
                 </Badge>
               )}
@@ -292,26 +301,29 @@ const InvoiceRow: React.FC<InvoiceRowProps> = ({ invoice, onViewDetails }) => {
           )}
         </div>
       </TableCell>
-      <TableCell>
+      <TableCell role="cell">
         <Badge
           variant={
             invoice.status === InvoiceStatus.PAID ? 'default' : 'secondary'
           }
+          role="status"
+          aria-label={`Invoice status: ${formatInvoiceStatus(invoice.status)}`}
         >
           {formatInvoiceStatus(invoice.status)}
         </Badge>
       </TableCell>
-      <TableCell className="text-right font-medium">
+      <TableCell role="cell" className="text-right font-medium">
         {formatInvoiceAmount(invoice.total, invoice.currency)}
       </TableCell>
-      <TableCell className="text-right">
+      <TableCell role="cell" className="text-right">
         <Button
           variant="ghost"
           size="sm"
           onClick={handleDownload}
           disabled={downloadMutation.isPending}
+          aria-label={`Download invoice ${invoice.invoiceNumber}`}
         >
-          <Download className="w-4 h-4" />
+          <Download className="w-4 h-4" aria-hidden="true" />
         </Button>
       </TableCell>
     </TableRow>
@@ -482,8 +494,11 @@ export const InvoiceHistory: React.FC<InvoiceHistoryProps> = ({
   if (isLoading) {
     return (
       <div className={cn('space-y-4', className)}>
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-64" />
+        <div className="space-y-2">
+          <div className="h-8 w-64 animate-pulse bg-gray-200 rounded" />
+          <div className="h-4 w-48 animate-pulse bg-gray-200 rounded" />
+        </div>
+        <TableSkeleton rows={10} columns={5} showHeader={true} />
       </div>
     )
   }
@@ -516,17 +531,17 @@ export const InvoiceHistory: React.FC<InvoiceHistoryProps> = ({
             </div>
           ) : (
             <>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Invoice</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Amount</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+              <Table role="table" aria-label="Invoice history">
+                <TableHeader role="rowgroup">
+                  <TableRow role="row">
+                    <TableHead role="columnheader">Invoice</TableHead>
+                    <TableHead role="columnheader">Date</TableHead>
+                    <TableHead role="columnheader">Status</TableHead>
+                    <TableHead role="columnheader" className="text-right">Amount</TableHead>
+                    <TableHead role="columnheader" className="text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody role="rowgroup">
                   {invoices.map((invoice) => (
                     <InvoiceRow
                       key={invoice.id}
