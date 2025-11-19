@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { RealtimeGateway } from './realtime.gateway';
+import { ProjectModule } from '../modules/project/project.module';
 
 /**
  * WebSocket Module
@@ -19,6 +20,7 @@ import { RealtimeGateway } from './realtime.gateway';
         },
       }),
     }),
+    ProjectModule,
   ],
   providers: [RealtimeGateway],
   exports: [RealtimeGateway],

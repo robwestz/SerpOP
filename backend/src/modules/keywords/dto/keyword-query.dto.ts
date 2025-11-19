@@ -58,7 +58,7 @@ export class KeywordQueryDto {
   offset?: number = 0;
 
   @IsOptional()
-  @IsString()
+  @IsEnum(['keyword', 'searchVolume', 'difficulty', 'createdAt', 'updatedAt', 'currentPosition'])
   sortBy?: string = 'createdAt';
 
   @IsOptional()
