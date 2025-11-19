@@ -151,7 +151,6 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-      target: development
     container_name: seo-backend-local
     depends_on:
       postgres:
@@ -228,7 +227,6 @@ services:
     build:
       context: ./crawler
       dockerfile: Dockerfile.crawler
-      target: development
     container_name: seo-crawler-local
     depends_on:
       mongodb:
@@ -263,7 +261,6 @@ services:
     build:
       context: ./crawler
       dockerfile: Dockerfile.renderer
-      target: development
     container_name: seo-renderer-local
     depends_on:
       - kafka
@@ -293,7 +290,6 @@ services:
     build:
       context: ./crawler
       dockerfile: Dockerfile.scheduler
-      target: development
     container_name: seo-scheduler-local
     depends_on:
       mongodb:
@@ -315,7 +311,6 @@ services:
     build:
       context: ./ml-service
       dockerfile: Dockerfile
-      target: development
     container_name: seo-ml-service-local
     depends_on:
       - redis
@@ -347,7 +342,6 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      target: development
     container_name: seo-frontend-local
     depends_on:
       backend:
