@@ -26,6 +26,7 @@ import { CompetitorModule } from './modules/competitors/competitor.module';
 import { ContentModule } from './modules/content/content.module';
 import { ExportModule } from './modules/export/export.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { ApiUsageModule } from './modules/api-usage/api-usage.module';
 
 // Team Kappa - Business Logic & Monetization Modules
 import { SubscriptionModule } from './modules/subscription/subscription.module';
@@ -122,6 +123,7 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     ContentModule,
     ExportModule,
     NotificationsModule,
+    ApiUsageModule,
 
     // Team Kappa - Business Logic & Monetization Modules
     SubscriptionModule,
