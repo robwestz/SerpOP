@@ -5,8 +5,6 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
-  BeforeInsert,
-  BeforeUpdate,
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
 import * as bcrypt from 'bcrypt';
@@ -85,19 +83,8 @@ export class User {
   }
 
   /**
-   * Hash password before insert
-   */
-  @BeforeInsert()
-  @BeforeUpdate()
-  async hashPassword() {
-    if (this.password && !this.password.startsWith('$2')) {
-      const saltRounds = parseInt(process.env.BCRYPT_ROUNDS, 10) || 10;
-      this.password = await bcrypt.hash(this.password, saltRounds);
-    }
-  }
-
-  /**
    * Validate password against hash
+   * Note: Password hashing is now handled in AuthService
    * @param password - Plain text password to validate
    * @returns True if password matches
    */

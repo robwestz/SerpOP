@@ -83,28 +83,37 @@ export class GA4AdvancedService {
     sessions: number;
     conversions: number;
   }> {
-    // This is a simplified implementation
-    // In production, you'd use GA4's path exploration report
-    return [
-      {
-        pages: ['/landing', '/product', '/checkout'],
-        users: 1250,
-        sessions: 1450,
-        conversions: 320,
-      },
-      {
-        pages: ['/landing', '/about', '/product'],
-        users: 890,
-        sessions: 920,
-        conversions: 45,
-      },
-      {
-        pages: ['/landing', '/blog', '/product'],
-        users: 720,
-        sessions: 850,
-        conversions: 67,
-      },
-    ];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const paths: Array<{
+        pages: string[];
+        users: number;
+        sessions: number;
+        conversions: number;
+      }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        const path = {
+          pages: dimensionValues.map((dv: any) => dv.value || ''),
+          users: parseInt(metricValues[0]?.value || '0'),
+          sessions: parseInt(metricValues[1]?.value || '0'),
+          conversions: parseInt(metricValues[2]?.value || '0'),
+        };
+
+        paths.push(path);
+      }
+
+      return paths;
+    } catch (error) {
+      this.logger.error('Failed to extract user paths', error);
+      throw new Error(`User path extraction failed: ${error.message}`);
+    }
   }
 
   /**
@@ -712,8 +721,29 @@ export class GA4AdvancedService {
     count: number;
     users: number;
   }> {
-    // Extract trend from report
-    return [];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const trends: Array<{ date: string; count: number; users: number }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        trends.push({
+          date: dimensionValues[0]?.value || '',
+          count: parseInt(metricValues[0]?.value || '0'),
+          users: parseInt(metricValues[1]?.value || '0'),
+        });
+      }
+
+      return trends;
+    } catch (error) {
+      this.logger.error('Failed to extract trend data', error);
+      return [];
+    }
   }
 
   private extractTopPages(report: any): Array<{
@@ -721,14 +751,57 @@ export class GA4AdvancedService {
     activeUsers: number;
     screenViews: number;
   }> {
-    return [];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const pages: Array<{ page: string; activeUsers: number; screenViews: number }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        pages.push({
+          page: dimensionValues[0]?.value || '',
+          activeUsers: parseInt(metricValues[0]?.value || '0'),
+          screenViews: parseInt(metricValues[1]?.value || '0'),
+        });
+      }
+
+      return pages;
+    } catch (error) {
+      this.logger.error('Failed to extract top pages', error);
+      return [];
+    }
   }
 
   private extractTopEvents(report: any): Array<{
     event: string;
     count: number;
   }> {
-    return [];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const events: Array<{ event: string; count: number }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        events.push({
+          event: dimensionValues[0]?.value || '',
+          count: parseInt(metricValues[0]?.value || '0'),
+        });
+      }
+
+      return events;
+    } catch (error) {
+      this.logger.error('Failed to extract top events', error);
+      return [];
+    }
   }
 
   private extractTrafficSources(report: any): {
@@ -738,23 +811,95 @@ export class GA4AdvancedService {
     social: number;
     paid: number;
   } {
-    return {
-      organic: 0,
-      direct: 0,
-      referral: 0,
-      social: 0,
-      paid: 0,
-    };
+    if (!report || !report.rows || report.rows.length === 0) {
+      return {
+        organic: 0,
+        direct: 0,
+        referral: 0,
+        social: 0,
+        paid: 0,
+      };
+    }
+
+    try {
+      const traffic = {
+        organic: 0,
+        direct: 0,
+        referral: 0,
+        social: 0,
+        paid: 0,
+      };
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+        const channelGroup = (dimensionValues[0]?.value || '').toLowerCase();
+        const users = parseInt(metricValues[0]?.value || '0');
+
+        if (channelGroup.includes('organic')) {
+          traffic.organic += users;
+        } else if (channelGroup.includes('direct')) {
+          traffic.direct += users;
+        } else if (channelGroup.includes('referral')) {
+          traffic.referral += users;
+        } else if (channelGroup.includes('social')) {
+          traffic.social += users;
+        } else if (channelGroup.includes('paid') || channelGroup.includes('cpc')) {
+          traffic.paid += users;
+        }
+      }
+
+      return traffic;
+    } catch (error) {
+      this.logger.error('Failed to extract traffic sources', error);
+      return {
+        organic: 0,
+        direct: 0,
+        referral: 0,
+        social: 0,
+        paid: 0,
+      };
+    }
   }
 
   private extractNewVsReturning(report: any): {
     new: number;
     returning: number;
   } {
-    return {
-      new: 0,
-      returning: 0,
-    };
+    if (!report || !report.rows || report.rows.length === 0) {
+      return {
+        new: 0,
+        returning: 0,
+      };
+    }
+
+    try {
+      const result = {
+        new: 0,
+        returning: 0,
+      };
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+        const userType = (dimensionValues[0]?.value || '').toLowerCase();
+        const users = parseInt(metricValues[0]?.value || '0');
+
+        if (userType === 'new') {
+          result.new += users;
+        } else if (userType === 'returning') {
+          result.returning += users;
+        }
+      }
+
+      return result;
+    } catch (error) {
+      this.logger.error('Failed to extract new vs returning', error);
+      return {
+        new: 0,
+        returning: 0,
+      };
+    }
   }
 
   private extractDeviceCategory(report: any): {
@@ -762,11 +907,45 @@ export class GA4AdvancedService {
     mobile: number;
     tablet: number;
   } {
-    return {
-      desktop: 0,
-      mobile: 0,
-      tablet: 0,
-    };
+    if (!report || !report.rows || report.rows.length === 0) {
+      return {
+        desktop: 0,
+        mobile: 0,
+        tablet: 0,
+      };
+    }
+
+    try {
+      const result = {
+        desktop: 0,
+        mobile: 0,
+        tablet: 0,
+      };
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+        const deviceCategory = (dimensionValues[0]?.value || '').toLowerCase();
+        const users = parseInt(metricValues[0]?.value || '0');
+
+        if (deviceCategory === 'desktop') {
+          result.desktop += users;
+        } else if (deviceCategory === 'mobile') {
+          result.mobile += users;
+        } else if (deviceCategory === 'tablet') {
+          result.tablet += users;
+        }
+      }
+
+      return result;
+    } catch (error) {
+      this.logger.error('Failed to extract device category', error);
+      return {
+        desktop: 0,
+        mobile: 0,
+        tablet: 0,
+      };
+    }
   }
 
   private extractTopCountries(report: any): Array<{
@@ -774,7 +953,29 @@ export class GA4AdvancedService {
     users: number;
     sessions: number;
   }> {
-    return [];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const countries: Array<{ country: string; users: number; sessions: number }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        countries.push({
+          country: dimensionValues[0]?.value || '',
+          users: parseInt(metricValues[0]?.value || '0'),
+          sessions: parseInt(metricValues[1]?.value || '0'),
+        });
+      }
+
+      return countries;
+    } catch (error) {
+      this.logger.error('Failed to extract top countries', error);
+      return [];
+    }
   }
 
   private extractTopCities(report: any): Array<{
@@ -782,7 +983,29 @@ export class GA4AdvancedService {
     users: number;
     sessions: number;
   }> {
-    return [];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const cities: Array<{ city: string; users: number; sessions: number }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        cities.push({
+          city: dimensionValues[0]?.value || '',
+          users: parseInt(metricValues[0]?.value || '0'),
+          sessions: parseInt(metricValues[1]?.value || '0'),
+        });
+      }
+
+      return cities;
+    } catch (error) {
+      this.logger.error('Failed to extract top cities', error);
+      return [];
+    }
   }
 
   private extractTopProducts(report: any): Array<{
@@ -790,6 +1013,28 @@ export class GA4AdvancedService {
     itemRevenue: number;
     itemsPurchased: number;
   }> {
-    return [];
+    if (!report || !report.rows || report.rows.length === 0) {
+      return [];
+    }
+
+    try {
+      const products: Array<{ productName: string; itemRevenue: number; itemsPurchased: number }> = [];
+
+      for (const row of report.rows) {
+        const dimensionValues = row.dimensionValues || [];
+        const metricValues = row.metricValues || [];
+
+        products.push({
+          productName: dimensionValues[0]?.value || '',
+          itemRevenue: parseFloat(metricValues[0]?.value || '0'),
+          itemsPurchased: parseInt(metricValues[1]?.value || '0'),
+        });
+      }
+
+      return products;
+    } catch (error) {
+      this.logger.error('Failed to extract top products', error);
+      return [];
+    }
   }
 }
