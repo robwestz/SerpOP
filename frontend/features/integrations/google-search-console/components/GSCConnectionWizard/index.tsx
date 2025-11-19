@@ -16,6 +16,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { FeatureErrorBoundary } from '@/components/FeatureErrorBoundary';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -67,7 +68,7 @@ interface WizardState {
 // Main Component
 // ============================================================================
 
-export default function GSCConnectionWizard({
+function GSCConnectionWizardContent({
   onComplete,
   onCancel,
   existingConnections = [],
@@ -115,10 +116,9 @@ export default function GSCConnectionWizard({
       // Move to verification step
       setWizardState(prev => ({ ...prev, step: 'verification', isVerifying: false }));
 
-      // Wait a moment then complete
-      setTimeout(() => {
-        onComplete(connection);
-      }, 2000);
+      // Complete the wizard with the connection
+      // No setTimeout - complete immediately after verification
+      onComplete(connection);
     } catch (error) {
       setWizardState(prev => ({
         ...prev,
@@ -611,4 +611,13 @@ function validateSiteUrl(url: string, propertyType: 'domain' | 'url_prefix'): bo
       return false;
     }
   }
+}
+
+// Export wrapped with error boundary
+export default function GSCConnectionWizard(props: GSCConnectionWizardProps) {
+  return (
+    <FeatureErrorBoundary featureName="GSC Connection Wizard">
+      <GSCConnectionWizardContent {...props} />
+    </FeatureErrorBoundary>
+  );
 }

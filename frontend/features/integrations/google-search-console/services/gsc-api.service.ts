@@ -15,6 +15,7 @@
  */
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
+import { withRetry, RetryStrategies } from '@/lib/api/retry';
 import type {
   GSCConnection,
   GSCConnectionConfig,
@@ -96,10 +97,16 @@ class GSCApiService {
 
   /**
    * Get all GSC connections for the current tenant
+   * With retry logic for transient failures
    */
   async getConnections(): Promise<GSCConnection[]> {
-    const response = await this.client.get<GSCConnection[]>('/connections');
-    return response.data;
+    return withRetry(
+      async () => {
+        const response = await this.client.get<GSCConnection[]>('/connections');
+        return response.data;
+      },
+      RetryStrategies.standard
+    );
   }
 
   /**
@@ -171,13 +178,19 @@ class GSCApiService {
 
   /**
    * Trigger manual sync for a connection
+   * With aggressive retry for critical sync operations
    */
   async triggerSync(connectionId: string, dateRange?: { start: string; end: string }): Promise<GSCSyncJob> {
-    const response = await this.client.post<GSCSyncJob>(
-      `/connections/${connectionId}/sync`,
-      { dateRange }
+    return withRetry(
+      async () => {
+        const response = await this.client.post<GSCSyncJob>(
+          `/connections/${connectionId}/sync`,
+          { dateRange }
+        );
+        return response.data;
+      },
+      RetryStrategies.aggressive
     );
-    return response.data;
   }
 
   /**
@@ -194,16 +207,27 @@ class GSCApiService {
 
   /**
    * Get performance metrics for a site
+   * With retry logic and rate limit handling
    */
   async getPerformanceMetrics(
     connectionId: string,
     request: GSCApiRequest
   ): Promise<GSCPerformanceMetrics> {
-    const response = await this.client.post<GSCPerformanceMetrics>(
-      `/connections/${connectionId}/performance`,
-      request
+    return withRetry(
+      async () => {
+        const response = await this.client.post<GSCPerformanceMetrics>(
+          `/connections/${connectionId}/performance`,
+          request
+        );
+        return response.data;
+      },
+      {
+        ...RetryStrategies.rateLimit,
+        onRetry: (error, attempt, delay) => {
+          console.log(`[GSC] Retrying performance metrics (attempt ${attempt}) after ${delay}ms`);
+        },
+      }
     );
-    return response.data;
   }
 
   /**

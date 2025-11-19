@@ -7,6 +7,7 @@
 'use client';
 
 import React, { useMemo, useCallback } from 'react';
+import { FeatureErrorBoundary } from '@/components/FeatureErrorBoundary';
 import { useInfiniteActivityFeed, useActivityStats } from '../hooks/use-activity-feed';
 import { getActivityMetadata, formatActivityTime, type Activity, type ActivityType } from '../types';
 
@@ -41,7 +42,7 @@ const ActivityItem: React.FC<{ activity: Activity }> = ({ activity }) => {
   );
 };
 
-export const ActivityFeed: React.FC<ActivityFeedProps> = ({ teamId, limit = 50, filterTypes }) => {
+const ActivityFeedContent: React.FC<ActivityFeedProps> = ({ teamId, limit = 50, filterTypes }) => {
   const {
     data,
     fetchNextPage,
@@ -106,6 +107,15 @@ export const ActivityFeed: React.FC<ActivityFeedProps> = ({ teamId, limit = 50, 
         )}
       </div>
     </div>
+  );
+};
+
+// Export wrapped with error boundary
+const ActivityFeed: React.FC<ActivityFeedProps> = (props) => {
+  return (
+    <FeatureErrorBoundary featureName="Activity Feed">
+      <ActivityFeedContent {...props} />
+    </FeatureErrorBoundary>
   );
 };
 

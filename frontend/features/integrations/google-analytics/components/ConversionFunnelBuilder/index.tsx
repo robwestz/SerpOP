@@ -13,6 +13,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { FeatureErrorBoundary } from '@/components/FeatureErrorBoundary';
 import { useGA4Funnels } from '../../hooks/use-ga4-funnels';
 import type {
   ConversionFunnelBuilderProps,
@@ -262,7 +263,7 @@ function FunnelStepCard({
   );
 }
 
-export function ConversionFunnelBuilder({
+function ConversionFunnelBuilderContent({
   connectionId,
   funnel: initialFunnel,
   onSave,
@@ -657,5 +658,14 @@ export function ConversionFunnelBuilder({
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+// Export wrapped with error boundary
+export function ConversionFunnelBuilder(props: ConversionFunnelBuilderProps) {
+  return (
+    <FeatureErrorBoundary featureName="Conversion Funnel Builder">
+      <ConversionFunnelBuilderContent {...props} />
+    </FeatureErrorBoundary>
   );
 }

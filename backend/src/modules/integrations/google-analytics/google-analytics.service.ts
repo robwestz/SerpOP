@@ -28,7 +28,7 @@ export class GoogleAnalyticsService {
   ) {}
 
   /**
-   * Get authenticated API client
+   * Get authenticated API client with automatic token refresh
    */
   private async getAuthenticatedClient(userId: string, tenantId: string) {
     const connection = await this.oauthService.getConnection(
@@ -37,17 +37,43 @@ export class GoogleAnalyticsService {
       OAuthProvider.GOOGLE_ANALYTICS,
     );
 
-    return axios.create({
+    const client = axios.create({
       baseURL: this.GA_API_BASE,
       headers: {
         Authorization: `Bearer ${connection.accessToken}`,
         'Content-Type': 'application/json',
       },
     });
+
+    // Add response interceptor for automatic token refresh on 401 errors
+    client.interceptors.response.use(
+      response => response,
+      async error => {
+        if (error.response?.status === 401 && connection.refreshToken) {
+          this.logger.warn('Access token expired, refreshing...');
+
+          try {
+            // Refresh the token
+            const refreshedConnection = await this.oauthService.refreshAccessToken(connection.id);
+
+            // Retry the original request with new token
+            error.config.headers.Authorization = `Bearer ${refreshedConnection.accessToken}`;
+            return axios.request(error.config);
+          } catch (refreshError) {
+            this.logger.error('Token refresh failed', refreshError);
+            throw refreshError;
+          }
+        }
+
+        return Promise.reject(error);
+      },
+    );
+
+    return client;
   }
 
   /**
-   * Get authenticated admin API client
+   * Get authenticated admin API client with automatic token refresh
    */
   private async getAdminClient(userId: string, tenantId: string) {
     const connection = await this.oauthService.getConnection(
@@ -56,13 +82,39 @@ export class GoogleAnalyticsService {
       OAuthProvider.GOOGLE_ANALYTICS,
     );
 
-    return axios.create({
+    const client = axios.create({
       baseURL: this.GA_ADMIN_API_BASE,
       headers: {
         Authorization: `Bearer ${connection.accessToken}`,
         'Content-Type': 'application/json',
       },
     });
+
+    // Add response interceptor for automatic token refresh on 401 errors
+    client.interceptors.response.use(
+      response => response,
+      async error => {
+        if (error.response?.status === 401 && connection.refreshToken) {
+          this.logger.warn('Access token expired, refreshing...');
+
+          try {
+            // Refresh the token
+            const refreshedConnection = await this.oauthService.refreshAccessToken(connection.id);
+
+            // Retry the original request with new token
+            error.config.headers.Authorization = `Bearer ${refreshedConnection.accessToken}`;
+            return axios.request(error.config);
+          } catch (refreshError) {
+            this.logger.error('Token refresh failed', refreshError);
+            throw refreshError;
+          }
+        }
+
+        return Promise.reject(error);
+      },
+    );
+
+    return client;
   }
 
   /**

@@ -4,8 +4,10 @@ import { ConfigModule } from '@nestjs/config';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { BillingService } from './billing.service';
 import { BillingController } from './billing.controller';
+import { StripeIntegrationService } from './stripe-integration.service';
 import { Invoice } from './entities/invoice.entity';
 import { PaymentMethod } from './entities/payment-method.entity';
+import { Subscription } from '../subscription/entities/subscription.entity';
 
 /**
  * Billing Module
@@ -13,12 +15,12 @@ import { PaymentMethod } from './entities/payment-method.entity';
  */
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Invoice, PaymentMethod]),
+    TypeOrmModule.forFeature([Invoice, PaymentMethod, Subscription]),
     ConfigModule,
     EventEmitterModule.forRoot(),
   ],
   controllers: [BillingController],
-  providers: [BillingService],
-  exports: [BillingService],
+  providers: [BillingService, StripeIntegrationService],
+  exports: [BillingService, StripeIntegrationService],
 })
 export class BillingModule {}

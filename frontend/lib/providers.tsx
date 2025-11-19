@@ -5,6 +5,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider as NextThemesProvider } from 'next-themes'
 import { Toaster } from '@/components/ui/toaster'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
+import { CommandPalette } from '@/components/CommandPalette/CommandPalette'
+import { useCommandPalette } from '@/hooks/useCommandPalette'
+import { useAuthStore } from '@/lib/store/auth-store'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,6 +20,9 @@ const queryClient = new QueryClient({
 })
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  const palette = useCommandPalette()
+  const user = useAuthStore((state) => state.user)
+
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
@@ -27,6 +33,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
           disableTransitionOnChange
         >
           {children}
+          <CommandPalette
+            isOpen={palette.isOpen}
+            onClose={palette.close}
+            user={user}
+          />
           <Toaster />
         </NextThemesProvider>
       </QueryClientProvider>
