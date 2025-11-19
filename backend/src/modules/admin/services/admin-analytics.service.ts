@@ -141,10 +141,20 @@ export class AdminAnalyticsService {
 
   /**
    * Get usage analytics
+   *
+   * TODO: IMPLEMENTATION REQUIRED
+   * This method currently returns placeholder data.
+   * Requires implementation of usage tracking tables and aggregation logic.
    */
   async getUsageAnalytics(filters: AnalyticsFilterDto) {
-    // This would aggregate from usage tracking tables
-    // For now, return structure with mock data
+    this.logger.warn('getUsageAnalytics is returning placeholder data - implementation required');
+
+    // TODO: Implement actual usage tracking aggregation
+    // This requires:
+    // 1. Usage tracking table/collection
+    // 2. Aggregation queries for API calls, keyword tracking, competitor analysis, content analysis
+    // 3. Grouping by tenant and plan
+    // 4. Time-based filtering using filters.startDate/endDate
 
     return {
       totalApiCalls: 0,
@@ -154,25 +164,36 @@ export class AdminAnalyticsService {
       averageCallsPerTenant: 0,
       topFeatures: [],
       usageByPlan: {},
+      _placeholder: true, // Indicates this is placeholder data
     };
   }
 
   /**
    * Get geographic distribution
+   *
+   * TODO: IMPLEMENTATION REQUIRED
+   * This method currently returns hardcoded placeholder data.
+   * Requires implementation of geographic data collection and aggregation.
    */
   async getGeographicDistribution(filters: AnalyticsFilterDto) {
-    // This would aggregate user/tenant locations from metadata
-    // For now, return mock structure
+    this.logger.warn('getGeographicDistribution is returning hardcoded placeholder data - implementation required');
 
-    const mockDistribution = [
-      { country: 'United States', countryCode: 'US', userCount: 150, tenantCount: 45, revenue: 15000, percentage: 35 },
-      { country: 'United Kingdom', countryCode: 'GB', userCount: 80, tenantCount: 25, revenue: 8000, percentage: 20 },
-      { country: 'Germany', countryCode: 'DE', userCount: 60, tenantCount: 18, revenue: 6000, percentage: 15 },
-      { country: 'France', countryCode: 'FR', userCount: 50, tenantCount: 15, revenue: 5000, percentage: 12 },
-      { country: 'Canada', countryCode: 'CA', userCount: 40, tenantCount: 12, revenue: 4000, percentage: 10 },
+    // TODO: Implement actual geographic distribution
+    // This requires:
+    // 1. Storing user/tenant location data (IP-based geolocation or user-provided)
+    // 2. Aggregating users, tenants, and revenue by country
+    // 3. Calculating percentages based on total counts
+    // 4. Time-based filtering using filters.startDate/endDate
+
+    const placeholderDistribution = [
+      { country: 'United States', countryCode: 'US', userCount: 0, tenantCount: 0, revenue: 0, percentage: 0, _placeholder: true },
+      { country: 'United Kingdom', countryCode: 'GB', userCount: 0, tenantCount: 0, revenue: 0, percentage: 0, _placeholder: true },
+      { country: 'Germany', countryCode: 'DE', userCount: 0, tenantCount: 0, revenue: 0, percentage: 0, _placeholder: true },
+      { country: 'France', countryCode: 'FR', userCount: 0, tenantCount: 0, revenue: 0, percentage: 0, _placeholder: true },
+      { country: 'Canada', countryCode: 'CA', userCount: 0, tenantCount: 0, revenue: 0, percentage: 0, _placeholder: true },
     ];
 
-    return mockDistribution;
+    return placeholderDistribution;
   }
 
   /**
@@ -211,20 +232,33 @@ export class AdminAnalyticsService {
 
   /**
    * Get funnel analytics
+   *
+   * TODO: IMPLEMENTATION REQUIRED
+   * This method currently returns hardcoded placeholder data.
+   * Requires implementation of funnel tracking and conversion analytics.
    */
   async getFunnelAnalytics(filters: AnalyticsFilterDto) {
+    this.logger.warn('getFunnelAnalytics is returning hardcoded placeholder data - implementation required');
+
     const { startDate, endDate } = this.getDateRange(filters);
 
-    const stages = [
-      { stage: 'Signup', count: 1000, percentage: 100, dropOffRate: 0 },
-      { stage: 'Email Verification', count: 800, percentage: 80, dropOffRate: 20 },
-      { stage: 'First Login', count: 700, percentage: 70, dropOffRate: 12.5 },
-      { stage: 'Create Project', count: 500, percentage: 50, dropOffRate: 28.6 },
-      { stage: 'Add Keywords', count: 400, percentage: 40, dropOffRate: 20 },
-      { stage: 'Paid Conversion', count: 150, percentage: 15, dropOffRate: 62.5 },
+    // TODO: Implement actual funnel analytics
+    // This requires:
+    // 1. Event tracking system for user actions (signup, email verify, login, project creation, etc.)
+    // 2. Aggregation queries to count users at each stage
+    // 3. Conversion rate calculations between stages
+    // 4. Time-based filtering using startDate/endDate
+
+    const placeholderStages = [
+      { stage: 'Signup', count: 0, percentage: 100, dropOffRate: 0, _placeholder: true },
+      { stage: 'Email Verification', count: 0, percentage: 0, dropOffRate: 0, _placeholder: true },
+      { stage: 'First Login', count: 0, percentage: 0, dropOffRate: 0, _placeholder: true },
+      { stage: 'Create Project', count: 0, percentage: 0, dropOffRate: 0, _placeholder: true },
+      { stage: 'Add Keywords', count: 0, percentage: 0, dropOffRate: 0, _placeholder: true },
+      { stage: 'Paid Conversion', count: 0, percentage: 0, dropOffRate: 0, _placeholder: true },
     ];
 
-    return stages;
+    return placeholderStages;
   }
 
   /**
@@ -435,14 +469,21 @@ export class AdminAnalyticsService {
 
   /**
    * Helper: Get cohort retention
+   *
+   * TODO: IMPLEMENTATION REQUIRED
+   * This method currently returns placeholder retention data.
    */
   private async getCohortRetention(cohortDate: Date): Promise<Record<string, number>> {
-    // Calculate retention for each month after cohort
+    // TODO: Calculate actual retention for each month after cohort
+    // This requires:
+    // 1. Identifying tenants/users from the cohort (created in cohortDate month)
+    // 2. Checking which are still active in subsequent months
+    // 3. Calculating retention percentage for each month
     return {
-      month0: 100,
-      month1: 85,
-      month2: 75,
-      month3: 68,
+      month0: 0,
+      month1: 0,
+      month2: 0,
+      month3: 0,
     };
   }
 

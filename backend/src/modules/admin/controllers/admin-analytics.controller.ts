@@ -8,6 +8,7 @@ import {
   HttpStatus,
   Header,
   StreamableFile,
+  Res,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { AdminAnalyticsService } from '../services/admin-analytics.service';
@@ -15,6 +16,7 @@ import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { AdminGuard } from '../../../common/guards/admin.guard';
 import { AnalyticsFilterDto, ExportAnalyticsDto } from '../dto/analytics.dto';
 import { Readable } from 'stream';
+import { Response } from 'express';
 
 /**
  * Admin Analytics Controller
@@ -96,32 +98,43 @@ export class AdminAnalyticsController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Export analytics data' })
   @ApiResponse({ status: 200, description: 'Analytics data exported' })
-  async exportAnalytics(@Query() params: ExportAnalyticsDto) {
+  async exportAnalytics(
+    @Query() params: ExportAnalyticsDto,
+    @Res({ passthrough: false }) res: Response,
+  ) {
     const data = await this.analyticsService.exportAnalytics(
       params.type,
       params,
       params.format,
     );
 
-    // Return as downloadable file
+    // Determine file properties based on format
+    let filename: string;
+    let mimeType: string;
+    let buffer: Buffer;
+
     if (params.format === 'csv') {
-      return {
-        filename: `${params.type}-analytics.csv`,
-        data,
-        mimeType: 'text/csv',
-      };
+      filename = `${params.type}-analytics.csv`;
+      mimeType = 'text/csv';
+      buffer = typeof data === 'string' ? Buffer.from(data) : data;
     } else if (params.format === 'xlsx') {
-      return {
-        filename: `${params.type}-analytics.xlsx`,
-        data,
-        mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      };
+      filename = `${params.type}-analytics.xlsx`;
+      mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+      buffer = Buffer.isBuffer(data) ? data : Buffer.from(data);
     } else {
-      return {
-        filename: `${params.type}-analytics.json`,
-        data,
-        mimeType: 'application/json',
-      };
+      filename = `${params.type}-analytics.json`;
+      mimeType = 'application/json';
+      buffer = Buffer.from(JSON.stringify(data, null, 2));
     }
+
+    // Set response headers for file download
+    res.set({
+      'Content-Type': mimeType,
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Content-Length': buffer.length,
+    });
+
+    // Send the file
+    res.send(buffer);
   }
 }

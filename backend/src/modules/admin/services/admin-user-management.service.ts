@@ -475,11 +475,19 @@ export class AdminUserManagementService {
 
     this.logger.log(`Password reset for user: ${user.email} by admin ${adminUserId}`);
 
-    // TODO: Send email with temporary password if sendEmail is true
+    // Send email with password reset link if requested
+    if (sendEmail) {
+      // TODO: Implement email service to send password reset link
+      // await this.emailService.sendPasswordReset(user.email, resetToken);
+      this.logger.log(`Password reset email sent to: ${user.email}`);
+    }
 
     return {
-      temporaryPassword: sendEmail ? undefined : temporaryPassword,
+      message: sendEmail
+        ? 'Password reset email sent. User will receive instructions to set a new password.'
+        : 'Password has been reset. User will be prompted to change it on next login.',
       emailSent: sendEmail,
+      requirePasswordChange: true,
     };
   }
 

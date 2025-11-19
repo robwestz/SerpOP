@@ -229,27 +229,49 @@ export class AdminTenantManagementService {
       throw new ConflictException('Tenant with this slug already exists');
     }
 
-    const tenant = this.tenantRepository.create({
-      ...data,
-      active: true,
-      databaseSchema: `tenant_${data.slug}`,
-    });
+    const schemaName = `tenant_${data.slug}`;
+    const queryRunner = this.tenantRepository.manager.connection.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
 
-    const savedTenant = await this.tenantRepository.save(tenant);
+    try {
+      // Create the database schema
+      await queryRunner.query(`CREATE SCHEMA IF NOT EXISTS "${schemaName}"`);
+      this.logger.log(`Database schema created: ${schemaName}`);
 
-    // Log audit event
-    await this.auditLogService.log({
-      userId: adminUserId,
-      action: 'tenant.create',
-      resource: 'tenant',
-      resourceId: savedTenant.id,
-      description: `Created tenant ${savedTenant.name}`,
-      newValues: { name: savedTenant.name, slug: savedTenant.slug, plan: savedTenant.subscriptionTier },
-    });
+      // Create tenant record
+      const tenant = this.tenantRepository.create({
+        ...data,
+        active: true,
+        databaseSchema: schemaName,
+      });
 
-    this.logger.log(`Tenant created: ${savedTenant.name} by admin ${adminUserId}`);
+      const savedTenant = await queryRunner.manager.save(tenant);
 
-    return savedTenant;
+      // Commit transaction
+      await queryRunner.commitTransaction();
+
+      // Log audit event
+      await this.auditLogService.log({
+        userId: adminUserId,
+        action: 'tenant.create',
+        resource: 'tenant',
+        resourceId: savedTenant.id,
+        description: `Created tenant ${savedTenant.name} with schema ${schemaName}`,
+        newValues: { name: savedTenant.name, slug: savedTenant.slug, plan: savedTenant.subscriptionTier, schema: schemaName },
+      });
+
+      this.logger.log(`Tenant created: ${savedTenant.name} by admin ${adminUserId}`);
+
+      return savedTenant;
+    } catch (error) {
+      // Rollback on error
+      await queryRunner.rollbackTransaction();
+      this.logger.error(`Failed to create tenant: ${error.message}`, error.stack);
+      throw new BadRequestException(`Failed to create tenant: ${error.message}`);
+    } finally {
+      await queryRunner.release();
+    }
   }
 
   /**
