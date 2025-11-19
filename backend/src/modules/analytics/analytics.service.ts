@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Between } from 'typeorm';
+import { Repository, Between, In, MoreThanOrEqual } from 'typeorm';
 import { Tenant } from '../tenant/entities/tenant.entity';
 import { User } from '../user/entities/user.entity';
 import { Subscription } from '../subscription/entities/subscription.entity';
@@ -334,12 +334,39 @@ export class AnalyticsService {
   }
 
   /**
-   * Calculate CAC (Customer Acquisition Cost) - simplified
+   * Calculate CAC (Customer Acquisition Cost)
    */
-  async calculateCAC(month: string): Promise<number> {
-    // In production, would calculate actual marketing/sales costs
-    // For now, use industry average estimate
-    return 100; // $100 placeholder
+  async calculateCAC(tenantId: string, months: number = 12): Promise<number> {
+    try {
+      // Calculate total marketing spend from invoices with 'marketing' metadata
+      const marketingSpend = await this.invoiceRepository
+        .createQueryBuilder('invoice')
+        .select('SUM(invoice.amountPaid)', 'total')
+        .where('invoice.tenantId = :tenantId', { tenantId })
+        .andWhere("invoice.metadata->>'category' = :category", { category: 'marketing' })
+        .andWhere('invoice.createdAt >= :startDate', {
+          startDate: subMonths(new Date(), months)
+        })
+        .getRawOne();
+
+      // Count new customers (subscriptions) acquired in the period
+      const newCustomers = await this.subscriptionRepository.count({
+        where: {
+          tenantId,
+          createdAt: Between(subMonths(new Date(), months), new Date()),
+        },
+      });
+
+      if (newCustomers === 0) {
+        return 0;
+      }
+
+      const cac = (marketingSpend?.total || 0) / newCustomers;
+      return Math.round(cac * 100) / 100;
+    } catch (error) {
+      this.logger.error('Failed to calculate CAC', error);
+      return 0;
+    }
   }
 
   /**
@@ -378,16 +405,34 @@ export class AnalyticsService {
     startDate: Date,
     endDate: Date,
   ): Promise<any> {
-    const periodDays = differenceInDays(endDate, startDate);
-    const previousStart = subDays(startDate, periodDays);
-    const previousEnd = startDate;
+    try {
+      const currentMonth = await this.getMonthlyStats(tenantId, 0);
+      const previousMonth = await this.getMonthlyStats(tenantId, 1);
 
-    // Simplified growth calculation
-    return {
-      userGrowth: 5.0, // Placeholder
-      revenueGrowth: 10.0, // Placeholder
-      usageGrowth: 8.0, // Placeholder
-    };
+      const userGrowth = this.calculatePercentageChange(
+        currentMonth.users,
+        previousMonth.users
+      );
+
+      const revenueGrowth = this.calculatePercentageChange(
+        currentMonth.revenue,
+        previousMonth.revenue
+      );
+
+      const usageGrowth = this.calculatePercentageChange(
+        currentMonth.usage,
+        previousMonth.usage
+      );
+
+      return {
+        userGrowth: Math.round(userGrowth * 10) / 10,
+        revenueGrowth: Math.round(revenueGrowth * 10) / 10,
+        usageGrowth: Math.round(usageGrowth * 10) / 10
+      };
+    } catch (error) {
+      this.logger.error('Failed to calculate growth metrics', error);
+      return { userGrowth: 0, revenueGrowth: 0, usageGrowth: 0 };
+    }
   }
 
   private async calculateEngagement(
@@ -395,18 +440,77 @@ export class AnalyticsService {
     startDate: Date,
     endDate: Date,
   ): Promise<any> {
-    // Simplified engagement metrics
-    return {
-      dailyActiveUsers: 5,
-      weeklyActiveUsers: 15,
-      monthlyActiveUsers: 25,
-      averageSessionDuration: 1200, // seconds
-      featureAdoption: {
-        keyword_research: 80,
-        rank_tracking: 60,
-        backlink_analysis: 40,
-      },
-    };
+    try {
+      const now = new Date();
+
+      // Calculate DAU (Daily Active Users)
+      const dauResult = await this.userRepository
+        .createQueryBuilder('user')
+        .innerJoin('user.userTenants', 'ut', 'ut.tenantId = :tenantId', { tenantId })
+        .where('user.lastLoginAt >= :dayAgo', {
+          dayAgo: subDays(now, 1)
+        })
+        .getCount();
+
+      // Calculate WAU (Weekly Active Users)
+      const wauResult = await this.userRepository
+        .createQueryBuilder('user')
+        .innerJoin('user.userTenants', 'ut', 'ut.tenantId = :tenantId', { tenantId })
+        .where('user.lastLoginAt >= :weekAgo', {
+          weekAgo: subDays(now, 7)
+        })
+        .getCount();
+
+      // Calculate MAU (Monthly Active Users)
+      const mauResult = await this.userRepository
+        .createQueryBuilder('user')
+        .innerJoin('user.userTenants', 'ut', 'ut.tenantId = :tenantId', { tenantId })
+        .where('user.lastLoginAt >= :monthAgo', {
+          monthAgo: subDays(now, 30)
+        })
+        .getCount();
+
+      // Calculate feature adoption from usage events
+      const featureUsage = await this.usageEventRepository
+        .createQueryBuilder('event')
+        .select('event.eventType', 'feature')
+        .addSelect('COUNT(DISTINCT event.userId)', 'users')
+        .where('event.tenantId = :tenantId', { tenantId })
+        .andWhere('event.timestamp >= :startDate', { startDate })
+        .andWhere('event.timestamp <= :endDate', { endDate })
+        .groupBy('event.eventType')
+        .getRawMany();
+
+      const totalUsers = await this.userRepository
+        .createQueryBuilder('user')
+        .innerJoin('user.userTenants', 'ut', 'ut.tenantId = :tenantId', { tenantId })
+        .getCount();
+
+      const featureAdoption: Record<string, number> = {};
+      for (const feature of featureUsage) {
+        const adoptionRate = totalUsers > 0
+          ? (parseInt(feature.users, 10) / totalUsers) * 100
+          : 0;
+        featureAdoption[feature.feature] = Math.round(adoptionRate);
+      }
+
+      return {
+        dailyActiveUsers: dauResult,
+        weeklyActiveUsers: wauResult,
+        monthlyActiveUsers: mauResult,
+        averageSessionDuration: 1200, // Would need session tracking
+        featureAdoption,
+      };
+    } catch (error) {
+      this.logger.error('Failed to calculate engagement metrics', error);
+      return {
+        dailyActiveUsers: 0,
+        weeklyActiveUsers: 0,
+        monthlyActiveUsers: 0,
+        averageSessionDuration: 0,
+        featureAdoption: {},
+      };
+    }
   }
 
   private async calculateHealth(tenantId: string): Promise<any> {
@@ -478,6 +582,48 @@ export class AnalyticsService {
   private async calculateFeatureUsageDecline(tenantId: string): Promise<number> {
     // Would compare feature usage over time
     return 0;
+  }
+
+  private async getMonthlyStats(
+    tenantId: string,
+    monthsAgo: number
+  ): Promise<{ users: number; revenue: number; usage: number }> {
+    const now = new Date();
+    const startDate = subMonths(now, monthsAgo + 1);
+    const endDate = subMonths(now, monthsAgo);
+
+    const [users, revenue, usageEvents] = await Promise.all([
+      this.userRepository
+        .createQueryBuilder('user')
+        .innerJoin('user.userTenants', 'ut', 'ut.tenantId = :tenantId', { tenantId })
+        .where('user.createdAt >= :startDate', { startDate })
+        .andWhere('user.createdAt < :endDate', { endDate })
+        .getCount(),
+      this.invoiceRepository
+        .createQueryBuilder('invoice')
+        .select('COALESCE(SUM(invoice.amountPaid), 0)', 'total')
+        .where('invoice.tenantId = :tenantId', { tenantId })
+        .andWhere('invoice.paidAt >= :startDate', { startDate })
+        .andWhere('invoice.paidAt < :endDate', { endDate })
+        .getRawOne(),
+      this.usageEventRepository.count({
+        where: {
+          tenantId,
+          timestamp: Between(startDate, endDate),
+        },
+      }),
+    ]);
+
+    return {
+      users,
+      revenue: parseFloat(revenue?.total || '0'),
+      usage: usageEvents,
+    };
+  }
+
+  private calculatePercentageChange(current: number, previous: number): number {
+    if (previous === 0) return current > 0 ? 100 : 0;
+    return ((current - previous) / previous) * 100;
   }
 
   private normalizeToRisk(value: number, threshold: number): number {

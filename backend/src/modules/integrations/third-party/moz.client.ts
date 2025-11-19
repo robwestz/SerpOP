@@ -40,15 +40,34 @@ export class MozClient implements ISEOClient {
       return config;
     });
 
-    // Add rate limiting interceptor
+    // Add rate limiting interceptor with exponential backoff
     this.client.interceptors.response.use(
       response => response,
       async error => {
-        if (error.response?.status === 429) {
-          this.logger.warn('Moz rate limit exceeded, waiting...');
-          await this.sleep(60000);
-          return this.client.request(error.config);
+        const config = error.config;
+
+        // Initialize retry count if not present
+        if (!config.__retryCount) {
+          config.__retryCount = 0;
         }
+
+        // Max 5 retries for rate limiting
+        const maxRetries = 5;
+
+        if (error.response?.status === 429 && config.__retryCount < maxRetries) {
+          config.__retryCount++;
+
+          // Exponential backoff: 1s, 2s, 4s, 8s, 16s (max 32s)
+          const backoffMs = Math.min(Math.pow(2, config.__retryCount - 1) * 1000, 32000);
+
+          this.logger.warn(
+            `Moz rate limit exceeded. Retry ${config.__retryCount}/${maxRetries} after ${backoffMs}ms`
+          );
+
+          await this.sleep(backoffMs);
+          return this.client.request(config);
+        }
+
         return Promise.reject(error);
       },
     );
