@@ -113,68 +113,66 @@ A comprehensive SEO platform that unifies 50+ tools into one powerful interface:
 10. **Kappa (10K LOC)** - Business Logic
 ## 🚀 Quick Start
 
-### Option 1: Complete Platform Deployment (2 Steps)
+### ⚡ Lokal Utveckling (3 Minuter)
 
-#### Step 1: Install Platform
+**Metod 1: Automatisk start (REKOMMENDERAT)**
 ```bash
-git clone https://github.com/YOUR-USERNAME/seo-intelligence-platform.git
-cd seo-intelligence-platform
-bash scripts/install.sh
-```
-
-#### Step 2: Start Production Server
-```bash
-# Using npm
-cd frontend && npm run start:prod
-
-# Or using Docker
-docker-compose up -d
-```
-
-**That's it!** The platform is now running at http://localhost:3000
-
-### Option 2: Development Mode
-```bash
-# Clone repository
-git clone https://github.com/YOUR-USERNAME/seo-intelligence-platform.git
+# Klona projektet
+git clone https://github.com/robwestz/seo-intelligence-platform.git
 cd seo-intelligence-platform
 
-# Install dependencies
-cd frontend && npm install
+# Starta hela plattformen
+./scripts/start-local.sh
 
-# Start development server
-npm run dev
+# Öppna i webbläsare
+# Frontend: http://localhost:3001
+# API Docs: http://localhost:3000/api/docs
 ```
 
-### Option 3: Docker Deployment
+**Metod 2: Med utvecklingsverktyg**
 ```bash
-# Clone repository
-git clone https://github.com/YOUR-USERNAME/seo-intelligence-platform.git
+# Startar plattformen + Adminer, Mongo Express, Redis Commander, Kafka UI
+./scripts/start-local.sh --with-tools
+```
+
+**Se**: [LOCAL_SETUP_GUIDE.md](./LOCAL_SETUP_GUIDE.md) | [QUICK_START.md](./QUICK_START.md)
+
+### 🌐 Produktionsdrift (30 Minuter)
+
+**Förutsättningar:**
+- Server med Ubuntu 22.04+ (16GB+ RAM)
+- Registrerad domän med DNS-åtkomst
+
+**Deployment:**
+```bash
+# På servern - installera Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+# Klona och konfigurera
+git clone https://github.com/robwestz/seo-intelligence-platform.git
 cd seo-intelligence-platform
+cp .env.production.example .env.production
+nano .env.production  # Uppdatera domän och secrets
 
-# Deploy with Docker Compose
-bash scripts/deploy.sh
+# Deploy (sätter upp SSL automatiskt via Let's Encrypt)
+./scripts/deploy-production.sh --initial
 ```
 
-### Option 4: Build From Scratch (Advanced)
-For developers who want to understand the orchestration:
+**Se**: [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) | [DEPLOYMENT_README.md](./DEPLOYMENT_README.md)
 
-1. Clone Repository
-```bash
-git clone https://github.com/YOUR-USERNAME/seo-intelligence-platform.git
-cd seo-intelligence-platform
-```
+---
 
-2. Read the Master Prompt
-Open `seo-intelligence-platform/prompts/seo-platform-leader.md`
+## 📚 Dokumentation
 
-3. Start Orchestration
-```bash
-./start-seo-platform.sh
-```
+| Guide | Beskrivning | När Används |
+|-------|-------------|-------------|
+| **[QUICK_START.md](./QUICK_START.md)** | ⚡ Snabbstart (3 min) | **START HÄR** |
+| **[LOCAL_SETUP_GUIDE.md](./LOCAL_SETUP_GUIDE.md)** | 🏠 Detaljerad lokal setup | Lokal utveckling |
+| **[DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)** | 🚀 Produktions deployment | Live deployment |
+| **[DEPLOYMENT_README.md](./DEPLOYMENT_README.md)** | 📋 Deployment översikt | Snabb referens |
 
-4. Begin Building
-Open 10 LLM instances (Alpha → Kappa) and follow orchestration guide
+---
 ## 💼 Business Model
 | Tier | Price | Limits |
 |------|-------|--------|

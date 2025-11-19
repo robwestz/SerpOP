@@ -1,0 +1,510 @@
+# ==============================================================================
+# SEO Intelligence Platform - Complete Local Development Stack
+#
+# This configuration runs the entire platform locally with all services
+#
+# Quick Start:
+#   1. Copy .env.local.example to .env.local and configure
+#   2. Run: docker-compose -f docker-compose.local.yml up -d
+#   3. Access: http://localhost (or http://localhost:3001 for frontend)
+# ==============================================================================
+
+version: '3.9'
+
+services:
+  # ============================================
+  # Infrastructure Services
+  # ============================================
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: seo-postgres-local
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-seo_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-seo_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-seo_dev_password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-seo_user} -d ${POSTGRES_DB:-seo_platform}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7.0
+    container_name: seo-mongodb-local
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-seo_admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-mongo_dev_password}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-seo_crawl_data}
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: seo-redis-local
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redis_dev_password}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: seo-elasticsearch-local
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=false
+      - xpack.security.http.ssl.enabled=false
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    ports:
+      - "${ELASTICSEARCH_PORT:-9200}:9200"
+      - "9300:9300"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - seo-network
+    restart: unless-stopped
+    mem_limit: 1g
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: seo-zookeeper-local
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_LOG4J_ROOT_LOGLEVEL: WARN
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_logs:/var/lib/zookeeper/log
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: seo-kafka-local
+    depends_on:
+      zookeeper:
+        condition: service_started
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      KAFKA_LOG4J_ROOT_LOGLEVEL: WARN
+    ports:
+      - "29092:29092"
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+  # ============================================
+  # Application Services
+  # ============================================
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development
+    container_name: seo-backend-local
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: ${BACKEND_PORT:-3000}
+      API_PREFIX: ${API_PREFIX:-api/v1}
+
+      # Database
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${POSTGRES_DB:-seo_platform}
+      DATABASE_USER: ${POSTGRES_USER:-seo_user}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-seo_dev_password}
+      DATABASE_SCHEMA: public
+      DATABASE_SYNC: ${DATABASE_SYNC:-true}
+      DATABASE_LOGGING: ${DATABASE_LOGGING:-true}
+
+      # Redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_dev_password}
+      REDIS_DB: 0
+      REDIS_TTL: 3600
+
+      # Kafka
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: seo-platform-backend
+      KAFKA_GROUP_ID: seo-platform-consumer-group
+
+      # JWT
+      JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret_change_in_production_12345678}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev_refresh_secret_change_in_production_12345678}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+
+      # CORS
+      CORS_ENABLED: 'true'
+      CORS_ORIGINS: http://localhost:3001,http://localhost:80,http://localhost
+
+      # Rate Limiting
+      RATE_LIMIT_TTL: 60
+      RATE_LIMIT_LIMIT: 1000
+
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+      LOG_FORMAT: json
+
+      # Swagger
+      SWAGGER_ENABLED: 'true'
+      SWAGGER_PATH: api/docs
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/package.json:/app/package.json
+      - backend_node_modules:/app/node_modules
+    networks:
+      - seo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  crawler:
+    build:
+      context: ./crawler
+      dockerfile: Dockerfile.crawler
+      target: development
+    container_name: seo-crawler-local
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USER:-seo_admin}:${MONGO_PASSWORD:-mongo_dev_password}@mongodb:27017/${MONGO_DB:-seo_crawl_data}?authSource=admin
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_dev_password}
+      KAFKA_BROKERS: kafka:9092
+      CRAWLER_WORKERS: ${CRAWLER_WORKERS:-5}
+      CRAWLER_RATE_LIMIT: ${CRAWLER_RATE_LIMIT:-50}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+    ports:
+      - "${CRAWLER_PORT:-8080}:8080"
+    volumes:
+      - ./crawler:/app
+    networks:
+      - seo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  renderer:
+    build:
+      context: ./crawler
+      dockerfile: Dockerfile.renderer
+      target: development
+    container_name: seo-renderer-local
+    depends_on:
+      - kafka
+      - redis
+    environment:
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_dev_password}
+      KAFKA_BROKERS: kafka:9092
+      CHROME_BIN: /usr/bin/chromium-browser
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+    ports:
+      - "${RENDERER_PORT:-8081}:8081"
+    volumes:
+      - ./crawler/renderer:/app
+    networks:
+      - seo-network
+    restart: unless-stopped
+    shm_size: '2gb'
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  scheduler:
+    build:
+      context: ./crawler
+      dockerfile: Dockerfile.scheduler
+      target: development
+    container_name: seo-scheduler-local
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USER:-seo_admin}:${MONGO_PASSWORD:-mongo_dev_password}@mongodb:27017/${MONGO_DB:-seo_crawl_data}?authSource=admin
+      KAFKA_BROKERS: kafka:9092
+      SCHEDULER_INTERVAL: ${SCHEDULER_INTERVAL:-300}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+    volumes:
+      - ./crawler/scheduler:/app
+    networks:
+      - seo-network
+    restart: unless-stopped
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+      target: development
+    container_name: seo-ml-service-local
+    depends_on:
+      - redis
+      - kafka
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_dev_password}
+      KAFKA_BROKERS: kafka:9092
+      MODEL_PATH: /app/models
+      WORKERS: ${ML_WORKERS:-2}
+      LOG_LEVEL: ${LOG_LEVEL:-debug}
+    ports:
+      - "${ML_SERVICE_PORT:-8000}:8000"
+    volumes:
+      - ./ml-service:/app
+      - ml_models:/app/models
+    networks:
+      - seo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: seo-frontend-local
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000/api/v1}
+      NEXT_PUBLIC_WS_URL: ${NEXT_PUBLIC_WS_URL:-ws://localhost:3000}
+      NEXT_PUBLIC_APP_NAME: ${APP_NAME:-SEO Intelligence Platform}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3001}
+    ports:
+      - "${FRONTEND_PORT:-3001}:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/package.json:/app/package.json
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
+    networks:
+      - seo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ============================================
+  # Nginx Reverse Proxy (Optional)
+  # ============================================
+
+  nginx:
+    image: nginx:alpine
+    container_name: seo-nginx-local
+    depends_on:
+      - frontend
+      - backend
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./infrastructure/nginx/local.conf:/etc/nginx/nginx.conf:ro
+      - ./infrastructure/nginx/ssl:/etc/nginx/ssl:ro
+    networks:
+      - seo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================
+  # Development Tools (Optional)
+  # ============================================
+
+  adminer:
+    image: adminer:latest
+    container_name: seo-adminer-local
+    depends_on:
+      - postgres
+    ports:
+      - "${ADMINER_PORT:-8082}:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha
+    networks:
+      - seo-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+  mongo-express:
+    image: mongo-express:latest
+    container_name: seo-mongo-express-local
+    depends_on:
+      - mongodb
+    ports:
+      - "${MONGO_EXPRESS_PORT:-8083}:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_USER:-seo_admin}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_PASSWORD:-mongo_dev_password}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_USER:-seo_admin}:${MONGO_PASSWORD:-mongo_dev_password}@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USER:-admin}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:-admin}
+    networks:
+      - seo-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: seo-redis-commander-local
+    depends_on:
+      - redis
+    ports:
+      - "${REDIS_COMMANDER_PORT:-8084}:8081"
+    environment:
+      REDIS_HOSTS: local:redis:6379:0:${REDIS_PASSWORD:-redis_dev_password}
+    networks:
+      - seo-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: seo-kafka-ui-local
+    depends_on:
+      - kafka
+    ports:
+      - "${KAFKA_UI_PORT:-8085}:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    networks:
+      - seo-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+# ============================================
+# Networks
+# ============================================
+
+networks:
+  seo-network:
+    driver: bridge
+    name: seo-platform-local
+
+# ============================================
+# Volumes
+# ============================================
+
+volumes:
+  postgres_data:
+    name: seo-postgres-data-local
+  mongodb_data:
+    name: seo-mongodb-data-local
+  mongodb_config:
+    name: seo-mongodb-config-local
+  redis_data:
+    name: seo-redis-data-local
+  elasticsearch_data:
+    name: seo-elasticsearch-data-local
+  zookeeper_data:
+    name: seo-zookeeper-data-local
+  zookeeper_logs:
+    name: seo-zookeeper-logs-local
+  ml_models:
+    name: seo-ml-models-local
+  backend_node_modules:
+    name: seo-backend-node-modules-local
+  frontend_node_modules:
+    name: seo-frontend-node-modules-local
+  frontend_next:
+    name: seo-frontend-next-local
