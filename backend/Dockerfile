@@ -10,7 +10,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci --omit=dev && \
+RUN npm ci && \
     npm cache clean --force
 
 # Copy source code
@@ -28,7 +28,7 @@ RUN apk add --no-cache tini ca-certificates tzdata
 WORKDIR /app
 
 # Copy package files and install production dependencies
-COPY backend/package*.json ./
+COPY package*.json ./
 RUN npm ci --only=production && \
     npm cache clean --force
 
