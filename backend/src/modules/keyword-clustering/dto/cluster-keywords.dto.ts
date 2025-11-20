@@ -38,6 +38,13 @@ export class ClusteringOptionsDto {
 
 export class ClusterKeywordsDto {
   @ApiProperty({
+    description: 'Project ID for the keywords',
+    example: '123e4567-e89b-12d3-a456-426614174000',
+  })
+  @IsString()
+  projectId: string;
+
+  @ApiProperty({
     description: 'List of keywords to cluster',
     example: ['running shoes', 'best running shoes', 'cheap running shoes'],
     type: [String],

@@ -32,20 +32,13 @@ export class KeywordClusteringController {
     description: 'Keywords successfully clustered',
   })
   async clusterKeywords(@Body() clusterKeywordsDto: ClusterKeywordsDto) {
-    return this.keywordClusteringService.clusterKeywords(
-      clusterKeywordsDto.keywords,
-      clusterKeywordsDto.options,
-    );
-  }
-
-  @Post('analyze-clusters')
-  @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Analyze existing keyword clusters' })
-  @ApiResponse({
-    status: 200,
-    description: 'Cluster analysis completed',
-  })
-  async analyzeClusters(@Body() body: { clusterIds: string[] }) {
-    return this.keywordClusteringService.analyzeClusters(body.clusterIds);
+    return this.keywordClusteringService.clusterKeywords({
+      projectId: clusterKeywordsDto.projectId,
+      keywords: clusterKeywordsDto.keywords,
+      method: clusterKeywordsDto.options?.algorithm === 'hierarchical' 
+        ? 'hierarchical' 
+        : 'semantic',
+      threshold: clusterKeywordsDto.options?.similarityThreshold,
+    });
   }
 }
