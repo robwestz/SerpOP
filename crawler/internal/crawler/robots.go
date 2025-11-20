@@ -256,6 +256,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 								zap.Duration("duration", delay),
 							)
 						} else if inWildcardBlock && wildcardDelay == 0 {
+							// Use first wildcard delay found (most conservative approach)
 							wildcardDelay = delay
 							rc.logger.Debug("found wildcard crawl-delay",
 								zap.Float64("seconds", seconds),
@@ -291,6 +292,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 										zap.Duration("delay", delay),
 									)
 								} else if inWildcardBlock && wildcardDelay == 0 {
+									// Use first wildcard delay found (most conservative approach)
 									wildcardDelay = delay
 									rc.logger.Debug("found wildcard request-rate",
 										zap.Float64("requests", requests),
