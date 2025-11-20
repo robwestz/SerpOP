@@ -200,7 +200,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 	var wildcardDelay time.Duration
 	inMatchingBlock := false
 	inWildcardBlock := false
-	inUserAgentBlock := false
+	hasSeenRule := false
 
 	// Normalize user agent for matching
 	normalizedUA := strings.ToLower(strings.TrimSpace(userAgent))
@@ -218,11 +218,11 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 			agentStr := strings.TrimSpace(line[11:])
 			normalizedAgent := strings.ToLower(agentStr)
 			
-			// If we weren't in a user-agent block before, start a new one
-			if !inUserAgentBlock {
-				inUserAgentBlock = true
+			// If we've seen rules before, this starts a NEW block
+			if hasSeenRule {
 				inMatchingBlock = false
 				inWildcardBlock = false
+				hasSeenRule = false
 			}
 			
 			// Check if this agent matches our target
@@ -234,10 +234,11 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 			continue
 		}
 
-		// If we hit a non-user-agent line after user-agent lines, we're processing rules for that block
-		if inUserAgentBlock {
+		// Check if we're in a user-agent block (i.e., we've seen at least one user-agent line)
+		if inMatchingBlock || inWildcardBlock {
 			// Check for Crawl-delay directive
 			if strings.HasPrefix(lower, "crawl-delay:") {
+				hasSeenRule = true
 				delayStr := strings.TrimSpace(line[12:])
 
 				// Parse delay as seconds (can be float)
@@ -254,7 +255,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 								zap.Float64("seconds", seconds),
 								zap.Duration("duration", delay),
 							)
-						} else if inWildcardBlock && matchedDelay == 0 {
+						} else if inWildcardBlock && wildcardDelay == 0 {
 							wildcardDelay = delay
 							rc.logger.Debug("found wildcard crawl-delay",
 								zap.Float64("seconds", seconds),
@@ -269,6 +270,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 			// Also check for Request-rate (alternative to Crawl-delay)
 			// Format: Request-rate: 1/10 (1 request per 10 seconds)
 			if strings.HasPrefix(lower, "request-rate:") {
+				hasSeenRule = true
 				rateStr := strings.TrimSpace(line[13:])
 				parts := strings.Split(rateStr, "/")
 				if len(parts) == 2 {
@@ -288,7 +290,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 										zap.Float64("seconds", seconds),
 										zap.Duration("delay", delay),
 									)
-								} else if inWildcardBlock && wildcardDelay == 0 && matchedDelay == 0 {
+								} else if inWildcardBlock && wildcardDelay == 0 {
 									wildcardDelay = delay
 									rc.logger.Debug("found wildcard request-rate",
 										zap.Float64("requests", requests),
@@ -305,16 +307,9 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 
 			// Check if this is a directive that belongs to the user-agent block
 			if strings.HasPrefix(lower, "allow:") || strings.HasPrefix(lower, "disallow:") {
+				hasSeenRule = true
 				// These belong to the current block, continue processing
 				continue
-			}
-
-			// If we hit a line that's not a recognized directive, end the current block
-			// (unless it's a sitemap, which is global)
-			if !strings.HasPrefix(lower, "sitemap:") {
-				inUserAgentBlock = false
-				inMatchingBlock = false
-				inWildcardBlock = false
 			}
 		}
 	}
