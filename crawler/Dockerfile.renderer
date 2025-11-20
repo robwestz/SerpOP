@@ -22,7 +22,7 @@ WORKDIR /app
 COPY renderer/package*.json ./
 
 # Install dependencies
-RUN npm ci --only=production --legacy-peer-deps
+RUN npm ci --only=production
 
 # Copy source code
 COPY renderer/ ./
