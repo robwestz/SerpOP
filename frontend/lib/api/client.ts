@@ -119,7 +119,7 @@ class ApiClient {
     this.client.interceptors.response.use(
       (response) => response,
       async (error: AxiosError) => {
-        const originalRequest = error.config as any
+        const originalRequest = error.config as typeof error.config & { _retry?: boolean }
 
         if (error.response?.status === 401 && !originalRequest._retry) {
           originalRequest._retry = true
@@ -212,17 +212,17 @@ class ApiClient {
     return response.data
   }
 
-  async post<T>(url: string, data?: any, config: AxiosRequestConfig = {}): Promise<T> {
+  async post<T, D = unknown>(url: string, data?: D, config: AxiosRequestConfig = {}): Promise<T> {
     const response = await this.client.post<T>(url, data, config)
     return response.data
   }
 
-  async put<T>(url: string, data?: any, config: AxiosRequestConfig = {}): Promise<T> {
+  async put<T, D = unknown>(url: string, data?: D, config: AxiosRequestConfig = {}): Promise<T> {
     const response = await this.client.put<T>(url, data, config)
     return response.data
   }
 
-  async patch<T>(url: string, data?: any, config: AxiosRequestConfig = {}): Promise<T> {
+  async patch<T, D = unknown>(url: string, data?: D, config: AxiosRequestConfig = {}): Promise<T> {
     const response = await this.client.patch<T>(url, data, config)
     return response.data
   }
