@@ -9,8 +9,8 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --omit=dev && \
+# Install all dependencies (including dev dependencies for build)
+RUN npm ci && \
     npm cache clean --force
 
 # Copy source code
@@ -18,6 +18,9 @@ COPY . ./
 
 # Build the application
 RUN npm run build
+
+# Prune to production dependencies only
+RUN npm prune --production
 
 # Final stage
 FROM node:20-alpine
@@ -27,13 +30,9 @@ RUN apk add --no-cache tini ca-certificates tzdata
 
 WORKDIR /app
 
-# Copy package files and install production dependencies
-COPY backend/package*.json ./
-RUN npm ci --only=production && \
-    npm cache clean --force
-
-# Copy built application from builder
+# Copy built application and production dependencies from builder
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
 
 # Create non-root user
 RUN addgroup -g 1000 nestjs && \
