@@ -10,9 +10,10 @@ import (
 
 // RateLimiter manages rate limiting per domain
 type RateLimiter struct {
-	limiters map[string]*rate.Limiter
-	mu       sync.RWMutex
-	config   RateLimiterConfig
+	limiters  map[string]*rate.Limiter
+	lastUsed  map[string]time.Time
+	mu        sync.RWMutex
+	config    RateLimiterConfig
 }
 
 // RateLimiterConfig holds configuration for rate limiting
@@ -40,6 +41,7 @@ func NewRateLimiter(config RateLimiterConfig) *RateLimiter {
 
 	rl := &RateLimiter{
 		limiters: make(map[string]*rate.Limiter),
+		lastUsed: make(map[string]time.Time),
 		config:   config,
 	}
 
@@ -77,6 +79,10 @@ func (rl *RateLimiter) getLimiter(domain string) *rate.Limiter {
 	rl.mu.RUnlock()
 
 	if exists {
+		// Update last used time
+		rl.mu.Lock()
+		rl.lastUsed[domain] = time.Now()
+		rl.mu.Unlock()
 		return limiter
 	}
 
@@ -86,11 +92,13 @@ func (rl *RateLimiter) getLimiter(domain string) *rate.Limiter {
 	// Double-check after acquiring write lock
 	limiter, exists = rl.limiters[domain]
 	if exists {
+		rl.lastUsed[domain] = time.Now()
 		return limiter
 	}
 
 	limiter = rate.NewLimiter(rl.config.DefaultRate, rl.config.DefaultBurst)
 	rl.limiters[domain] = limiter
+	rl.lastUsed[domain] = time.Now()
 	return limiter
 }
 
@@ -101,9 +109,26 @@ func (rl *RateLimiter) cleanup() {
 
 	for range ticker.C {
 		rl.mu.Lock()
-		// In a production system, you'd track last usage time
-		// For now, we keep all limiters
+
+		now := time.Now()
+		removed := 0
+
+		for domain, lastUsed := range rl.lastUsed {
+			if now.Sub(lastUsed) > rl.config.IdleTimeout {
+				delete(rl.limiters, domain)
+				delete(rl.lastUsed, domain)
+				removed++
+			}
+		}
+
 		rl.mu.Unlock()
+
+		// Log cleanup statistics if any limiters were removed
+		if removed > 0 {
+			// Note: Logger not available in this context, but in production
+			// you'd want to inject a logger and log cleanup stats
+			_ = removed
+		}
 	}
 }
 

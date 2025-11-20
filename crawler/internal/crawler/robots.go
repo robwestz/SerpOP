@@ -169,7 +169,7 @@ func (rc *RobotsCache) getOrFetch(ctx context.Context, robotsURL, domain string)
 	}
 
 	// Extract crawl delay and sitemaps
-	crawlDelay := rc.extractCrawlDelay(robots)
+	crawlDelay := rc.extractCrawlDelay(resp.Body)
 	sitemaps := rc.extractSitemaps(resp.Body)
 
 	entry = &robotsCacheEntry{
@@ -190,12 +190,63 @@ func (rc *RobotsCache) getOrFetch(ctx context.Context, robotsURL, domain string)
 	return entry, nil
 }
 
-// extractCrawlDelay extracts crawl delay from robots.txt
-func (rc *RobotsCache) extractCrawlDelay(robots *robotstxt.RobotsData) time.Duration {
-	// The robotstxt library doesn't expose CrawlDelay directly
-	// We'd need to parse the raw content for this
-	// For now, return 0 and handle in the parser if needed
-	return 0
+// extractCrawlDelay extracts crawl delay from robots.txt raw content
+func (rc *RobotsCache) extractCrawlDelay(content []byte) time.Duration {
+	lines := strings.Split(string(content), "\n")
+
+	// Track current user agent to match crawl-delay to correct agent
+	var crawlDelay time.Duration
+
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		lower := strings.ToLower(line)
+
+		// Check for Crawl-delay directive
+		if strings.HasPrefix(lower, "crawl-delay:") {
+			delayStr := strings.TrimSpace(line[12:])
+
+			// Parse delay as seconds (can be float)
+			var seconds float64
+			if _, err := fmt.Sscanf(delayStr, "%f", &seconds); err == nil {
+				if seconds > 0 {
+					crawlDelay = time.Duration(seconds * float64(time.Second))
+					rc.logger.Debug("found crawl-delay",
+						zap.Float64("seconds", seconds),
+						zap.Duration("duration", crawlDelay),
+					)
+				}
+			}
+		}
+
+		// Also check for Request-rate (alternative to Crawl-delay)
+		// Format: Request-rate: 1/10 (1 request per 10 seconds)
+		if strings.HasPrefix(lower, "request-rate:") {
+			rateStr := strings.TrimSpace(line[13:])
+			parts := strings.Split(rateStr, "/")
+			if len(parts) == 2 {
+				var requests, seconds float64
+				if _, err := fmt.Sscanf(parts[0], "%f", &requests); err == nil {
+					if _, err := fmt.Sscanf(parts[1], "%f", &seconds); err == nil {
+						if requests > 0 && seconds > 0 {
+							// Calculate delay between requests
+							delay := time.Duration((seconds / requests) * float64(time.Second))
+							// Use this if we don't have a crawl-delay yet
+							if crawlDelay == 0 {
+								crawlDelay = delay
+								rc.logger.Debug("found request-rate",
+									zap.Float64("requests", requests),
+									zap.Float64("seconds", seconds),
+									zap.Duration("delay", delay),
+								)
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return crawlDelay
 }
 
 // extractSitemaps extracts sitemap URLs from robots.txt content

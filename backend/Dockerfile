@@ -28,8 +28,8 @@ RUN apk add --no-cache tini ca-certificates tzdata
 WORKDIR /app
 
 # Copy package files and install production dependencies
-COPY package*.json ./
-RUN npm ci --omit=dev && \
+COPY backend/package*.json ./
+RUN npm ci --only=production && \
     npm cache clean --force
 
 # Copy built application from builder

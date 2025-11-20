@@ -7,9 +7,10 @@ RUN apk add --no-cache git ca-certificates tzdata
 WORKDIR /app
 
 # Copy go mod files
-COPY go.mod* go.sum* ./
+COPY go.mod ./
+COPY go.sum* ./
 
-# Download dependencies
+# Download dependencies and generate go.sum if needed
 RUN go mod download && go mod tidy
 
 # Copy source code

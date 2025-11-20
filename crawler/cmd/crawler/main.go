@@ -319,9 +319,11 @@ func (s *CrawlerService) processCrawlJob(ctx context.Context, msg *queue.CrawlMe
 		return nil
 	}
 
-	// Update job status
+	// Update job status to processing
 	if err := s.postgres.UpdateCrawlJobStatus(ctx, msg.JobID, "processing", nil); err != nil {
-		s.logger.Error("failed to update job status", zap.Error(err))
+		s.logger.Error("failed to update job status to processing", zap.Error(err))
+		// Return error to requeue the job - we can't proceed if we can't update status
+		return fmt.Errorf("failed to update job status to processing: %w", err)
 	}
 
 	// Crawl the URL
@@ -329,7 +331,10 @@ func (s *CrawlerService) processCrawlJob(ctx context.Context, msg *queue.CrawlMe
 	if err != nil {
 		s.logger.Error("crawl failed", zap.Error(err), zap.String("url", msg.URL))
 		errMsg := err.Error()
-		_ = s.postgres.UpdateCrawlJobStatus(ctx, msg.JobID, "failed", &errMsg)
+		// Try to update status to failed, but don't fail the entire job if this fails
+		if updateErr := s.postgres.UpdateCrawlJobStatus(ctx, msg.JobID, "failed", &errMsg); updateErr != nil {
+			s.logger.Error("failed to update job status to failed", zap.Error(updateErr))
+		}
 		return err
 	}
 
@@ -340,12 +345,20 @@ func (s *CrawlerService) processCrawlJob(ctx context.Context, msg *queue.CrawlMe
 	if result.StatusCode == 200 && crawler.IsHTMLContent(result.ContentType) {
 		if err := s.processHTMLPage(ctx, result, msg); err != nil {
 			s.logger.Error("failed to process HTML", zap.Error(err))
+			// Don't fail the entire job if HTML processing fails
+			// The page was still successfully crawled
 		}
 	}
 
-	// Update job status
+	// Update job status to completed
+	// This is critical - if we can't mark it completed, the job will be stuck in processing
 	if err := s.postgres.UpdateCrawlJobStatus(ctx, msg.JobID, "completed", nil); err != nil {
-		s.logger.Error("failed to update job status", zap.Error(err))
+		s.logger.Error("CRITICAL: failed to update job status to completed",
+			zap.Error(err),
+			zap.Int64("job_id", msg.JobID),
+		)
+		// Return error so Kafka can retry or move to DLQ
+		return fmt.Errorf("failed to update job status to completed: %w", err)
 	}
 
 	s.logger.Info("completed crawl job",
@@ -446,11 +459,50 @@ func (s *CrawlerService) queueChildURLs(ctx context.Context, links []parser.Extr
 	}
 
 	if len(messages) > 0 {
-		if err := s.kafkaQueue.PublishCrawlJobBatch(ctx, messages); err != nil {
-			s.logger.Error("failed to queue child URLs", zap.Error(err))
-		} else {
-			s.logger.Info("queued child URLs", zap.Int("count", len(messages)))
+		// Try to publish with retry logic
+		maxRetries := 3
+		var lastErr error
+
+		for attempt := 0; attempt < maxRetries; attempt++ {
+			err := s.kafkaQueue.PublishCrawlJobBatch(ctx, messages)
+			if err == nil {
+				s.logger.Info("queued child URLs",
+					zap.Int("count", len(messages)),
+					zap.Int("depth", parentMsg.Depth+1),
+				)
+				return
+			}
+
+			lastErr = err
+			s.logger.Warn("failed to queue child URLs, retrying",
+				zap.Error(err),
+				zap.Int("attempt", attempt+1),
+				zap.Int("max_retries", maxRetries),
+			)
+
+			// Exponential backoff: 1s, 2s, 4s
+			if attempt < maxRetries-1 {
+				backoff := time.Duration(1<<attempt) * time.Second
+				select {
+				case <-time.After(backoff):
+					// Continue to next retry
+				case <-ctx.Done():
+					s.logger.Error("context cancelled during retry backoff")
+					return
+				}
+			}
 		}
+
+		// All retries failed - log as critical error
+		s.logger.Error("CRITICAL: failed to queue child URLs after all retries, URLs lost",
+			zap.Error(lastErr),
+			zap.Int("lost_urls", len(messages)),
+			zap.Int64("parent_job_id", parentMsg.JobID),
+		)
+		// In production, you might want to:
+		// 1. Store failed messages in a DLQ (Dead Letter Queue)
+		// 2. Persist to database for manual retry
+		// 3. Send alert to monitoring system
 	}
 }
 
