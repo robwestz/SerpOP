@@ -228,7 +228,12 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 			// Check if this agent matches our target
 			if normalizedAgent == "*" {
 				inWildcardBlock = true
-			} else if normalizedAgent == normalizedUA || strings.Contains(normalizedUA, normalizedAgent) {
+			} else if normalizedAgent == normalizedUA {
+				// Exact match
+				inMatchingBlock = true
+			} else if strings.Contains(normalizedUA, normalizedAgent) && len(normalizedAgent) > 3 {
+				// Partial match only if agent string is long enough to avoid false positives
+				// e.g., "googlebot" in robots.txt matches "mozilla/5.0 (compatible; googlebot/2.1)"
 				inMatchingBlock = true
 			}
 			continue
@@ -256,7 +261,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 								zap.Duration("duration", delay),
 							)
 						} else if inWildcardBlock && wildcardDelay == 0 {
-							// Use first wildcard delay found (most conservative approach)
+							// Use first wildcard delay found (to avoid overwriting with later blocks)
 							wildcardDelay = delay
 							rc.logger.Debug("found wildcard crawl-delay",
 								zap.Float64("seconds", seconds),
@@ -283,6 +288,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 								delay := time.Duration((seconds / requests) * float64(time.Second))
 								
 								// Store delay based on which block we're in
+								// Only use request-rate if no crawl-delay was specified
 								if inMatchingBlock && matchedDelay == 0 {
 									matchedDelay = delay
 									rc.logger.Debug("found matching request-rate",
@@ -292,7 +298,7 @@ func (rc *RobotsCache) extractCrawlDelay(content []byte, userAgent string) time.
 										zap.Duration("delay", delay),
 									)
 								} else if inWildcardBlock && wildcardDelay == 0 {
-									// Use first wildcard delay found (most conservative approach)
+									// Use first wildcard delay found (to avoid overwriting with later blocks)
 									wildcardDelay = delay
 									rc.logger.Debug("found wildcard request-rate",
 										zap.Float64("requests", requests),
