@@ -19,6 +19,9 @@ COPY . ./
 # Build the application
 RUN npm run build
 
+# Prune development dependencies
+RUN npm prune --omit=dev
+
 # Final stage
 FROM node:20-alpine
 
@@ -27,10 +30,8 @@ RUN apk add --no-cache tini ca-certificates tzdata
 
 WORKDIR /app
 
-# Copy package files and install production dependencies
-COPY package*.json ./
-RUN npm ci --omit=dev && \
-    npm cache clean --force
+# Copy production dependencies from builder
+COPY --from=builder /app/node_modules ./node_modules
 
 # Copy built application from builder
 COPY --from=builder /app/dist ./dist
