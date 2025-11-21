@@ -12,8 +12,9 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies (including dev dependencies for build)
-RUN npm ci
+# Install all dependencies (including dev dependencies for build)
+RUN npm ci && \
+    npm cache clean --force
 
 # Copy source code
 COPY . .
@@ -21,12 +22,11 @@ COPY . .
 # Build the application
 RUN npm run build
 
-# Remove dev dependencies
+# Prune to production dependencies only
 RUN npm prune --production
 
-# ==============================================================================
-# Stage 2: Production Stage
-FROM node:20-alpine AS production
+# Final stage
+FROM node:20-alpine
 
 # Install dumb-init for proper signal handling
 RUN apk add --no-cache dumb-init
@@ -38,14 +38,9 @@ RUN addgroup -g 1001 -S nodejs && \
 # Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
-
-# Copy node_modules from builder
-COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
-
-# Copy built application from builder
-COPY --from=builder --chown=nestjs:nodejs /app/dist ./dist
+# Copy built application and production dependencies from builder
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
 
 # Create logs directory
 RUN mkdir -p logs && chown -R nestjs:nodejs logs
