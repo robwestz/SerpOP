@@ -1,6 +1,14 @@
 # ==============================================================================
 # SEO Intelligence Platform - Backend Production Dockerfile
 # Multi-stage build for optimized production image
+# 
+# Merge Conflict Resolution (PR #31):
+# - PR #31 attempted to update npm flags in an older Dockerfile structure
+# - Main branch (PR #30) already implemented a superior two-stage build pattern
+# - Resolution: Use main's implementation which already addresses PR #31's intent
+#   * Build stage installs ALL dependencies (dev + prod) for building
+#   * Production dependencies are created via npm prune
+#   * Final stage copies pre-built node_modules (no install needed)
 # ==============================================================================
 
 # Stage 1: Build Stage
