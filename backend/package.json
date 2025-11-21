@@ -27,7 +27,8 @@
     "migration:generate": "npm run typeorm -- migration:generate -d src/database/data-source.ts",
     "migration:run": "npm run typeorm -- migration:run -d src/database/data-source.ts",
     "migration:revert": "npm run typeorm -- migration:revert -d src/database/data-source.ts",
-    "seed": "ts-node -r tsconfig-paths/register src/database/seed.ts",
+    "seed": "ts-node -r tsconfig-paths/register src/database/seeds/seed.ts seed",
+    "seed:clear": "ts-node -r tsconfig-paths/register src/database/seeds/seed.ts clear",
     "seed:refresh": "npm run migration:revert && npm run migration:run && npm run seed"
   },
   "dependencies": {

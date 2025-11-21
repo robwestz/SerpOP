@@ -29,6 +29,7 @@ import { ContentModule } from './modules/content/content.module';
 import { ExportModule } from './modules/export/export.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { ApiUsageModule } from './modules/api-usage/api-usage.module';
+import { KeywordClusteringModule } from './modules/keyword-clustering/keyword-clustering.module';
 
 // Team Kappa - Business Logic & Monetization Modules
 import { SubscriptionModule } from './modules/subscription/subscription.module';
@@ -129,6 +130,7 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     ExportModule,
     NotificationsModule,
     ApiUsageModule,
+    KeywordClusteringModule,
 
     // Team Kappa - Business Logic & Monetization Modules
     SubscriptionModule,
