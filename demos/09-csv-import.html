@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV Import - SEO Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <div class="badge badge-warning">Phase 6 - Coming Soon</div>
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-3xl font-bold flex items-center gap-2">
+          <span class="icon">📤</span>
+          CSV Import
+        </h1>
+        <p class="text-muted mt-2">Bulk data import with smart column mapping</p>
+      </div>
+
+      <!-- Upload Section -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📁 Upload CSV File</div>
+          <div class="card-description">Import keywords, backlinks, or content in bulk</div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-4">
+            <div>
+              <label class="label">Import Type</label>
+              <select class="input" style="max-width: 300px;" id="importType">
+                <option>Keywords</option>
+                <option>Backlinks</option>
+                <option>Content</option>
+                <option>Competitors</option>
+              </select>
+            </div>
+
+            <div style="border: 2px dashed hsl(var(--border)); border-radius: var(--radius); padding: 3rem; text-align: center; cursor: pointer;"
+                 onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" accept=".csv" style="display: none;" onchange="handleFile(this)">
+              <div class="icon" style="font-size: 3rem; opacity: 0.3;">📁</div>
+              <p class="font-medium mt-2">Click to upload or drag and drop</p>
+              <p class="text-sm text-muted mt-1">CSV files only (max 10MB)</p>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 bg-muted rounded" style="display: none;" id="fileInfo">
+              <span class="icon">📄</span>
+              <div class="flex-1">
+                <div class="font-medium" id="fileName">keywords.csv</div>
+                <div class="text-xs text-muted" id="fileSize">2.4 MB • 1,247 rows</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="clearFile()">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column Mapping -->
+      <div class="card" id="mappingSection" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">🔗 Column Mapping</div>
+          <div class="card-description">Map your CSV columns to platform fields</div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="label">Keyword Column</label>
+                <select class="input">
+                  <option>keyword</option>
+                  <option>search_term</option>
+                  <option>query</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Search Volume Column</label>
+                <select class="input">
+                  <option>volume</option>
+                  <option>search_volume</option>
+                  <option>monthly_searches</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Difficulty Column</label>
+                <select class="input">
+                  <option>difficulty</option>
+                  <option>kd</option>
+                  <option>competition</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">CPC Column (Optional)</label>
+                <select class="input">
+                  <option>-- Skip --</option>
+                  <option>cpc</option>
+                  <option>cost_per_click</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 bg-muted rounded">
+              <div class="text-sm font-medium mb-2">✅ Auto-detected mappings:</div>
+              <ul class="text-sm space-y-1">
+                <li>• "keyword" → Keyword</li>
+                <li>• "volume" → Search Volume</li>
+                <li>• "difficulty" → Keyword Difficulty</li>
+                <li>• "cpc" → Cost Per Click</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="card" id="previewSection" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">👁️ Import Preview</div>
+          <div class="card-description">First 5 rows of your import</div>
+        </div>
+        <div class="card-content">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Keyword</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Volume</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Difficulty</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">CPC</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">seo optimization</td>
+                <td style="padding: 0.75rem;">5,400</td>
+                <td style="padding: 0.75rem;">Medium</td>
+                <td style="padding: 0.75rem;">$4.50</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Valid</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">content marketing</td>
+                <td style="padding: 0.75rem;">3,200</td>
+                <td style="padding: 0.75rem;">Hard</td>
+                <td style="padding: 0.75rem;">$6.20</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Valid</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">backlink building</td>
+                <td style="padding: 0.75rem;">2,100</td>
+                <td style="padding: 0.75rem;">Medium</td>
+                <td style="padding: 0.75rem;">$5.10</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Valid</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">technical seo</td>
+                <td style="padding: 0.75rem;">1,800</td>
+                <td style="padding: 0.75rem;">Easy</td>
+                <td style="padding: 0.75rem;">$3.80</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Valid</span></td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem;">seo tools</td>
+                <td style="padding: 0.75rem;">4,100</td>
+                <td style="padding: 0.75rem;">Medium</td>
+                <td style="padding: 0.75rem;">$7.90</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Valid</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mt-6 grid grid-cols-3 gap-4">
+            <div class="text-center p-3 bg-muted rounded">
+              <div class="text-2xl font-bold text-success" data-animate-number="1247">0</div>
+              <div class="text-sm text-muted">Total Rows</div>
+            </div>
+            <div class="text-center p-3 bg-muted rounded">
+              <div class="text-2xl font-bold text-success" data-animate-number="1245">0</div>
+              <div class="text-sm text-muted">Valid Rows</div>
+            </div>
+            <div class="text-center p-3 bg-muted rounded">
+              <div class="text-2xl font-bold text-destructive" data-animate-number="2">0</div>
+              <div class="text-sm text-muted">Errors</div>
+            </div>
+          </div>
+
+          <div class="flex gap-4 mt-6">
+            <button class="btn btn-primary flex-1" onclick="simulateImport()">
+              <span class="icon">📤</span>
+              Import 1,247 Keywords
+            </button>
+            <button class="btn btn-outline" onclick="clearFile()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Import History -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 Import History</div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">keywords_january.csv</div>
+                <div class="text-xs text-muted">1,247 keywords • 2 days ago</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">Completed</span>
+                <button class="btn btn-outline btn-sm">Download</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">backlinks_export.csv</div>
+                <div class="text-xs text-muted">3,542 backlinks • 5 days ago</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">Completed</span>
+                <button class="btn btn-outline btn-sm">Download</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">competitors.csv</div>
+                <div class="text-xs text-muted">42 competitors • 1 week ago</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-warning">2 errors</span>
+                <button class="btn btn-outline btn-sm">View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function handleFile(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileSize').textContent =
+          (file.size / 1024 / 1024).toFixed(2) + ' MB • 1,247 rows';
+
+        document.getElementById('fileInfo').style.display = 'flex';
+        document.getElementById('mappingSection').style.display = 'block';
+        document.getElementById('previewSection').style.display = 'block';
+
+        setTimeout(() => {
+          document.getElementById('mappingSection').scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+
+        setTimeout(() => {
+          document.querySelectorAll('[data-animate-number]').forEach(el => {
+            const target = parseInt(el.dataset.animateNumber);
+            animateValue(el, 0, target, 1000);
+          });
+        }, 500);
+      }
+    }
+
+    function clearFile() {
+      document.getElementById('fileInput').value = '';
+      document.getElementById('fileInfo').style.display = 'none';
+      document.getElementById('mappingSection').style.display = 'none';
+      document.getElementById('previewSection').style.display = 'none';
+    }
+
+    function simulateImport() {
+      showToast('Importing 1,247 keywords...', 'default');
+
+      setTimeout(() => {
+        showToast('Import completed successfully!', 'success');
+        clearFile();
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rankings & Analytics - SEO Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-3xl font-bold flex items-center gap-2">
+          <span class="icon">📈</span>
+          Rankings & Analytics
+        </h1>
+        <p class="text-muted mt-2">Track SERP positions over time</p>
+      </div>
+
+      <!-- Date Range Selector -->
+      <div class="card">
+        <div class="card-content">
+          <div class="flex items-center gap-4">
+            <label class="text-sm font-medium">Time Period:</label>
+            <select class="input" style="width: 200px;">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+              <option>Last 12 months</option>
+            </select>
+            <select class="input" style="width: 200px;">
+              <option>All Keywords</option>
+              <option>Top 10</option>
+              <option>Top 20</option>
+              <option>Improved</option>
+              <option>Declined</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Average Position Trend</div>
+          <div class="card-description">Lower is better</div>
+        </div>
+        <div class="card-content">
+          <div class="chart-placeholder" style="height: 400px;">
+            📉 Rankings chart showing position trends over time
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2">
+        <!-- Distribution -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Position Distribution</div>
+          </div>
+          <div class="card-content space-y-3">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Top 3 (🥇🥈🥉)</span>
+                <span class="font-medium">42 keywords (17%)</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-target="17" style="background: hsl(142.1 76.2% 36.3%);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Top 10 (Page 1)</span>
+                <span class="font-medium">89 keywords (36%)</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-target="36" style="background: hsl(48 96% 53%);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Top 20 (Page 1-2)</span>
+                <span class="font-medium">64 keywords (26%)</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-target="26"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Beyond 20</span>
+                <span class="font-medium">52 keywords (21%)</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" data-target="21" style="background: hsl(var(--muted-foreground));"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movement -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Position Movement (30 days)</div>
+          </div>
+          <div class="card-content">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="text-center p-4 bg-muted rounded">
+                <div class="text-3xl font-bold text-success" data-animate-number="67">0</div>
+                <div class="text-xs text-muted mt-1">↑ Improved</div>
+              </div>
+              <div class="text-center p-4 bg-muted rounded">
+                <div class="text-3xl font-bold" data-animate-number="152">0</div>
+                <div class="text-xs text-muted mt-1">→ Stable</div>
+              </div>
+              <div class="text-center p-4 bg-muted rounded">
+                <div class="text-3xl font-bold text-destructive" data-animate-number="28">0</div>
+                <div class="text-xs text-muted mt-1">↓ Declined</div>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2">
+              <div class="flex justify-between text-sm">
+                <span>Total Keywords</span>
+                <span class="font-bold">247</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span>Average Position</span>
+                <span class="font-bold text-success">8.4 (↑ 1.2)</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span>Estimated Traffic</span>
+                <span class="font-bold">~1,850/mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Movers -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚀 Biggest Improvements</div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">local seo tactics</div>
+                <div class="text-xs text-muted">Volume: 1,200/mo</div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="badge badge-secondary">#24 → #7</span>
+                <span class="text-success font-bold">↑ 17 positions</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">content optimization guide</div>
+                <div class="text-xs text-muted">Volume: 890/mo</div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="badge badge-secondary">#18 → #5</span>
+                <span class="text-success font-bold">↑ 13 positions</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">seo audit checklist</div>
+                <div class="text-xs text-muted">Volume: 2,400/mo</div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="badge badge-secondary">#15 → #6</span>
+                <span class="text-success font-bold">↑ 9 positions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
