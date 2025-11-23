@@ -33,6 +33,7 @@ import { ApiUsageModule } from './modules/api-usage/api-usage.module';
 import { ContentAnalysisModule } from './modules/content-analysis/content-analysis.module';
 import { SyncModule } from './modules/sync/sync.module';
 import { TransformModule } from './modules/transform/transform.module';
+import { BacoModule } from './modules/bacowr/bacowr.module';
 
 // Team Kappa - Business Logic & Monetization Modules
 import { SubscriptionModule } from './modules/subscription/subscription.module';
@@ -137,6 +138,7 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     ContentAnalysisModule,
     SyncModule,
     TransformModule,
+    BacoModule,
 
     // Team Kappa - Business Logic & Monetization Modules
     SubscriptionModule,
