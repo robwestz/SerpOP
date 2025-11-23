@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { Project } from '../../projects/entities/project.entity';
+import { Project } from '../../project/entities/project.entity';
 
 /**
  * Content Analysis Entity
