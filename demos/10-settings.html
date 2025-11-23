@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Settings - SEO Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-3xl font-bold flex items-center gap-2">
+          <span class="icon">⚙️</span>
+          Project Settings
+        </h1>
+        <p class="text-muted mt-2">Configure projects and integrations</p>
+      </div>
+
+      <!-- General Settings -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 General Settings</div>
+        </div>
+        <div class="card-content space-y-4">
+          <div>
+            <label class="label">Project Name</label>
+            <input type="text" class="input" value="My SEO Project">
+          </div>
+
+          <div>
+            <label class="label">Website URL</label>
+            <input type="url" class="input" value="https://example.com">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="label">Default Language</label>
+              <select class="input">
+                <option>English</option>
+                <option>Swedish</option>
+                <option>Spanish</option>
+                <option>German</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Timezone</label>
+              <select class="input">
+                <option>UTC+1 (Stockholm)</option>
+                <option>UTC+0 (London)</option>
+                <option>UTC-5 (New York)</option>
+                <option>UTC-8 (Los Angeles)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">Project Description</label>
+            <textarea class="input textarea" placeholder="Describe your project...">E-commerce site focused on sustainable products. Target market: Sweden and Nordic countries.</textarea>
+          </div>
+
+          <button class="btn btn-primary" onclick="showToast('Settings saved!', 'success')">
+            Save Changes
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <!-- SEO Settings -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎯 SEO Settings</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Primary Keywords</label>
+              <input type="text" class="input" placeholder="seo, marketing, content">
+            </div>
+
+            <div>
+              <label class="label">Target Locations</label>
+              <select class="input" multiple style="height: 100px;">
+                <option selected>Sweden</option>
+                <option selected>Norway</option>
+                <option>Denmark</option>
+                <option>Finland</option>
+                <option>Germany</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Search Engines</label>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-sm">Google</label>
+                  <input type="checkbox" checked>
+                </div>
+                <div class="flex items-center justify-between">
+                  <label class="text-sm">Bing</label>
+                  <input type="checkbox">
+                </div>
+                <div class="flex items-center justify-between">
+                  <label class="text-sm">Yahoo</label>
+                  <input type="checkbox">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tracking Settings -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Tracking Settings</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Tracking Frequency</label>
+              <select class="input">
+                <option>Daily</option>
+                <option selected>Weekly</option>
+                <option>Bi-weekly</option>
+                <option>Monthly</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Tracking Day</label>
+              <select class="input">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option selected>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+              </select>
+            </div>
+
+            <div class="space-y-3">
+              <label class="label">Notifications</label>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Email Reports</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Ranking Alerts</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">New Backlinks</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Weekly Summary</label>
+                <input type="checkbox">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrations -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔌 Integrations</div>
+          <div class="card-description">Connect external services</div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-4 border rounded">
+              <div class="flex items-center gap-3">
+                <span class="icon" style="font-size: 2rem;">🔍</span>
+                <div>
+                  <div class="font-medium">Google Search Console</div>
+                  <div class="text-xs text-muted">Connected • Last sync: 2 hours ago</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">Active</span>
+                <button class="btn btn-outline btn-sm">Configure</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-4 border rounded">
+              <div class="flex items-center gap-3">
+                <span class="icon" style="font-size: 2rem;">📊</span>
+                <div>
+                  <div class="font-medium">Google Analytics</div>
+                  <div class="text-xs text-muted">Connected • Last sync: 1 hour ago</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">Active</span>
+                <button class="btn btn-outline btn-sm">Configure</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-4 border rounded">
+              <div class="flex items-center gap-3">
+                <span class="icon" style="font-size: 2rem;">✨</span>
+                <div>
+                  <div class="font-medium">BACOWR AI (Claude API)</div>
+                  <div class="text-xs text-muted">Not connected</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-outline">Inactive</span>
+                <button class="btn btn-primary btn-sm" onclick="showToast('Integration setup (requires API key)', 'default')">Connect</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-4 border rounded">
+              <div class="flex items-center gap-3">
+                <span class="icon" style="font-size: 2rem;">🧠</span>
+                <div>
+                  <div class="font-medium">SEI-X Semantic Analysis</div>
+                  <div class="text-xs text-muted">Not connected</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-outline">Inactive</span>
+                <button class="btn btn-primary btn-sm" onclick="showToast('Integration setup (local service)', 'default')">Connect</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Members -->
+      <div class="card">
+        <div class="card-header">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="card-title">👥 Team Members</div>
+              <div class="card-description">Manage project access</div>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('Invite team member', 'default')">
+              + Invite Member
+            </button>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div class="flex items-center gap-3">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: hsl(var(--primary)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                  JD
+                </div>
+                <div>
+                  <div class="font-medium">John Doe (You)</div>
+                  <div class="text-xs text-muted">john@example.com</div>
+                </div>
+              </div>
+              <span class="badge badge-default">Owner</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div class="flex items-center gap-3">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: hsl(var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                  JS
+                </div>
+                <div>
+                  <div class="font-medium">Jane Smith</div>
+                  <div class="text-xs text-muted">jane@example.com</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-secondary">Admin</span>
+                <button class="btn btn-outline btn-sm">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div class="flex items-center gap-3">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: hsl(var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                  MB
+                </div>
+                <div>
+                  <div class="font-medium">Mike Brown</div>
+                  <div class="text-xs text-muted">mike@example.com</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-outline">Member</span>
+                <button class="btn btn-outline btn-sm">Edit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="card border-destructive">
+        <div class="card-header">
+          <div class="card-title text-destructive">⚠️ Danger Zone</div>
+        </div>
+        <div class="card-content space-y-3">
+          <div class="flex items-center justify-between p-3 border border-destructive rounded">
+            <div>
+              <div class="font-medium">Export Project Data</div>
+              <div class="text-xs text-muted">Download all project data as JSON</div>
+            </div>
+            <button class="btn btn-outline" onclick="showToast('Export would download here', 'default')">Export</button>
+          </div>
+
+          <div class="flex items-center justify-between p-3 border border-destructive rounded">
+            <div>
+              <div class="font-medium">Archive Project</div>
+              <div class="text-xs text-muted">Project will be hidden but data preserved</div>
+            </div>
+            <button class="btn btn-outline" onclick="showToast('Archive confirmation', 'warning')">Archive</button>
+          </div>
+
+          <div class="flex items-center justify-between p-3 border border-destructive rounded bg-destructive/5">
+            <div>
+              <div class="font-medium text-destructive">Delete Project</div>
+              <div class="text-xs text-destructive">Permanently delete this project and all data</div>
+            </div>
+            <button class="btn btn-destructive" onclick="showToast('Deletion requires confirmation', 'destructive')">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

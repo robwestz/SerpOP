@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Content Generation - BACOWR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <div class="badge badge-default">KILLER USP</div>
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <!-- Header -->
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-3xl font-bold flex items-center gap-2">
+            <span class="icon">✨</span>
+            AI Content Generation
+          </h1>
+          <div class="badge badge-default">KILLER USP</div>
+        </div>
+        <p class="text-muted mt-2">Generate SEO-optimized backlink content powered by Claude AI</p>
+      </div>
+
+      <div class="grid grid-cols-2">
+        <!-- Input Form -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Content Parameters</div>
+            <div class="card-description">Configure your AI-generated content</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Target URL *</label>
+              <input type="url" class="input" placeholder="https://example.com/page" id="targetUrl">
+            </div>
+
+            <div>
+              <label class="label">Target Keyword *</label>
+              <input type="text" class="input" placeholder="seo best practices" id="targetKeyword">
+            </div>
+
+            <div>
+              <label class="label">Content Type</label>
+              <select class="input">
+                <option>Article</option>
+                <option>Blog Post</option>
+                <option>Guest Post</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Word Count: <span id="wordCountValue">800</span></label>
+              <input type="range" min="300" max="3000" value="800" step="100" class="input"
+                     oninput="document.getElementById('wordCountValue').textContent = this.value">
+            </div>
+
+            <div>
+              <label class="label">Writing Tone</label>
+              <select class="input">
+                <option>Professional</option>
+                <option>Casual</option>
+                <option>Technical</option>
+              </select>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Include Examples</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">SERP Optimization</label>
+                <input type="checkbox" checked>
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="simulateGeneration()">
+              <span class="icon">✨</span>
+              Generate Content
+            </button>
+          </div>
+        </div>
+
+        <!-- Generated Content -->
+        <div class="card">
+          <div class="card-header">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="card-title">Generated Content</div>
+                <div class="card-description">AI-powered backlink content appears here</div>
+              </div>
+              <div id="statusBadge"></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div id="resultArea" class="text-center text-muted" style="padding: 3rem;">
+              <span class="icon" style="font-size: 3rem; opacity: 0.2;">✨</span>
+              <p>Your generated content will appear here</p>
+              <p class="text-sm mt-2">Fill out the form and click Generate Content</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function simulateGeneration() {
+      const url = document.getElementById('targetUrl').value;
+      const keyword = document.getElementById('targetKeyword').value;
+
+      if (!url || !keyword) {
+        showToast('Please fill in URL and keyword', 'destructive');
+        return;
+      }
+
+      const resultArea = document.getElementById('resultArea');
+      const statusBadge = document.getElementById('statusBadge');
+
+      // Show processing
+      statusBadge.innerHTML = '<div class="badge badge-default animate-pulse">Processing...</div>';
+      resultArea.innerHTML = `
+        <div class="text-center" style="padding: 3rem;">
+          <div class="icon animate-spin" style="font-size: 3rem;">⚙️</div>
+          <p class="mt-4">Generating your content...</p>
+          <p class="text-sm text-muted mt-2">This may take 15-30 seconds</p>
+        </div>
+      `;
+
+      // Simulate completion after 3 seconds
+      setTimeout(() => {
+        statusBadge.innerHTML = '<div class="badge badge-success">Completed</div>';
+        resultArea.innerHTML = `
+          <div class="space-y-4">
+            <!-- Quality Scores -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 bg-muted rounded-lg text-center">
+                <div class="text-sm text-muted mb-1">Quality Score</div>
+                <div class="text-2xl font-bold text-success" data-animate-number="87">0</div>
+              </div>
+              <div class="p-4 bg-muted rounded-lg text-center">
+                <div class="text-sm text-muted mb-1">SERP Alignment</div>
+                <div class="text-2xl font-bold text-success" data-animate-number="82">0</div>
+              </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="p-3 bg-muted rounded">
+              <div class="text-sm font-medium mb-2">✅ Recommendations:</div>
+              <ul class="text-sm space-y-1">
+                <li>• Great work! Content is well-optimized</li>
+                <li>• High semantic relevance to target keyword</li>
+              </ul>
+            </div>
+
+            <!-- Content Preview -->
+            <div class="border rounded p-4" style="max-height: 300px; overflow-y: auto;">
+              <textarea class="input textarea" readonly># ${keyword}
+
+This is a professional article about ${keyword} generated by BACOWR.
+
+## Introduction
+Understanding ${keyword} is essential for modern SEO...
+
+## Key Concepts
+- Strategic planning and implementation
+- Data-driven optimization
+- Continuous improvement
+
+## Best Practices
+1. Focus on user intent
+2. Create high-quality content
+3. Build natural backlinks
+
+## Conclusion
+By following these guidelines for ${keyword}, you can achieve...
+
+Target URL: ${url}</textarea>
+            </div>
+
+            <button class="btn btn-outline w-full" onclick="showToast('Content copied to clipboard!', 'success')">
+              📋 Copy to Clipboard
+            </button>
+          </div>
+        `;
+
+        // Animate numbers
+        document.querySelectorAll('[data-animate-number]').forEach(el => {
+          const target = parseInt(el.dataset.animateNumber);
+          animateValue(el, 0, target, 1000);
+        });
+
+        showToast('Content generated successfully!', 'success');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

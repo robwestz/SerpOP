@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quality Control - SEO Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <div class="badge badge-warning">Phase 4 - Coming Soon</div>
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-3xl font-bold flex items-center gap-2">
+          <span class="icon">✅</span>
+          Quality Control
+        </h1>
+        <p class="text-muted mt-2">Publisher profiling & validation (mcp-blcwrtr integration)</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-4">
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Publisher Profiles</div>
+            <div class="text-3xl font-bold" data-animate-number="156">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Validated Content</div>
+            <div class="text-3xl font-bold" data-animate-number="432">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Acceptance Rate</div>
+            <div class="text-3xl font-bold text-success" data-animate-number="87">0</div>
+            <div class="text-xs text-success mt-1">↑ 12% improvement</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Rejection Prevented</div>
+            <div class="text-3xl font-bold text-success" data-animate-number="67">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2">
+        <!-- Publisher Profile -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👤 Publisher Profile</div>
+            <div class="card-description">Analyze publisher editorial guidelines</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Publisher Domain</label>
+              <input type="text" class="input" placeholder="example-blog.com">
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Analyze Content Style</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Analyze Backlink Patterns</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Deep Analysis (20 articles)</label>
+                <input type="checkbox">
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="showToast('Publisher profiling (Phase 4)', 'warning')">
+              <span class="icon">🔍</span>
+              Analyze Publisher
+            </button>
+          </div>
+        </div>
+
+        <!-- Quality Validation -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✅ Content Validation</div>
+            <div class="card-description">Validate content before submission</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Content to Validate</label>
+              <textarea class="input textarea" placeholder="Paste your content here..." style="min-height: 150px;"></textarea>
+            </div>
+
+            <div>
+              <label class="label">Target Publisher</label>
+              <select class="input">
+                <option>Select publisher profile...</option>
+                <option>techblog.com (DA 65)</option>
+                <option>marketingsite.io (DA 58)</option>
+                <option>industry-news.com (DA 42)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="showQualityResults()">
+              <span class="icon">✅</span>
+              Validate Content
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quality Scores -->
+      <div class="card" id="qualityResults" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">📊 Validation Results</div>
+        </div>
+        <div class="card-content">
+          <div class="grid grid-cols-3 gap-4">
+            <div class="text-center p-4 bg-muted rounded">
+              <div class="text-4xl font-bold text-success" data-animate-number="92">0</div>
+              <div class="text-sm text-muted mt-1">Publisher Match</div>
+            </div>
+            <div class="text-center p-4 bg-muted rounded">
+              <div class="text-4xl font-bold text-success" data-animate-number="88">0</div>
+              <div class="text-sm text-muted mt-1">Content Quality</div>
+            </div>
+            <div class="text-center p-4 bg-muted rounded">
+              <div class="text-4xl font-bold text-success" data-animate-number="85">0</div>
+              <div class="text-sm text-muted mt-1">Guidelines Match</div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 bg-muted rounded space-y-2">
+            <div class="font-medium text-success">✅ Preflight Checks Passed</div>
+            <ul class="text-sm space-y-1">
+              <li>✓ Word count matches publisher preference (800-1200)</li>
+              <li>✓ Tone matches publisher style (Professional)</li>
+              <li>✓ Topic aligns with publisher content</li>
+              <li>✓ No blacklisted keywords detected</li>
+              <li>✓ Proper backlink placement</li>
+            </ul>
+          </div>
+
+          <div class="mt-4 p-4 border border-warning rounded">
+            <div class="font-medium text-warning">⚠️ Suggestions for Improvement</div>
+            <ul class="text-sm mt-2 space-y-1">
+              <li>• Add 2-3 more real-world examples</li>
+              <li>• Include data/statistics (publisher prefers data-backed content)</li>
+              <li>• Consider adding 1-2 subheadings for better structure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Publisher Database -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📚 Publisher Database</div>
+          <div class="card-description">Profiled publishers ready for matching</div>
+        </div>
+        <div class="card-content">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">techblog.com</div>
+                <div class="text-xs text-muted">Tech & Software • DA 65 • Professional tone</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">87% match</span>
+                <button class="btn btn-outline btn-sm">View Profile</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">marketingsite.io</div>
+                <div class="text-xs text-muted">Marketing & SEO • DA 58 • Data-driven</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-success">92% match</span>
+                <button class="btn btn-outline btn-sm">View Profile</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-muted rounded">
+              <div>
+                <div class="font-medium">industry-news.com</div>
+                <div class="text-xs text-muted">Business News • DA 42 • Casual tone</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge badge-warning">65% match</span>
+                <button class="btn btn-outline btn-sm">View Profile</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function showQualityResults() {
+      document.getElementById('qualityResults').style.display = 'block';
+      document.getElementById('qualityResults').scrollIntoView({ behavior: 'smooth' });
+
+      setTimeout(() => {
+        document.querySelectorAll('[data-animate-number]').forEach(el => {
+          const target = parseInt(el.dataset.animateNumber);
+          animateValue(el, 0, target, 1000);
+        });
+        showToast('Validation complete! High match score', 'success');
+      }, 300);
+    }
+  </script>
+</body>
+</html>
