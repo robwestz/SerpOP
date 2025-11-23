@@ -1,5 +1,6 @@
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { UserRole } from '../../database/entities/user-tenant.entity';
 
 /**
  * Admin Guard
@@ -17,8 +18,16 @@ export class AdminGuard implements CanActivate {
       throw new ForbiddenException('User not authenticated');
     }
 
-    // Check if user has admin role
-    if (!user.roles || !user.roles.includes('admin')) {
+    // Check if user has admin or owner role
+    if (!user.roles || !Array.isArray(user.roles)) {
+      throw new ForbiddenException('Invalid user context');
+    }
+
+    const hasAdminAccess = user.roles.some(
+      (role: string) => role === UserRole.ADMIN || role === UserRole.OWNER
+    );
+
+    if (!hasAdminAccess) {
       throw new ForbiddenException('Admin access required');
     }
 

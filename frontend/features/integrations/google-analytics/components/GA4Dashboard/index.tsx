@@ -18,6 +18,7 @@ import React, { useState, useEffect } from 'react';
 import { useGA4Analytics } from '../../hooks/use-ga4-analytics';
 import { ga4ApiService } from '../../services/ga4-api.service';
 import type { GA4DashboardProps, GA4DateRange, GA4RealtimeData } from '../../types';
+import { FeatureErrorBoundary } from '@/components/FeatureErrorBoundary';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -59,6 +60,7 @@ import {
   Activity,
   DollarSign,
 } from 'lucide-react';
+import { DashboardSkeleton } from '@/components/ui/skeleton';
 
 const DATE_PRESETS = [
   { value: 'today', label: 'Today' },
@@ -146,7 +148,7 @@ function MetricCard({ title, value, change, icon, format = 'number' }: MetricCar
   );
 }
 
-export function GA4Dashboard({
+function GA4DashboardContent({
   connectionId,
   dateRange: initialDateRange,
   comparisonEnabled = true,
@@ -163,6 +165,12 @@ export function GA4Dashboard({
   const [isLoadingRealtime, setIsLoadingRealtime] = useState(true);
 
   const { metrics, isLoading, refetch, exportData } = useGA4Analytics(connectionId, dateRange);
+
+  // Calculate change percentage between current and previous period
+  const calculateChange = (current: number, previous: number): number => {
+    if (previous === 0) return current > 0 ? 1 : 0;
+    return (current - previous) / previous;
+  };
 
   // Load real-time data
   useEffect(() => {
@@ -249,14 +257,7 @@ export function GA4Dashboard({
   };
 
   if (isLoading || !metrics) {
-    return (
-      <div className="flex items-center justify-center h-96">
-        <div className="text-center">
-          <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-4 text-primary" />
-          <p className="text-muted-foreground">Loading analytics data...</p>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton layout="detailed" />;
   }
 
   return (
@@ -338,25 +339,25 @@ export function GA4Dashboard({
         <MetricCard
           title="Total Users"
           value={metrics.totalUsers}
-          change={0.12}
+          change={metrics.previousTotalUsers ? calculateChange(metrics.totalUsers, metrics.previousTotalUsers) : undefined}
           icon={<Users className="w-6 h-6" />}
         />
         <MetricCard
           title="New Users"
           value={metrics.newUsers}
-          change={0.08}
+          change={metrics.previousNewUsers ? calculateChange(metrics.newUsers, metrics.previousNewUsers) : undefined}
           icon={<UserPlus className="w-6 h-6" />}
         />
         <MetricCard
           title="Sessions"
           value={metrics.sessions}
-          change={0.15}
+          change={metrics.previousSessions ? calculateChange(metrics.sessions, metrics.previousSessions) : undefined}
           icon={<Eye className="w-6 h-6" />}
         />
         <MetricCard
           title="Page Views"
           value={metrics.screenPageViews}
-          change={0.05}
+          change={metrics.previousScreenPageViews ? calculateChange(metrics.screenPageViews, metrics.previousScreenPageViews) : undefined}
           icon={<MousePointerClick className="w-6 h-6" />}
         />
       </div>
@@ -366,27 +367,27 @@ export function GA4Dashboard({
         <MetricCard
           title="Avg. Engagement Time"
           value={metrics.averageEngagementTime}
-          change={0.03}
+          change={metrics.previousAverageEngagementTime ? calculateChange(metrics.averageEngagementTime, metrics.previousAverageEngagementTime) : undefined}
           icon={<Clock className="w-6 h-6" />}
           format="time"
         />
         <MetricCard
           title="Engagement Rate"
           value={metrics.engagementRate}
-          change={0.02}
+          change={metrics.previousEngagementRate ? calculateChange(metrics.engagementRate, metrics.previousEngagementRate) : undefined}
           icon={<Target className="w-6 h-6" />}
           format="percent"
         />
         <MetricCard
           title="Conversions"
           value={metrics.conversions}
-          change={0.18}
+          change={metrics.previousConversions ? calculateChange(metrics.conversions, metrics.previousConversions) : undefined}
           icon={<Target className="w-6 h-6" />}
         />
         <MetricCard
           title="Total Revenue"
           value={metrics.totalRevenue}
-          change={0.22}
+          change={metrics.previousTotalRevenue ? calculateChange(metrics.totalRevenue, metrics.previousTotalRevenue) : undefined}
           icon={<DollarSign className="w-6 h-6" />}
           format="currency"
         />
@@ -413,15 +414,7 @@ export function GA4Dashboard({
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
                   <AreaChart
-                    data={[
-                      { date: 'Mon', users: 2400, newUsers: 1200 },
-                      { date: 'Tue', users: 2800, newUsers: 1400 },
-                      { date: 'Wed', users: 3200, newUsers: 1600 },
-                      { date: 'Thu', users: 2900, newUsers: 1300 },
-                      { date: 'Fri', users: 3500, newUsers: 1800 },
-                      { date: 'Sat', users: 3100, newUsers: 1500 },
-                      { date: 'Sun', users: 2700, newUsers: 1200 },
-                    ]}
+                    data={metrics.timelineData || []}
                   >
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="date" />
@@ -458,15 +451,7 @@ export function GA4Dashboard({
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart
-                    data={[
-                      { date: 'Mon', rate: 0.65, time: 180 },
-                      { date: 'Tue', rate: 0.68, time: 195 },
-                      { date: 'Wed', rate: 0.72, time: 205 },
-                      { date: 'Thu', rate: 0.69, time: 190 },
-                      { date: 'Fri', rate: 0.75, time: 220 },
-                      { date: 'Sat', rate: 0.71, time: 210 },
-                      { date: 'Sun', rate: 0.67, time: 185 },
-                    ]}
+                    data={metrics.engagementTimeline || []}
                   >
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="date" />
@@ -702,5 +687,14 @@ export function GA4Dashboard({
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+// Export wrapped with error boundary
+export function GA4Dashboard(props: GA4DashboardProps) {
+  return (
+    <FeatureErrorBoundary featureName="GA4 Dashboard">
+      <GA4DashboardContent {...props} />
+    </FeatureErrorBoundary>
   );
 }

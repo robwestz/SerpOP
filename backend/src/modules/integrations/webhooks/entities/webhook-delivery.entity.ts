@@ -12,7 +12,7 @@ import { Webhook } from './webhook.entity';
 
 export enum DeliveryStatus {
   PENDING = 'pending',
-  SENDING = 'sending',
+  SENT = 'sent',
   SUCCESS = 'success',
   FAILED = 'failed',
   RETRYING = 'retrying',
@@ -21,9 +21,11 @@ export enum DeliveryStatus {
 /**
  * Webhook Delivery Entity
  * Tracks individual webhook delivery attempts
+ * ~60 LOC
  */
 @Entity('webhook_deliveries')
 @Index(['webhookId', 'status'])
+@Index(['webhookId', 'createdAt'])
 @Index(['status', 'nextRetryAt'])
 export class WebhookDelivery {
   @PrimaryGeneratedColumn('uuid')
@@ -51,29 +53,51 @@ export class WebhookDelivery {
   status: DeliveryStatus;
 
   @Column({ type: 'integer', default: 0 })
-  attempts: number;
+  attemptNumber: number;
 
   @Column({ type: 'integer', nullable: true })
-  responseStatus: number;
+  statusCode: number;
 
   @Column({ type: 'text', nullable: true })
   responseBody: string;
 
   @Column({ type: 'text', nullable: true })
-  errorMessage: string;
+  error: string;
 
   @Column({ type: 'timestamp', nullable: true })
   sentAt: Date;
 
   @Column({ type: 'timestamp', nullable: true })
+  deliveredAt: Date;
+
+  @Column({ type: 'timestamp', nullable: true })
   nextRetryAt: Date;
 
   @Column({ type: 'integer', nullable: true })
-  duration: number;
+  responseTime: number;
+
+  // Delivery request details
+  @Column({ type: 'jsonb', nullable: true })
+  requestHeaders: Record<string, string>;
+
+  @Column({ type: 'text', nullable: true })
+  requestBody: string;
+
+  // Delivery response details
+  @Column({ type: 'jsonb', nullable: true })
+  responseHeaders: Record<string, string>;
 
   @CreateDateColumn()
   createdAt: Date;
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  // Helper method to get max attempts
+  getMaxAttempts(): number {
+    if (this.webhook?.maxRetries) {
+      return this.webhook.maxRetries + 1; // +1 for the initial attempt
+    }
+    return 4; // default: 1 initial + 3 retries
+  }
 }

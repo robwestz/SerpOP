@@ -13,6 +13,7 @@
  */
 
 import axios, { AxiosInstance } from 'axios';
+import { withRetry, RetryStrategies } from '@/lib/api/retry';
 import type {
   GoogleAdsConnection,
   GoogleAdsConnectionConfig,

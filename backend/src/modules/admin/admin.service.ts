@@ -184,29 +184,48 @@ export class AdminService {
 
     const [tenants, total] = await qb.getManyAndCount();
 
-    // Enrich with additional data
-    const enriched = await Promise.all(
-      tenants.map(async (tenant) => {
-        const [userCount, projectCount, revenue] = await Promise.all([
-          this.userRepository.count({ where: { tenantId: tenant.id } }),
-          // Project count would come from projects table
-          Promise.resolve(0),
-          this.calculateTenantRevenue(tenant.id),
-        ]);
+    // Performance optimization: Aggregate counts in bulk instead of N+1 queries
+    const tenantIds = tenants.map(t => t.id);
 
-        return {
-          id: tenant.id,
-          name: tenant.name,
-          email: tenant.email,
-          plan: tenant.subscription?.plan || 'free',
-          status: tenant.status,
-          createdAt: tenant.createdAt,
-          userCount,
-          projectCount,
-          revenue,
-        };
-      }),
+    // Bulk query for user counts
+    const userCounts = await this.userRepository
+      .createQueryBuilder('user')
+      .select('user.tenantId', 'tenantId')
+      .addSelect('COUNT(*)', 'count')
+      .where('user.tenantId IN (:...tenantIds)', { tenantIds })
+      .groupBy('user.tenantId')
+      .getRawMany();
+
+    // Bulk query for revenue
+    const revenues = await this.invoiceRepository
+      .createQueryBuilder('invoice')
+      .select('invoice.tenantId', 'tenantId')
+      .addSelect('SUM(invoice.amountPaid)', 'total')
+      .where('invoice.tenantId IN (:...tenantIds)', { tenantIds })
+      .andWhere('invoice.status = :status', { status: 'paid' })
+      .groupBy('invoice.tenantId')
+      .getRawMany();
+
+    // Create lookup maps for O(1) access
+    const userCountMap = new Map(
+      userCounts.map(r => [r.tenantId, parseInt(r.count)])
     );
+    const revenueMap = new Map(
+      revenues.map(r => [r.tenantId, parseFloat(r.total) || 0])
+    );
+
+    // Enrich with additional data
+    const enriched = tenants.map((tenant) => ({
+      id: tenant.id,
+      name: tenant.name,
+      email: tenant.email,
+      plan: tenant.subscription?.plan || 'free',
+      status: tenant.status,
+      createdAt: tenant.createdAt,
+      userCount: userCountMap.get(tenant.id) || 0,
+      projectCount: 0, // Project count would come from projects table
+      revenue: revenueMap.get(tenant.id) || 0,
+    }));
 
     return {
       tenants: enriched,

@@ -7,10 +7,12 @@ import {
   OnGatewayInit,
   ConnectedSocket,
   MessageBody,
+  WsException,
 } from '@nestjs/websockets';
 import { Logger, UseGuards } from '@nestjs/common';
 import { Server, Socket } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
+import { ProjectService } from '../modules/project/project.service';
 
 /**
  * WebSocket Gateway for Real-time Updates
@@ -23,7 +25,7 @@ import { JwtService } from '@nestjs/jwt';
 @WebSocketGateway({
   namespace: '/realtime',
   cors: {
-    origin: process.env.CORS_ORIGIN || '*',
+    origin: process.env.CORS_ORIGIN?.split(',') || false,
     credentials: true,
   },
 })
@@ -40,6 +42,7 @@ export class RealtimeGateway
 
   constructor(
     private readonly jwtService: JwtService,
+    private readonly projectService: ProjectService,
   ) {}
 
   /**
@@ -116,17 +119,22 @@ export class RealtimeGateway
    * Subscribe to project-specific updates
    */
   @SubscribeMessage('subscribe:project')
-  handleSubscribeProject(
+  async handleSubscribeProject(
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { projectId: string },
   ) {
     const room = `project:${data.projectId}`;
+    const user = client.data.user;
 
-    // TODO: Verify user has access to this project
-    // const hasAccess = await this.projectService.userHasAccess(
-    //   client.data.user.id,
-    //   data.projectId,
-    // );
+    // Verify user has access to this project
+    try {
+      await this.projectService.findOne(data.projectId, user.tenantId);
+    } catch (error) {
+      this.logger.warn(
+        `Client ${client.id} (User: ${user.id}) unauthorized access attempt to project ${data.projectId}`,
+      );
+      throw new WsException('Unauthorized access to project');
+    }
 
     client.join(room);
 

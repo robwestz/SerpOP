@@ -9,6 +9,8 @@ import { databaseConfig } from './config/database.config';
 import { jwtConfig } from './config/jwt.config';
 import { redisConfig } from './config/redis.config';
 import { kafkaConfig } from './config/kafka.config';
+import { seiXConfig } from './config/sei-x.config';
+import { neo4jConfig } from './config/neo4j.config';
 
 // Modules
 import { AuthModule } from './modules/auth/auth.module';
@@ -25,7 +27,9 @@ import { BacklinkModule } from './modules/backlinks/backlink.module';
 import { CompetitorModule } from './modules/competitors/competitor.module';
 import { ContentModule } from './modules/content/content.module';
 import { KeywordClusteringModule } from './modules/keyword-clustering/keyword-clustering.module';
+import { ExportModule } from './modules/export/export.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { ApiUsageModule } from './modules/api-usage/api-usage.module';
 
 // Team Kappa - Business Logic & Monetization Modules
 import { SubscriptionModule } from './modules/subscription/subscription.module';
@@ -40,6 +44,9 @@ import { GraphQLModule } from './graphql/graphql.module';
 import { WebSocketModule } from './websocket/websocket.module';
 import { ApiModule } from './api/api.module';
 
+// SEI-X - Semantic Intelligence Engine
+import { SeiXModule } from './modules/sei-x/sei-x.module';
+
 // Middleware
 import { TenantContextMiddleware } from './common/middleware/tenant-context.middleware';
 import { LoggingMiddleware } from './common/middleware/logging.middleware';
@@ -53,7 +60,7 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     // Configuration module - must be first
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [databaseConfig, jwtConfig, redisConfig, kafkaConfig],
+      load: [databaseConfig, jwtConfig, redisConfig, kafkaConfig, seiXConfig, neo4jConfig],
       envFilePath: ['.env.local', '.env'],
     }),
 
@@ -121,7 +128,9 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     CompetitorModule,
     ContentModule,
     KeywordClusteringModule,
+    ExportModule,
     NotificationsModule,
+    ApiUsageModule,
 
     // Team Kappa - Business Logic & Monetization Modules
     SubscriptionModule,
@@ -135,6 +144,9 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     GraphQLModule,
     WebSocketModule,
     ApiModule,
+
+    // SEI-X - Semantic Intelligence Engine
+    SeiXModule,
   ],
   controllers: [],
   providers: [],

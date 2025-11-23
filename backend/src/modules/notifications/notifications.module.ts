@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common';
-import { NotificationService } from './notification.service';
-import { NotificationController } from './notification.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { NotificationsController } from './notifications.controller';
+import { NotificationsService } from './notifications.service';
+import { NotificationsGateway } from './notifications.gateway';
+import { Notification } from './entities/notification.entity';
 
-/**
- * Notifications Module
- * Handles user notifications, alerts, and messaging
- */
 @Module({
-  controllers: [NotificationController],
-  providers: [NotificationService],
-  exports: [NotificationService],
+  imports: [TypeOrmModule.forFeature([Notification])],
+  controllers: [NotificationsController],
+  providers: [NotificationsService, NotificationsGateway],
+  exports: [NotificationsService, NotificationsGateway],
 })
 export class NotificationsModule {}

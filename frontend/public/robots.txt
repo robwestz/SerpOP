@@ -1,0 +1,10 @@
+# Robots.txt for SEO Intelligence Platform
+# This is a development/staging environment
+
+User-agent: *
+Disallow: /api/
+Disallow: /admin/
+Allow: /
+
+# Sitemap
+Sitemap: https://seo-platform.local/sitemap.xml

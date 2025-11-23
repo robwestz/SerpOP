@@ -99,18 +99,30 @@ export class RankTrackerService {
     device: DeviceType = DeviceType.DESKTOP,
     location: string = 'US',
   ): Promise<Ranking[]> {
-    this.logger.log(`Bulk tracking ${keywordIds.length} keywords`);
+    this.logger.log(`Bulk tracking ${keywordIds.length} keywords in parallel`);
 
+    // Performance optimization: Execute all tracking requests in parallel
+    const results = await Promise.allSettled(
+      keywordIds.map(keywordId =>
+        this.trackKeyword(keywordId, projectId, device, location)
+      )
+    );
+
+    // Filter successful results and log failures
     const rankings: Ranking[] = [];
-
-    for (const keywordId of keywordIds) {
-      try {
-        const ranking = await this.trackKeyword(keywordId, projectId, device, location);
-        rankings.push(ranking);
-      } catch (error) {
-        this.logger.error(`Failed to track keyword ${keywordId}: ${error.message}`);
+    results.forEach((result, index) => {
+      if (result.status === 'fulfilled') {
+        rankings.push(result.value);
+      } else {
+        this.logger.error(
+          `Failed to track keyword ${keywordIds[index]}: ${result.reason.message}`
+        );
       }
-    }
+    });
+
+    this.logger.log(
+      `Bulk tracking completed: ${rankings.length}/${keywordIds.length} successful`
+    );
 
     return rankings;
   }

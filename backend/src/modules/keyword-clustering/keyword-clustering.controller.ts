@@ -32,20 +32,21 @@ export class KeywordClusteringController {
     description: 'Keywords successfully clustered',
   })
   async clusterKeywords(@Body() clusterKeywordsDto: ClusterKeywordsDto) {
-    return this.keywordClusteringService.clusterKeywords(
-      clusterKeywordsDto.keywords,
-      clusterKeywordsDto.options,
-    );
-  }
+    // Map DTO algorithm to service method
+    let method: 'semantic' | 'intent' | 'topic' | 'hierarchical' = 'semantic';
+    if (clusterKeywordsDto.options?.algorithm === 'hierarchical') {
+      method = 'hierarchical';
+    } else if (clusterKeywordsDto.options?.algorithm === 'dbscan') {
+      // DBSCAN is a type of semantic clustering
+      method = 'semantic';
+    }
+    // kmeans also maps to semantic
 
-  @Post('analyze-clusters')
-  @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Analyze existing keyword clusters' })
-  @ApiResponse({
-    status: 200,
-    description: 'Cluster analysis completed',
-  })
-  async analyzeClusters(@Body() body: { clusterIds: string[] }) {
-    return this.keywordClusteringService.analyzeClusters(body.clusterIds);
+    return this.keywordClusteringService.clusterKeywords({
+      projectId: clusterKeywordsDto.projectId,
+      keywords: clusterKeywordsDto.keywords,
+      method,
+      threshold: clusterKeywordsDto.options?.similarityThreshold,
+    });
   }
 }
