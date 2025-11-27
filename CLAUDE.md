@@ -249,18 +249,29 @@ frontend/
 ### External Services Integration
 
 **BACOWR** (AI Content Generation):
-- Python service at `services/bacowr/`
+- Python service at `services/bacowr/` (integrated via git subtree)
 - FastAPI backend with Claude API integration
 - Generates SEO-optimized backlink content
 - NestJS module: `backend/src/modules/bacowr/`
-- **Status**: Integration planned (Phase 2)
+- **Status**: Integrated, ready for Phase 2 development
 
 **SEI-X** (Semantic Intelligence):
-- Python service at `services/sei-x/`
+- Python service at `services/sei-x/` (integrated via git subtree)
 - Multi-language semantic analysis (Swedish, English, Spanish, German)
 - Uses spaCy + Transformers
 - NestJS module: `backend/src/modules/sei-x/`
-- **Status**: Integration planned (Phase 3)
+- **Status**: Integrated, ready for Phase 3 development
+
+**Managing Subtrees**:
+```bash
+# Update from upstream repos
+./scripts/manage-subtrees.sh pull all       # Update both services
+./scripts/manage-subtrees.sh pull bacowr    # Update only BACOWR
+
+# Push changes back to upstream
+./scripts/manage-subtrees.sh push bacowr    # Push BACOWR changes
+./scripts/manage-subtrees.sh push sei-x     # Push SEI-X changes
+```
 
 **Google Integrations**:
 - Search Console (GSC): OAuth flow, performance data, index status
