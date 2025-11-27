@@ -159,8 +159,11 @@ export class KeywordService {
       });
     }
 
-    // Apply sorting
-    queryBuilder.orderBy(`keyword.${query.sortBy}`, query.sortOrder);
+    // Apply sorting with whitelist validation (defense-in-depth)
+    const allowedSortFields = ['keyword', 'searchVolume', 'difficulty', 'createdAt', 'updatedAt', 'currentPosition'];
+    const sortBy = allowedSortFields.includes(query.sortBy) ? query.sortBy : 'createdAt';
+    const sortOrder = (query.sortOrder === 'ASC' || query.sortOrder === 'DESC') ? query.sortOrder : 'DESC';
+    queryBuilder.orderBy(`keyword.${sortBy}`, sortOrder);
 
     // Apply pagination
     const total = await queryBuilder.getCount();
