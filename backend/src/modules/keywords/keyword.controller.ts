@@ -10,6 +10,7 @@ import {
   UseGuards,
   HttpCode,
   HttpStatus,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { KeywordService } from './keyword.service';
@@ -19,6 +20,9 @@ import { UpdateKeywordDto } from './dto/update-keyword.dto';
 import { KeywordQueryDto } from './dto/keyword-query.dto';
 import { KeywordResearchDto } from './dto/keyword-research.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { UserRole } from '../../database/entities/user-tenant.entity';
 import { CurrentTenant } from '../../common/decorators/current-tenant.decorator';
 
 /**
@@ -27,7 +31,7 @@ import { CurrentTenant } from '../../common/decorators/current-tenant.decorator'
  */
 @ApiTags('Keywords')
 @Controller('projects/:projectId/keywords')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class KeywordController {
   constructor(
     private readonly keywordService: KeywordService,
@@ -39,11 +43,13 @@ export class KeywordController {
    * POST /projects/:projectId/keywords
    */
   @Post()
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   create(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() createKeywordDto: CreateKeywordDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.create(createKeywordDto, projectId);
+    return this.keywordService.create(createKeywordDto, projectId, tenantId);
   }
 
   /**
@@ -51,11 +57,13 @@ export class KeywordController {
    * GET /projects/:projectId/keywords
    */
   @Get()
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   findAll(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Query() query: KeywordQueryDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.findAll(projectId, query);
+    return this.keywordService.findAll(projectId, query, tenantId);
   }
 
   /**
@@ -63,8 +71,12 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/statistics
    */
   @Get('statistics')
-  getStatistics(@Param('projectId') projectId: string) {
-    return this.keywordService.getStatistics(projectId);
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
+  getStatistics(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.keywordService.getStatistics(projectId, tenantId);
   }
 
   /**
@@ -72,13 +84,16 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/research
    */
   @Post('research')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   research(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() researchDto: KeywordResearchDto,
+    @CurrentTenant() tenantId: string,
   ) {
     return this.keywordService.researchKeywords(
       researchDto.seedKeyword,
       projectId,
+      tenantId,
       researchDto.limit,
     );
   }
@@ -88,11 +103,13 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/bulk-import
    */
   @Post('bulk-import')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   bulkImport(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() keywords: CreateKeywordDto[],
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.bulkImport(keywords, projectId);
+    return this.keywordService.bulkImport(keywords, projectId, tenantId);
   }
 
   /**
@@ -100,11 +117,13 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/:id
    */
   @Get(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   findOne(
-    @Param('projectId') projectId: string,
-    @Param('id') id: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.findOne(id, projectId);
+    return this.keywordService.findOne(id, projectId, tenantId);
   }
 
   /**
@@ -112,12 +131,14 @@ export class KeywordController {
    * PATCH /projects/:projectId/keywords/:id
    */
   @Patch(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   update(
-    @Param('projectId') projectId: string,
-    @Param('id') id: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() updateKeywordDto: UpdateKeywordDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.update(id, updateKeywordDto, projectId);
+    return this.keywordService.update(id, updateKeywordDto, projectId, tenantId);
   }
 
   /**
@@ -125,12 +146,14 @@ export class KeywordController {
    * DELETE /projects/:projectId/keywords/:id
    */
   @Delete(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
-    @Param('projectId') projectId: string,
-    @Param('id') id: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.remove(id, projectId);
+    return this.keywordService.remove(id, projectId, tenantId);
   }
 
   /**
@@ -138,12 +161,14 @@ export class KeywordController {
    * PATCH /projects/:projectId/keywords/:id/position
    */
   @Patch(':id/position')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   updatePosition(
-    @Param('projectId') projectId: string,
-    @Param('id') id: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body('position') position: number,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.keywordService.updatePosition(id, position, projectId);
+    return this.keywordService.updatePosition(id, position, projectId, tenantId);
   }
 
   // ========================================
@@ -155,13 +180,14 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/semantic/analyze
    */
   @Post('semantic/analyze')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @ApiOperation({
     summary: 'AI-powered semantic keyword extraction from content',
     description: 'Analyzes content using SEI-X to extract semantically relevant keywords with confidence scores',
   })
   @ApiResponse({ status: 200, description: 'Keywords extracted successfully' })
   analyzeContent(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() body: {
       content: string;
       transformer?: string;
@@ -169,8 +195,9 @@ export class KeywordController {
       minConfidence?: number;
       maxKeywords?: number;
     },
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.semanticKeywordService.analyzeContent(projectId, body.content, {
+    return this.semanticKeywordService.analyzeContent(projectId, tenantId, body.content, {
       transformer: body.transformer,
       language: body.language,
       minConfidence: body.minConfidence,
@@ -183,17 +210,20 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/clusters
    */
   @Get('semantic/clusters')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get semantic keyword clusters',
     description: 'Returns keyword groups based on semantic relationships using Neo4j graph analysis',
   })
   @ApiResponse({ status: 200, description: 'Clusters retrieved successfully' })
   getSemanticClusters(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Query('minWeight') minWeight?: number,
+    @CurrentTenant() tenantId: string,
   ) {
     return this.semanticKeywordService.getSemanticClusters(
       projectId,
+      tenantId,
       minWeight ? parseFloat(minWeight.toString()) : 0.5,
     );
   }
@@ -203,19 +233,22 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/similar/:keyword
    */
   @Get('semantic/similar/:keyword')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Find semantically similar keywords',
     description: 'Uses AI to find keywords with similar semantic meaning',
   })
   @ApiResponse({ status: 200, description: 'Similar keywords found' })
   findSimilarKeywords(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Param('keyword') keyword: string,
     @Query('limit') limit?: number,
+    @CurrentTenant() tenantId: string,
   ) {
     return this.semanticKeywordService.findSimilarKeywords(
       keyword,
       projectId,
+      tenantId,
       limit ? parseInt(limit.toString()) : 10,
     );
   }
@@ -225,6 +258,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/graph
    */
   @Get('semantic/graph')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get keyword relationship graph',
     description: 'Returns graph data (nodes and edges) for visualizing semantic keyword relationships',
@@ -264,11 +298,13 @@ export class KeywordController {
     },
   })
   getKeywordGraph(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Query('maxNodes') maxNodes?: number,
+    @CurrentTenant() tenantId: string,
   ) {
     return this.semanticKeywordService.getKeywordGraph(
       projectId,
+      tenantId,
       maxNodes ? parseInt(maxNodes.toString()) : 50,
     );
   }
@@ -278,17 +314,20 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/groups
    */
   @Get('semantic/groups')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Group keywords by semantic similarity',
     description: 'Automatically groups keywords into semantic clusters',
   })
   @ApiResponse({ status: 200, description: 'Keyword groups created' })
   groupKeywordsBySemantic(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Query('threshold') threshold?: number,
+    @CurrentTenant() tenantId: string,
   ) {
     return this.semanticKeywordService.groupKeywordsBySemantic(
       projectId,
+      tenantId,
       threshold ? parseFloat(threshold.toString()) : 0.7,
     );
   }
@@ -298,13 +337,17 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/semantic/sync
    */
   @Post('semantic/sync')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @ApiOperation({
     summary: 'Sync keywords to Neo4j graph database',
     description: 'Synchronizes existing keywords to the graph database for semantic analysis',
   })
   @ApiResponse({ status: 200, description: 'Keywords synced successfully' })
-  syncKeywordsToGraph(@Param('projectId') projectId: string) {
-    return this.semanticKeywordService.syncKeywordsToGraph(projectId);
+  syncKeywordsToGraph(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.semanticKeywordService.syncKeywordsToGraph(projectId, tenantId);
   }
 
   // ========================================

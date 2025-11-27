@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between } from 'typeorm';
 import {
@@ -7,6 +7,7 @@ import {
   LinkType,
   AnchorTextType,
 } from './entities/backlink-analysis.entity';
+import { Project } from '../../database/entities/project.entity';
 import { subDays, subMonths } from 'date-fns';
 
 /**
@@ -147,16 +148,34 @@ export class BacklinkQualityAnalyzerService {
   constructor(
     @InjectRepository(BacklinkAnalysis)
     private backlinkRepository: Repository<BacklinkAnalysis>,
+    @InjectRepository(Project)
+    private projectRepository: Repository<Project>,
   ) {}
+
+  /**
+   * Validate project access for tenant
+   */
+  private async validateProjectAccess(projectId: string, tenantId: string): Promise<Project> {
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
+    if (!project) {
+      throw new NotFoundException('Project not found or access denied');
+    }
+    return project;
+  }
 
   /**
    * Analyze backlink quality
    */
   async analyzeBacklink(
     projectId: string,
+    tenantId: string,
     request: AnalyzeLinkRequest,
   ): Promise<BacklinkAnalysis> {
-    this.logger.log(`Analyzing backlink from ${request.sourceUrl}`);
+    await this.validateProjectAccess(projectId, tenantId);
+
+    this.logger.log(`Analyzing backlink from ${request.sourceUrl} for project ${projectId}`);
 
     // Extract domains
     const sourceDomain = this.extractDomain(request.sourceUrl);
@@ -265,14 +284,17 @@ export class BacklinkQualityAnalyzerService {
    */
   async analyzeBatch(
     projectId: string,
+    tenantId: string,
     links: AnalyzeLinkRequest[],
   ): Promise<BacklinkAnalysis[]> {
-    this.logger.log(`Batch analyzing ${links.length} backlinks`);
+    await this.validateProjectAccess(projectId, tenantId);
+
+    this.logger.log(`Batch analyzing ${links.length} backlinks for project ${projectId}`);
 
     const analyses: BacklinkAnalysis[] = [];
 
     for (const link of links) {
-      const analysis = await this.analyzeBacklink(projectId, link);
+      const analysis = await this.analyzeBacklink(projectId, tenantId, link);
       analyses.push(analysis);
     }
 
@@ -282,7 +304,9 @@ export class BacklinkQualityAnalyzerService {
   /**
    * Get backlink profile summary
    */
-  async getBacklinkProfile(projectId: string): Promise<BacklinkProfile> {
+  async getBacklinkProfile(projectId: string, tenantId: string): Promise<BacklinkProfile> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Generating backlink profile for project ${projectId}`);
 
     const backlinks = await this.backlinkRepository.find({
@@ -404,7 +428,9 @@ export class BacklinkQualityAnalyzerService {
   /**
    * Analyze anchor text distribution
    */
-  async analyzeAnchorText(projectId: string): Promise<AnchorTextAnalysis> {
+  async analyzeAnchorText(projectId: string, tenantId: string): Promise<AnchorTextAnalysis> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Analyzing anchor text for project ${projectId}`);
 
     const backlinks = await this.backlinkRepository.find({
@@ -511,7 +537,9 @@ export class BacklinkQualityAnalyzerService {
   /**
    * Analyze link velocity
    */
-  async analyzeLinkVelocity(projectId: string): Promise<LinkVelocityAnalysis> {
+  async analyzeLinkVelocity(projectId: string, tenantId: string): Promise<LinkVelocityAnalysis> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Analyzing link velocity for project ${projectId}`);
 
     const backlinks = await this.backlinkRepository.find({
@@ -635,7 +663,10 @@ export class BacklinkQualityAnalyzerService {
    */
   async generateDisavowRecommendations(
     projectId: string,
+    tenantId: string,
   ): Promise<DisavowRecommendations> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Generating disavow recommendations for project ${projectId}`);
 
     const backlinks = await this.backlinkRepository.find({
@@ -715,7 +746,9 @@ export class BacklinkQualityAnalyzerService {
   /**
    * Get toxic backlinks
    */
-  async getToxicBacklinks(projectId: string): Promise<BacklinkAnalysis[]> {
+  async getToxicBacklinks(projectId: string, tenantId: string): Promise<BacklinkAnalysis[]> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     return this.backlinkRepository.find({
       where: { projectId, isToxic: true },
       order: { toxicityScore: 'DESC' },
@@ -725,7 +758,9 @@ export class BacklinkQualityAnalyzerService {
   /**
    * Get high-quality backlinks
    */
-  async getHighQualityBacklinks(projectId: string): Promise<BacklinkAnalysis[]> {
+  async getHighQualityBacklinks(projectId: string, tenantId: string): Promise<BacklinkAnalysis[]> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     return this.backlinkRepository.find({
       where: { projectId },
       order: { qualityScore: 'DESC' },

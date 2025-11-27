@@ -7,7 +7,7 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { Project } from '../../projects/entities/project.entity';
+import { Project } from '../../../database/entities/project.entity';
 
 /**
  * Link Quality Score

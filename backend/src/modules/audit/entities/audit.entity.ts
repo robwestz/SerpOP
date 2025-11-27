@@ -9,6 +9,7 @@ import {
   OneToMany,
 } from 'typeorm';
 import { Project } from '../../../database/entities/project.entity';
+import { Tenant } from '../../../database/entities/tenant.entity';
 import { AuditIssue } from './audit-issue.entity';
 
 export enum AuditStatus {
@@ -23,11 +24,16 @@ export enum AuditStatus {
  * Represents a technical SEO audit run
  */
 @Entity('audits')
+@Index(['tenantId', 'projectId'])
+@Index(['tenantId', 'createdAt'])
 @Index(['projectId', 'createdAt'])
 @Index(['status'])
 export class Audit {
   @PrimaryGeneratedColumn('uuid')
   id: string;
+
+  @Column({ name: 'tenant_id', type: 'uuid' })
+  tenantId: string;
 
   @Column({ name: 'project_id', type: 'uuid' })
   projectId: string;
@@ -107,6 +113,10 @@ export class Audit {
   createdAt: Date;
 
   // Relationships
+  @ManyToOne(() => Tenant, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'tenant_id' })
+  tenant: Tenant;
+
   @ManyToOne(() => Project, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'project_id' })
   project: Project;
