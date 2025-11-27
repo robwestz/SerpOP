@@ -1,36 +1,57 @@
-FROM python:3.11-slim
+# BACOWR Production Dockerfile
+# Multi-stage build for optimal image size
 
-# Set working directory
+# Stage 1: Builder
+FROM python:3.11-slim as builder
+
 WORKDIR /app
 
-# Install system dependencies
+# Install build dependencies
 RUN apt-get update && apt-get install -y \
-    build-essential \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --user --no-cache-dir -r requirements.txt
+
+# Stage 2: Runtime
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy requirements
-COPY requirements.txt .
-
-# Install Python dependencies
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Download spaCy language models
-RUN python -m spacy download en_core_web_sm
+# Copy Python dependencies from builder
+COPY --from=builder /root/.local /root/.local
 
 # Copy application code
 COPY . .
 
-# Create non-root user
-RUN useradd -m -u 1000 bacowr && chown -R bacowr:bacowr /app
-USER bacowr
+# Make sure scripts are executable
+RUN chmod +x /app/*.py
 
-# Expose port
-EXPOSE 8001
+# Add local bin to PATH
+ENV PATH=/root/.local/bin:$PATH
+
+# Set Python environment
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Expose API port
+EXPOSE 8000
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD curl -f http://localhost:8001/health || exit 1
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
 
-# Run application
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "2"]
+# Default command: Run BACOWR in production mode
+# Override with specific arguments as needed:
+# docker run bacowr python run_bacowr.py --mode prod --publisher example.com --target https://example.com --anchor "test"
+# Or run the API server:
+# docker run bacowr python -m uvicorn api.app.main:app --host 0.0.0.0 --port 8000
+CMD ["python", "run_bacowr.py", "--mode", "prod"]
