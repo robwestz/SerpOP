@@ -302,6 +302,11 @@ npm run test:integration  # Integration tests only
 npm run test:security     # Security tests
 npm run test:ci           # Full CI test suite
 
+# Run single test file
+npm run test -- auth.service.spec.ts
+# Run single test suite
+npm run test -- --testNamePattern="AuthService"
+
 # Code quality
 npm run lint              # ESLint with auto-fix
 npm run format            # Prettier formatting
@@ -741,6 +746,11 @@ npm run test:watch        # Jest watch mode
 npm run test:e2e          # Playwright E2E tests
 npm run test:e2e:ui       # Playwright UI mode
 npm run test:e2e:debug    # Playwright debug mode
+
+# Run single test file
+npm run test -- components/Button.test.tsx
+# Run specific E2E test
+npm run test:e2e -- auth.spec.ts
 ```
 
 **Frontend Architecture** (Next.js 14 App Router):
@@ -794,6 +804,31 @@ make docker-build        # Build Docker images
 - robots.txt Crawl-delay now properly parsed
 - Error handling improved for status updates
 - Kafka failures now retry 3x with backoff (1s, 2s, 4s)
+
+### ML Service Development
+
+```bash
+cd ml-service
+
+# Development
+pip install -r requirements.txt  # Install dependencies (Python 3.9+)
+python -m app.main               # Start ML service on :8000
+
+# Testing
+pytest app/tests/                # Run all tests
+pytest app/tests/test_models.py  # Run specific test file
+
+# Model training (when adding new models)
+python -m app.training.train_model --model content_quality
+```
+
+**ML Service Architecture**: Python FastAPI service for SEO ML models
+- `app/models/` - ML model definitions (TensorFlow/scikit-learn)
+- `app/api/` - FastAPI REST endpoints for predictions
+- `app/training/` - Model training and evaluation scripts
+- `models/` - Serialized model files (.h5, .pkl, .joblib)
+
+**Kafka Integration**: Consumes `ml-jobs` topic, publishes predictions to `ml-results`
 
 ## Critical Patterns & Conventions
 
@@ -954,6 +989,28 @@ nano .env.production  # Update all secrets and domain
 - **LOCAL_DEVELOPMENT_GUIDE.md** - Detailed local setup without Docker
 - **CRAWLER_ANALYSIS.md** - Crawler architecture, bugs fixed
 
+## Git Workflow
+
+**Branch Naming**: Claude Code sessions use branches with pattern: `claude/<description>-<session-id>`
+
+```bash
+# Current development branch
+git checkout claude/pr5-validation-ready-01DLXk7J5gBzWzq9bbbzN4vo
+
+# Creating new branch (follows pattern automatically)
+git checkout -b claude/feature-name-<session-id>
+
+# Pushing changes (must match session ID)
+git push -u origin claude/<branch-name>
+```
+
+**Important**: Push will fail with 403 if branch name doesn't start with `claude/` and end with matching session ID.
+
+**Commit Guidelines**:
+- Use conventional commits: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`
+- Reference blockers: `fix: Resolve 10 critical production blockers`
+- Include context: What was fixed, why, and impact
+
 ## Session Context
 
 This is a **140k LOC target platform** built over multiple sessions with specialized "teams":
@@ -995,6 +1052,9 @@ cd frontend && npm run test:e2e        # E2E tests
 # Crawler
 cd crawler && make run-crawler         # Start crawler
 cd crawler && make test                # Run tests
+
+# ML Service
+cd ml-service && python -m app.main    # Start ML service
 
 # Docker operations
 docker-compose -f docker-compose.local.yml up -d              # Start all
