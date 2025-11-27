@@ -541,9 +541,11 @@ export class SemanticKeywordService {
     };
 
     // Check if keyword matches any synonym map
-    for (const [key, synonyms] of Object.entries(synonymMap)) {
+    // Check if keyword matches any synonym map
+    const sortedKeys = Object.keys(synonymMap).sort((a, b) => b.length - a.length);
+    for (const key of sortedKeys) {
       if (lowerKeyword.includes(key)) {
-        return synonyms;
+        return synonymMap[key];
       }
     }
 
