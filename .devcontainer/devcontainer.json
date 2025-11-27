@@ -1,0 +1,97 @@
+{
+  "name": "SEO Intelligence Platform",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+
+  // Features to install
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  // VS Code settings
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        }
+      },
+      "extensions": [
+        // TypeScript/JavaScript
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+
+        // Python
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+
+        // Docker
+        "ms-azuretools.vscode-docker",
+
+        // Database
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+
+        // Git
+        "eamodio.gitlens",
+
+        // API Development
+        "humao.rest-client",
+
+        // Productivity
+        "gruntfuggly.todo-tree",
+        "streetsidesoftware.code-spell-checker"
+      ]
+    }
+  },
+
+  // Port forwarding
+  "forwardPorts": [
+    3000,  // NestJS backend
+    3001,  // Next.js frontend
+    5432,  // PostgreSQL
+    6379,  // Redis
+    8001,  // BACOWR microservice
+    8002   // SEI-X microservice (future)
+  ],
+
+  "portsAttributes": {
+    "3000": {
+      "label": "Backend API",
+      "onAutoForward": "notify"
+    },
+    "3001": {
+      "label": "Frontend",
+      "onAutoForward": "openBrowser"
+    },
+    "8001": {
+      "label": "BACOWR AI Service",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // Post create command - runs after container is created
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  // Environment variables
+  "containerEnv": {
+    "NODE_ENV": "development",
+    "ENVIRONMENT": "development"
+  },
+
+  // Run as non-root user
+  "remoteUser": "vscode"
+}

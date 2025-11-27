@@ -26,9 +26,14 @@ import { AuditModule } from './modules/audit/audit.module';
 import { BacklinkModule } from './modules/backlinks/backlink.module';
 import { CompetitorModule } from './modules/competitors/competitor.module';
 import { ContentModule } from './modules/content/content.module';
+import { KeywordClusteringModule } from './modules/keyword-clustering/keyword-clustering.module';
 import { ExportModule } from './modules/export/export.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { ApiUsageModule } from './modules/api-usage/api-usage.module';
+import { ContentAnalysisModule } from './modules/content-analysis/content-analysis.module';
+import { SyncModule } from './modules/sync/sync.module';
+import { TransformModule } from './modules/transform/transform.module';
+import { BacoModule } from './modules/bacowr/bacowr.module';
 
 // Team Kappa - Business Logic & Monetization Modules
 import { SubscriptionModule } from './modules/subscription/subscription.module';
@@ -126,9 +131,14 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     BacklinkModule,
     CompetitorModule,
     ContentModule,
+    KeywordClusteringModule,
     ExportModule,
     NotificationsModule,
     ApiUsageModule,
+    ContentAnalysisModule,
+    SyncModule,
+    TransformModule,
+    BacoModule,
 
     // Team Kappa - Business Logic & Monetization Modules
     SubscriptionModule,
