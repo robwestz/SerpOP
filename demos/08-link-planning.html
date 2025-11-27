@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Link Planning - SEO Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <div class="badge badge-warning">Phase 5 - Coming Soon</div>
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <div>
+        <h1 class="text-3xl font-bold flex items-center gap-2">
+          <span class="icon">🎯</span>
+          Link Planning
+        </h1>
+        <p class="text-muted mt-2">Strategic link building automation (LinkDB integration)</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-4">
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Link Opportunities</div>
+            <div class="text-3xl font-bold" data-animate-number="342">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Active Campaigns</div>
+            <div class="text-3xl font-bold" data-animate-number="12">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Success Rate</div>
+            <div class="text-3xl font-bold text-success" data-animate-number="23">0</div>
+            <div class="text-xs text-muted mt-1">% conversion</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Time Saved</div>
+            <div class="text-3xl font-bold" data-animate-number="47">0</div>
+            <div class="text-xs text-muted mt-1">hours/month</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2">
+        <!-- New Campaign -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚀 Create Link Campaign</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Campaign Name</label>
+              <input type="text" class="input" placeholder="Q1 2024 Guest Posts">
+            </div>
+
+            <div>
+              <label class="label">Target URL</label>
+              <input type="url" class="input" placeholder="https://example.com/page">
+            </div>
+
+            <div>
+              <label class="label">Target Keywords</label>
+              <input type="text" class="input" placeholder="seo optimization, content marketing">
+            </div>
+
+            <div>
+              <label class="label">Campaign Type</label>
+              <select class="input">
+                <option>Guest Posting</option>
+                <option>Resource Links</option>
+                <option>Broken Link Building</option>
+                <option>Competitor Backlinks</option>
+                <option>Unlinked Mentions</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Target DA Range</label>
+              <div class="flex gap-2">
+                <input type="number" class="input" placeholder="Min" value="40">
+                <input type="number" class="input" placeholder="Max" value="80">
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="showToast('Campaign creation (Phase 5)', 'warning')">
+              <span class="icon">🚀</span>
+              Create Campaign
+            </button>
+          </div>
+        </div>
+
+        <!-- Link Opportunities -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💡 Top Opportunities</div>
+            <div class="card-description">AI-powered link prospects</div>
+          </div>
+          <div class="card-content space-y-3">
+            <div class="p-3 border rounded">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-medium">techreview.com</div>
+                <span class="badge badge-success">DA 67</span>
+              </div>
+              <div class="text-xs text-muted mb-2">Opportunity: Resource page link</div>
+              <div class="flex gap-2">
+                <span class="badge badge-outline text-xs">Relevant</span>
+                <span class="badge badge-outline text-xs">Active</span>
+                <span class="badge badge-outline text-xs">Easy outreach</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button class="btn btn-primary btn-sm flex-1">Add to Campaign</button>
+                <button class="btn btn-outline btn-sm">View Details</button>
+              </div>
+            </div>
+
+            <div class="p-3 border rounded">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-medium">marketingblog.io</div>
+                <span class="badge badge-success">DA 58</span>
+              </div>
+              <div class="text-xs text-muted mb-2">Opportunity: Guest post accepted</div>
+              <div class="flex gap-2">
+                <span class="badge badge-outline text-xs">High DA</span>
+                <span class="badge badge-outline text-xs">Accepts guests</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button class="btn btn-primary btn-sm flex-1">Add to Campaign</button>
+                <button class="btn btn-outline btn-sm">View Details</button>
+              </div>
+            </div>
+
+            <div class="p-3 border rounded">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-medium">industrynews.com</div>
+                <span class="badge badge-warning">DA 45</span>
+              </div>
+              <div class="text-xs text-muted mb-2">Opportunity: Broken link replacement</div>
+              <div class="flex gap-2">
+                <span class="badge badge-outline text-xs">Quick win</span>
+                <span class="badge badge-outline text-xs">Broken link</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button class="btn btn-primary btn-sm flex-1">Add to Campaign</button>
+                <button class="btn btn-outline btn-sm">View Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Campaigns -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📊 Active Campaigns</div>
+        </div>
+        <div class="card-content">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Campaign</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Type</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Prospects</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Outreach</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Links Acquired</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Success Rate</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">Q1 Guest Posts</div>
+                  <div class="text-xs text-muted">Created 2 weeks ago</div>
+                </td>
+                <td style="padding: 0.75rem;">Guest Posting</td>
+                <td style="padding: 0.75rem;">45</td>
+                <td style="padding: 0.75rem;">32 sent</td>
+                <td style="padding: 0.75rem;"><span class="text-success font-bold">7</span></td>
+                <td style="padding: 0.75rem;"><span class="text-success">21.9%</span></td>
+                <td style="padding: 0.75rem;"><span class="badge badge-default">Active</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">Resource Links</div>
+                  <div class="text-xs text-muted">Created 1 month ago</div>
+                </td>
+                <td style="padding: 0.75rem;">Resource Links</td>
+                <td style="padding: 0.75rem;">67</td>
+                <td style="padding: 0.75rem;">54 sent</td>
+                <td style="padding: 0.75rem;"><span class="text-success font-bold">12</span></td>
+                <td style="padding: 0.75rem;"><span class="text-success">22.2%</span></td>
+                <td style="padding: 0.75rem;"><span class="badge badge-default">Active</span></td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">Broken Link Outreach</div>
+                  <div class="text-xs text-muted">Created 3 weeks ago</div>
+                </td>
+                <td style="padding: 0.75rem;">Broken Links</td>
+                <td style="padding: 0.75rem;">23</td>
+                <td style="padding: 0.75rem;">23 sent</td>
+                <td style="padding: 0.75rem;"><span class="text-success font-bold">8</span></td>
+                <td style="padding: 0.75rem;"><span class="text-success">34.8%</span></td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

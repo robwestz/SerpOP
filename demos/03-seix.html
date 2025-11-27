@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic Intelligence - SEI-X</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <div class="badge badge-default">🌍 11 Languages</div>
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <!-- Header -->
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-3xl font-bold flex items-center gap-2">
+            <span class="icon">🧠</span>
+            Semantic Intelligence
+          </h1>
+          <div class="badge badge-outline">🌍 11 Languages</div>
+        </div>
+        <p class="text-muted mt-2">Advanced multi-language semantic analysis with ML-powered insights</p>
+      </div>
+
+      <div class="grid grid-cols-2">
+        <!-- Input Form -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Content Analysis</div>
+            <div class="card-description">Analyze content with state-of-the-art NLP models</div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label">Language</label>
+              <select class="input">
+                <option>🇬🇧 English</option>
+                <option>🇸🇪 Swedish</option>
+                <option>🇪🇸 Spanish</option>
+                <option>🇩🇪 German</option>
+                <option>🇫🇷 French</option>
+                <option>🇮🇹 Italian</option>
+                <option>🇵🇹 Portuguese</option>
+                <option>🇳🇱 Dutch</option>
+                <option>🇵🇱 Polish</option>
+                <option>🇷🇺 Russian</option>
+                <option>🇨🇳 Chinese</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Content</label>
+              <textarea class="input textarea" placeholder="Enter content to analyze..." id="contentInput" style="min-height: 200px;"></textarea>
+              <div class="text-xs text-muted mt-1">
+                <span id="wordCount">0</span> words • <span id="charCount">0</span> characters
+              </div>
+            </div>
+
+            <div>
+              <label class="label">Target Keyword (Optional)</label>
+              <input type="text" class="input" placeholder="e.g., seo optimization" id="keyword">
+            </div>
+
+            <div class="space-y-3">
+              <label class="label">Analysis Options</label>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Intent Classification</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Entity Extraction</label>
+                <input type="checkbox" checked>
+              </div>
+              <div class="flex items-center justify-between">
+                <label class="text-sm">Quality Scoring</label>
+                <input type="checkbox" checked>
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full" onclick="simulateAnalysis()">
+              <span class="icon">✨</span>
+              Analyze Content
+            </button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsArea" class="space-y-4">
+          <div class="card">
+            <div class="card-content text-center text-muted" style="padding: 3rem;">
+              <span class="icon" style="font-size: 3rem; opacity: 0.2;">🧠</span>
+              <p>Analysis results will appear here</p>
+              <p class="text-sm mt-2">Configure options and click Analyze Content</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Update word/char count
+    document.getElementById('contentInput').addEventListener('input', (e) => {
+      const text = e.target.value;
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById('wordCount').textContent = words;
+      document.getElementById('charCount').textContent = text.length;
+    });
+
+    function simulateAnalysis() {
+      const content = document.getElementById('contentInput').value;
+      if (!content) {
+        showToast('Please enter content to analyze', 'destructive');
+        return;
+      }
+
+      const resultsArea = document.getElementById('resultsArea');
+
+      // Show loading
+      resultsArea.innerHTML = `
+        <div class="card">
+          <div class="card-content text-center" style="padding: 3rem;">
+            <div class="icon animate-pulse" style="font-size: 3rem;">🧠</div>
+            <p class="mt-4">Analyzing content...</p>
+          </div>
+        </div>
+      `;
+
+      // Simulate results after 2 seconds
+      setTimeout(() => {
+        resultsArea.innerHTML = `
+          <!-- Quality Score -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📊 Content Quality</div>
+            </div>
+            <div class="card-content space-y-4">
+              <div class="text-center">
+                <div class="text-4xl font-bold text-success" data-animate-number="82">0</div>
+                <div class="text-sm text-muted mt-1">Overall Quality Score</div>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span>Semantic Richness</span>
+                    <span class="font-medium">78%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" data-target="78"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span>Coherence</span>
+                    <span class="font-medium">85%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" data-target="85"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-1">
+                    <span>Depth</span>
+                    <span class="font-medium">83%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" data-target="83"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intent -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎯 Search Intent</div>
+            </div>
+            <div class="card-content">
+              <div class="flex items-center justify-between">
+                <div class="badge badge-default" style="font-size: 1rem; padding: 0.5rem 1rem;">informational</div>
+                <div class="text-right">
+                  <div class="text-2xl font-bold">87%</div>
+                  <div class="text-xs text-muted">Confidence</div>
+                </div>
+              </div>
+              <p class="text-sm text-muted mt-3">Users want to learn and understand</p>
+            </div>
+          </div>
+
+          <!-- Entities -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👥 Named Entities</div>
+            </div>
+            <div class="card-content space-y-3">
+              <div>
+                <div class="text-sm font-medium mb-2">👤 Persons</div>
+                <div class="flex gap-2">
+                  <span class="badge badge-outline">John Doe</span>
+                  <span class="badge badge-outline">Jane Smith</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-sm font-medium mb-2">🏢 Organizations</div>
+                <div class="flex gap-2">
+                  <span class="badge badge-outline">Google</span>
+                  <span class="badge badge-outline">Microsoft</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-sm font-medium mb-2">📍 Locations</div>
+                <div class="flex gap-2">
+                  <span class="badge badge-outline">San Francisco</span>
+                  <span class="badge badge-outline">New York</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Animate numbers and progress bars
+        document.querySelectorAll('[data-animate-number]').forEach(el => {
+          const target = parseInt(el.dataset.animateNumber);
+          animateValue(el, 0, target, 1000);
+        });
+        document.querySelectorAll('.progress-bar[data-target]').forEach(el => {
+          const target = parseInt(el.dataset.target);
+          animateProgress(el, target);
+        });
+
+        showToast('Analysis complete!', 'success');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
