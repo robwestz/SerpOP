@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Tracking - SEO Intelligence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">🚀 SEO Intelligence Platform</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="btn btn-outline">← Back to Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold flex items-center gap-2">
+            <span class="icon">🎯</span>
+            Keyword Tracking
+          </h1>
+          <p class="text-muted mt-2">Monitor rankings and search volumes</p>
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Track keyword dialog would open', 'default')">
+          + Add Keyword
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-4">
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Tracked Keywords</div>
+            <div class="text-3xl font-bold" data-animate-number="247">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Top 10 Rankings</div>
+            <div class="text-3xl font-bold text-success" data-animate-number="42">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Page 1 Rankings</div>
+            <div class="text-3xl font-bold text-success" data-animate-number="89">0</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="text-sm text-muted mb-1">Improved</div>
+            <div class="text-3xl font-bold text-success" data-animate-number="67">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keywords Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">All Keywords</div>
+          <div class="flex gap-2">
+            <input type="text" class="input" placeholder="Search keywords..." style="width: 300px;">
+            <select class="input" style="width: 150px;">
+              <option>All Positions</option>
+              <option>Top 10</option>
+              <option>Top 20</option>
+              <option>Top 50</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-content">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Keyword</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Position</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Change</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Volume</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Difficulty</th>
+                <th style="text-align: left; padding: 0.75rem; font-weight: 600;">Traffic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">seo optimization</div>
+                  <div class="text-xs text-muted">https://example.com/seo-guide</div>
+                </td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">#3</span></td>
+                <td style="padding: 0.75rem;"><span class="text-success">↑ 2</span></td>
+                <td style="padding: 0.75rem;">5,400</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-warning">Medium</span></td>
+                <td style="padding: 0.75rem;">~350/mo</td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">content marketing</div>
+                  <div class="text-xs text-muted">https://example.com/content</div>
+                </td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">#5</span></td>
+                <td style="padding: 0.75rem;"><span class="text-success">↑ 1</span></td>
+                <td style="padding: 0.75rem;">3,200</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-destructive">Hard</span></td>
+                <td style="padding: 0.75rem;">~180/mo</td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">backlink building</div>
+                  <div class="text-xs text-muted">https://example.com/backlinks</div>
+                </td>
+                <td style="padding: 0.75rem;"><span class="badge badge-default">#8</span></td>
+                <td style="padding: 0.75rem;"><span class="text-muted">→ 0</span></td>
+                <td style="padding: 0.75rem;">2,100</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-warning">Medium</span></td>
+                <td style="padding: 0.75rem;">~120/mo</td>
+              </tr>
+              <tr style="border-bottom: 1px solid hsl(var(--border));">
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">technical seo</div>
+                  <div class="text-xs text-muted">https://example.com/technical</div>
+                </td>
+                <td style="padding: 0.75rem;"><span class="badge badge-default">#12</span></td>
+                <td style="padding: 0.75rem;"><span class="text-destructive">↓ 1</span></td>
+                <td style="padding: 0.75rem;">1,800</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-success">Easy</span></td>
+                <td style="padding: 0.75rem;">~80/mo</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.75rem;">
+                  <div class="font-medium">seo tools 2024</div>
+                  <div class="text-xs text-muted">https://example.com/tools</div>
+                </td>
+                <td style="padding: 0.75rem;"><span class="badge badge-secondary">#15</span></td>
+                <td style="padding: 0.75rem;"><span class="text-success">↑ 3</span></td>
+                <td style="padding: 0.75rem;">4,100</td>
+                <td style="padding: 0.75rem;"><span class="badge badge-warning">Medium</span></td>
+                <td style="padding: 0.75rem;">~110/mo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
