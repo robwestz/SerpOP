@@ -20,6 +20,9 @@ import { UpdateKeywordDto } from './dto/update-keyword.dto';
 import { KeywordQueryDto } from './dto/keyword-query.dto';
 import { KeywordResearchDto } from './dto/keyword-research.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { UserRole } from '../../database/entities/user-tenant.entity';
 import { CurrentTenant } from '../../common/decorators/current-tenant.decorator';
 
 /**
@@ -28,7 +31,7 @@ import { CurrentTenant } from '../../common/decorators/current-tenant.decorator'
  */
 @ApiTags('Keywords')
 @Controller('projects/:projectId/keywords')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class KeywordController {
   constructor(
     private readonly keywordService: KeywordService,
@@ -40,6 +43,7 @@ export class KeywordController {
    * POST /projects/:projectId/keywords
    */
   @Post()
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   create(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() createKeywordDto: CreateKeywordDto,
@@ -53,6 +57,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords
    */
   @Get()
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   findAll(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Query() query: KeywordQueryDto,
@@ -66,6 +71,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/statistics
    */
   @Get('statistics')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   getStatistics(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @CurrentTenant() tenantId: string,
@@ -78,6 +84,7 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/research
    */
   @Post('research')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   research(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() researchDto: KeywordResearchDto,
@@ -96,6 +103,7 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/bulk-import
    */
   @Post('bulk-import')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   bulkImport(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() keywords: CreateKeywordDto[],
@@ -109,6 +117,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/:id
    */
   @Get(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   findOne(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Param('id', ParseUUIDPipe) id: string,
@@ -122,6 +131,7 @@ export class KeywordController {
    * PATCH /projects/:projectId/keywords/:id
    */
   @Patch(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   update(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Param('id', ParseUUIDPipe) id: string,
@@ -136,6 +146,7 @@ export class KeywordController {
    * DELETE /projects/:projectId/keywords/:id
    */
   @Delete(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @Param('projectId', ParseUUIDPipe) projectId: string,
@@ -150,6 +161,7 @@ export class KeywordController {
    * PATCH /projects/:projectId/keywords/:id/position
    */
   @Patch(':id/position')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   updatePosition(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Param('id', ParseUUIDPipe) id: string,
@@ -168,6 +180,7 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/semantic/analyze
    */
   @Post('semantic/analyze')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @ApiOperation({
     summary: 'AI-powered semantic keyword extraction from content',
     description: 'Analyzes content using SEI-X to extract semantically relevant keywords with confidence scores',
@@ -197,6 +210,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/clusters
    */
   @Get('semantic/clusters')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get semantic keyword clusters',
     description: 'Returns keyword groups based on semantic relationships using Neo4j graph analysis',
@@ -219,6 +233,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/similar/:keyword
    */
   @Get('semantic/similar/:keyword')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Find semantically similar keywords',
     description: 'Uses AI to find keywords with similar semantic meaning',
@@ -243,6 +258,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/graph
    */
   @Get('semantic/graph')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get keyword relationship graph',
     description: 'Returns graph data (nodes and edges) for visualizing semantic keyword relationships',
@@ -298,6 +314,7 @@ export class KeywordController {
    * GET /projects/:projectId/keywords/semantic/groups
    */
   @Get('semantic/groups')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Group keywords by semantic similarity',
     description: 'Automatically groups keywords into semantic clusters',
@@ -320,6 +337,7 @@ export class KeywordController {
    * POST /projects/:projectId/keywords/semantic/sync
    */
   @Post('semantic/sync')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @ApiOperation({
     summary: 'Sync keywords to Neo4j graph database',
     description: 'Synchronizes existing keywords to the graph database for semantic analysis',

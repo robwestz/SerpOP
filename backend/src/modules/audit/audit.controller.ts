@@ -10,6 +10,9 @@ import {
 import { AuditService } from './audit.service';
 import { CreateAuditDto } from './dto/create-audit.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { UserRole } from '../../database/entities/user-tenant.entity';
 import { CurrentTenant } from '../../common/decorators/current-tenant.decorator';
 
 /**
@@ -17,7 +20,7 @@ import { CurrentTenant } from '../../common/decorators/current-tenant.decorator'
  * Handles technical SEO audits
  */
 @Controller('projects/:projectId/audits')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class AuditController {
   constructor(private readonly auditService: AuditService) {}
 
@@ -26,6 +29,7 @@ export class AuditController {
    * POST /projects/:projectId/audits
    */
   @Post()
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   create(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() createAuditDto: CreateAuditDto,
@@ -39,6 +43,7 @@ export class AuditController {
    * GET /projects/:projectId/audits
    */
   @Get()
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   findAll(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @CurrentTenant() tenantId: string,
@@ -51,6 +56,7 @@ export class AuditController {
    * GET /projects/:projectId/audits/statistics
    */
   @Get('statistics')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   getStatistics(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @CurrentTenant() tenantId: string,
@@ -63,6 +69,7 @@ export class AuditController {
    * GET /projects/:projectId/audits/:id
    */
   @Get(':id')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   findOne(
     @Param('projectId', ParseUUIDPipe) projectId: string,
     @Param('id', ParseUUIDPipe) id: string,

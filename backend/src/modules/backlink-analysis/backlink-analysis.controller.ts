@@ -12,6 +12,9 @@ import {
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { BacklinkQualityAnalyzerService } from './backlink-quality-analyzer.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { UserRole } from '../../database/entities/user-tenant.entity';
 import { CurrentTenant } from '../../common/decorators/current-tenant.decorator';
 import { AnalyzeBacklinkDto, AnalyzeBacklinkBatchDto } from './dto/analyze-backlink.dto';
 
@@ -21,7 +24,7 @@ import { AnalyzeBacklinkDto, AnalyzeBacklinkBatchDto } from './dto/analyze-backl
  */
 @ApiTags('backlink-analysis')
 @Controller('projects/:projectId/backlink-analysis')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 @ApiBearerAuth()
 export class BacklinkAnalysisController {
   constructor(private readonly analyzer: BacklinkQualityAnalyzerService) {}
@@ -30,6 +33,7 @@ export class BacklinkAnalysisController {
    * Analyze single backlink
    */
   @Post('analyze')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Analyze backlink quality',
@@ -54,6 +58,7 @@ export class BacklinkAnalysisController {
    * Analyze multiple backlinks in batch
    */
   @Post('analyze-batch')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Batch analyze backlinks',
@@ -72,6 +77,7 @@ export class BacklinkAnalysisController {
    * Get backlink profile summary
    */
   @Get('profile')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get backlink profile',
     description: 'Get comprehensive backlink profile with quality distribution',
@@ -88,6 +94,7 @@ export class BacklinkAnalysisController {
    * Analyze anchor text distribution
    */
   @Get('anchor-text-analysis')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Analyze anchor text',
     description: 'Analyze anchor text distribution and detect over-optimization',
@@ -104,6 +111,7 @@ export class BacklinkAnalysisController {
    * Analyze link velocity
    */
   @Get('velocity-analysis')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Analyze link velocity',
     description: 'Analyze link acquisition velocity and detect anomalies',
@@ -120,6 +128,7 @@ export class BacklinkAnalysisController {
    * Generate disavow recommendations
    */
   @Get('disavow-recommendations')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get disavow recommendations',
     description: 'Generate Google disavow file for toxic links',
@@ -136,6 +145,7 @@ export class BacklinkAnalysisController {
    * Get toxic backlinks
    */
   @Get('toxic')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get toxic backlinks',
     description: 'Get all backlinks flagged as toxic',
@@ -152,6 +162,7 @@ export class BacklinkAnalysisController {
    * Get high-quality backlinks
    */
   @Get('high-quality')
+  @Roles(UserRole.OWNER, UserRole.ADMIN, UserRole.MEMBER, UserRole.VIEWER)
   @ApiOperation({
     summary: 'Get high-quality backlinks',
     description: 'Get top high-quality backlinks',
