@@ -7,10 +7,12 @@ import {
   UseGuards,
   HttpCode,
   HttpStatus,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { BacklinkQualityAnalyzerService } from './backlink-quality-analyzer.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { CurrentTenant } from '../../common/decorators/current-tenant.decorator';
 import { AnalyzeBacklinkDto, AnalyzeBacklinkBatchDto } from './dto/analyze-backlink.dto';
 
 /**
@@ -35,10 +37,11 @@ export class BacklinkAnalysisController {
   })
   @ApiResponse({ status: 200, description: 'Backlink analyzed' })
   async analyzeBacklink(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() dto: AnalyzeBacklinkDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.analyzer.analyzeBacklink(projectId, {
+    return this.analyzer.analyzeBacklink(projectId, tenantId, {
       sourceUrl: dto.sourceUrl,
       targetUrl: dto.targetUrl,
       anchorText: dto.anchorText,
@@ -58,10 +61,11 @@ export class BacklinkAnalysisController {
   })
   @ApiResponse({ status: 200, description: 'Backlinks analyzed' })
   async analyzeBatch(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() dto: AnalyzeBacklinkBatchDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.analyzer.analyzeBatch(projectId, dto.backlinks);
+    return this.analyzer.analyzeBatch(projectId, tenantId, dto.backlinks);
   }
 
   /**
@@ -73,8 +77,11 @@ export class BacklinkAnalysisController {
     description: 'Get comprehensive backlink profile with quality distribution',
   })
   @ApiResponse({ status: 200, description: 'Profile retrieved' })
-  async getProfile(@Param('projectId') projectId: string) {
-    return this.analyzer.getBacklinkProfile(projectId);
+  async getProfile(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.analyzer.getBacklinkProfile(projectId, tenantId);
   }
 
   /**
@@ -86,8 +93,11 @@ export class BacklinkAnalysisController {
     description: 'Analyze anchor text distribution and detect over-optimization',
   })
   @ApiResponse({ status: 200, description: 'Anchor text analyzed' })
-  async analyzeAnchorText(@Param('projectId') projectId: string) {
-    return this.analyzer.analyzeAnchorText(projectId);
+  async analyzeAnchorText(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.analyzer.analyzeAnchorText(projectId, tenantId);
   }
 
   /**
@@ -99,8 +109,11 @@ export class BacklinkAnalysisController {
     description: 'Analyze link acquisition velocity and detect anomalies',
   })
   @ApiResponse({ status: 200, description: 'Velocity analyzed' })
-  async analyzeLinkVelocity(@Param('projectId') projectId: string) {
-    return this.analyzer.analyzeLinkVelocity(projectId);
+  async analyzeLinkVelocity(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.analyzer.analyzeLinkVelocity(projectId, tenantId);
   }
 
   /**
@@ -112,8 +125,11 @@ export class BacklinkAnalysisController {
     description: 'Generate Google disavow file for toxic links',
   })
   @ApiResponse({ status: 200, description: 'Recommendations generated' })
-  async getDisavowRecommendations(@Param('projectId') projectId: string) {
-    return this.analyzer.generateDisavowRecommendations(projectId);
+  async getDisavowRecommendations(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.analyzer.generateDisavowRecommendations(projectId, tenantId);
   }
 
   /**
@@ -125,8 +141,11 @@ export class BacklinkAnalysisController {
     description: 'Get all backlinks flagged as toxic',
   })
   @ApiResponse({ status: 200, description: 'Toxic backlinks retrieved' })
-  async getToxicBacklinks(@Param('projectId') projectId: string) {
-    return this.analyzer.getToxicBacklinks(projectId);
+  async getToxicBacklinks(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.analyzer.getToxicBacklinks(projectId, tenantId);
   }
 
   /**
@@ -138,7 +157,10 @@ export class BacklinkAnalysisController {
     description: 'Get top high-quality backlinks',
   })
   @ApiResponse({ status: 200, description: 'High-quality backlinks retrieved' })
-  async getHighQualityBacklinks(@Param('projectId') projectId: string) {
-    return this.analyzer.getHighQualityBacklinks(projectId);
+  async getHighQualityBacklinks(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.analyzer.getHighQualityBacklinks(projectId, tenantId);
   }
 }

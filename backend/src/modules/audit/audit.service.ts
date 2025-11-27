@@ -32,19 +32,24 @@ export class AuditService {
   /**
    * Create and run a new audit
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @param createAuditDto - Audit options
    * @returns Created audit
    */
-  async create(projectId: string, createAuditDto: CreateAuditDto): Promise<Audit> {
-    this.logger.log(`Creating audit for project: ${projectId}`);
+  async create(projectId: string, tenantId: string, createAuditDto: CreateAuditDto): Promise<Audit> {
+    this.logger.log(`Creating audit for project: ${projectId}, tenant: ${tenantId}`);
 
-    const project = await this.projectRepository.findOne({ where: { id: projectId } });
+    // Verify project exists and belongs to tenant
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
     if (!project) {
-      throw new NotFoundException('Project not found');
+      throw new NotFoundException('Project not found or access denied');
     }
 
     const audit = this.auditRepository.create({
       projectId,
+      tenantId,
       status: AuditStatus.PENDING,
       startedAt: new Date(),
     });
@@ -116,11 +121,20 @@ export class AuditService {
   /**
    * Get all audits for a project
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @returns List of audits
    */
-  async findAll(projectId: string): Promise<Audit[]> {
+  async findAll(projectId: string, tenantId: string): Promise<Audit[]> {
+    // Verify project belongs to tenant
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
+    if (!project) {
+      throw new NotFoundException('Project not found or access denied');
+    }
+
     return this.auditRepository.find({
-      where: { projectId },
+      where: { projectId, tenantId },
       order: { createdAt: 'DESC' },
     });
   }
@@ -129,11 +143,20 @@ export class AuditService {
    * Get a specific audit with issues
    * @param id - Audit ID
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @returns Audit details
    */
-  async findOne(id: string, projectId: string): Promise<Audit> {
+  async findOne(id: string, projectId: string, tenantId: string): Promise<Audit> {
+    // Verify project belongs to tenant
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
+    if (!project) {
+      throw new NotFoundException('Project not found or access denied');
+    }
+
     const audit = await this.auditRepository.findOne({
-      where: { id, projectId },
+      where: { id, projectId, tenantId },
       relations: ['issues'],
     });
 
@@ -147,11 +170,20 @@ export class AuditService {
   /**
    * Get audit statistics for a project
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @returns Audit statistics
    */
-  async getStatistics(projectId: string) {
+  async getStatistics(projectId: string, tenantId: string) {
+    // Verify project belongs to tenant
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
+    if (!project) {
+      throw new NotFoundException('Project not found or access denied');
+    }
+
     const audits = await this.auditRepository.find({
-      where: { projectId, status: AuditStatus.COMPLETED },
+      where: { projectId, tenantId, status: AuditStatus.COMPLETED },
       order: { createdAt: 'DESC' },
       take: 10,
     });

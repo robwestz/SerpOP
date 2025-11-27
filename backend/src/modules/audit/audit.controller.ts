@@ -5,10 +5,12 @@ import {
   Body,
   Param,
   UseGuards,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { AuditService } from './audit.service';
 import { CreateAuditDto } from './dto/create-audit.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { CurrentTenant } from '../../common/decorators/current-tenant.decorator';
 
 /**
  * Audit Controller
@@ -25,10 +27,11 @@ export class AuditController {
    */
   @Post()
   create(
-    @Param('projectId') projectId: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
     @Body() createAuditDto: CreateAuditDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.auditService.create(projectId, createAuditDto);
+    return this.auditService.create(projectId, tenantId, createAuditDto);
   }
 
   /**
@@ -36,8 +39,11 @@ export class AuditController {
    * GET /projects/:projectId/audits
    */
   @Get()
-  findAll(@Param('projectId') projectId: string) {
-    return this.auditService.findAll(projectId);
+  findAll(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.auditService.findAll(projectId, tenantId);
   }
 
   /**
@@ -45,8 +51,11 @@ export class AuditController {
    * GET /projects/:projectId/audits/statistics
    */
   @Get('statistics')
-  getStatistics(@Param('projectId') projectId: string) {
-    return this.auditService.getStatistics(projectId);
+  getStatistics(
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.auditService.getStatistics(projectId, tenantId);
   }
 
   /**
@@ -55,9 +64,10 @@ export class AuditController {
    */
   @Get(':id')
   findOne(
-    @Param('projectId') projectId: string,
-    @Param('id') id: string,
+    @Param('projectId', ParseUUIDPipe) projectId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.auditService.findOne(id, projectId);
+    return this.auditService.findOne(id, projectId, tenantId);
   }
 }
