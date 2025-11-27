@@ -306,4 +306,145 @@ export class KeywordController {
   syncKeywordsToGraph(@Param('projectId') projectId: string) {
     return this.semanticKeywordService.syncKeywordsToGraph(projectId);
   }
+
+  // ========================================
+  // KEYWORD VARIATIONS & GENERATION
+  // ========================================
+
+  /**
+   * Generate all keyword variations (phrase match, questions, broad match)
+   * POST /projects/:projectId/keywords/variations/all
+   */
+  @Post('variations/all')
+  @ApiOperation({
+    summary: 'Generate all keyword variations',
+    description: 'Generates phrase match, question-based, and broad match keyword variations',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Keyword variations generated',
+    schema: {
+      type: 'object',
+      properties: {
+        phraseMatch: { type: 'array', items: { type: 'string' } },
+        questions: { type: 'array', items: { type: 'string' } },
+        broadMatch: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              keyword: { type: 'string' },
+              similarity: { type: 'number' },
+              type: { type: 'string', enum: ['synonym', 'related', 'semantic'] },
+            },
+          },
+        },
+        total: { type: 'number' },
+      },
+    },
+  })
+  generateAllVariations(
+    @Param('projectId') projectId: string,
+    @Body()
+    body: {
+      keyword: string;
+      includePhraseMatch?: boolean;
+      includeQuestions?: boolean;
+      includeBroadMatch?: boolean;
+      maxResults?: number;
+    },
+  ) {
+    return this.semanticKeywordService.generateAllKeywordVariations(
+      body.keyword,
+      projectId,
+      {
+        includePhraseMatch: body.includePhraseMatch,
+        includeQuestions: body.includeQuestions,
+        includeBroadMatch: body.includeBroadMatch,
+        maxResults: body.maxResults,
+      },
+    );
+  }
+
+  /**
+   * Generate phrase match keyword variations
+   * POST /projects/:projectId/keywords/variations/phrase-match
+   */
+  @Post('variations/phrase-match')
+  @ApiOperation({
+    summary: 'Generate phrase match keywords',
+    description: 'Generates keyword variations with modifiers (best [keyword], [keyword] near me, etc.)',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Phrase match keywords generated',
+    schema: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+  })
+  generatePhraseMatch(
+    @Body() body: { keyword: string; includeModifiers?: boolean },
+  ) {
+    return this.semanticKeywordService.generatePhraseMatchKeywords(
+      body.keyword,
+      body.includeModifiers,
+    );
+  }
+
+  /**
+   * Generate question-based keyword variations
+   * POST /projects/:projectId/keywords/variations/questions
+   */
+  @Post('variations/questions')
+  @ApiOperation({
+    summary: 'Generate question keywords',
+    description: 'Generates question-based keyword variations (how to, what is, why, etc.)',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Question keywords generated',
+    schema: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+  })
+  generateQuestions(@Body() body: { keyword: string }) {
+    return this.semanticKeywordService.generateQuestionKeywords(body.keyword);
+  }
+
+  /**
+   * Generate broad match keyword variations
+   * POST /projects/:projectId/keywords/variations/broad-match
+   */
+  @Post('variations/broad-match')
+  @ApiOperation({
+    summary: 'Generate broad match keywords',
+    description: 'Generates synonyms, related terms, and semantically similar keywords',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Broad match keywords generated',
+    schema: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          keyword: { type: 'string' },
+          similarity: { type: 'number' },
+          type: { type: 'string', enum: ['synonym', 'related', 'semantic'] },
+        },
+      },
+    },
+  })
+  generateBroadMatch(
+    @Param('projectId') projectId: string,
+    @Body() body: { keyword: string; limit?: number },
+  ) {
+    return this.semanticKeywordService.generateBroadMatchKeywords(
+      body.keyword,
+      projectId,
+      body.limit,
+    );
+  }
 }
