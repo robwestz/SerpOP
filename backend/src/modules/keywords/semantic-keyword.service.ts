@@ -114,6 +114,7 @@ export class SemanticKeywordService {
    */
   async getSemanticClusters(
     projectId: string,
+    tenantId: string,
     minWeight: number = 0.5,
   ): Promise<
     Array<{
@@ -122,6 +123,8 @@ export class SemanticKeywordService {
       topKeyword: string;
     }>
   > {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Getting semantic clusters for project: ${projectId}`);
 
     const clusters = await this.neo4jService.getKeywordClusters(projectId, minWeight);
@@ -137,7 +140,8 @@ export class SemanticKeywordService {
    */
   async findSimilarKeywords(
     keyword: string,
-    projectId?: string,
+    projectId: string,
+    tenantId: string,
     limit: number = 10,
   ): Promise<
     Array<{
@@ -146,6 +150,8 @@ export class SemanticKeywordService {
       category?: string;
     }>
   > {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Finding similar keywords for: ${keyword}`);
 
     // First check Neo4j graph relationships
@@ -155,29 +161,27 @@ export class SemanticKeywordService {
       return graphSimilar;
     }
 
-    // If no graph data, get existing keywords and use SEI-X similarity
-    if (projectId) {
-      const existingKeywords = await this.keywordRepository.find({
-        where: { projectId },
-        select: ['keyword'],
-        take: 100,
+    // Get existing keywords and use SEI-X similarity
+    const existingKeywords = await this.keywordRepository.find({
+      where: { projectId },
+      select: ['keyword'],
+      take: 100,
+    });
+
+    if (existingKeywords.length > 0) {
+      const candidates = existingKeywords.map((k) => k.keyword);
+
+      const similarities = await this.seiXService.batchSimilarity({
+        query: keyword,
+        candidates,
+        threshold: 0.5,
+        maxResults: limit,
       });
 
-      if (existingKeywords.length > 0) {
-        const candidates = existingKeywords.map((k) => k.keyword);
-
-        const similarities = await this.seiXService.batchSimilarity({
-          query: keyword,
-          candidates,
-          threshold: 0.5,
-          maxResults: limit,
-        });
-
-        return similarities.map((sim) => ({
-          keyword: sim.text || '',
-          similarity: sim.score,
-        }));
-      }
+      return similarities.map((sim) => ({
+        keyword: sim.text || '',
+        similarity: sim.score,
+      }));
     }
 
     return [];
@@ -188,6 +192,7 @@ export class SemanticKeywordService {
    */
   async getKeywordGraph(
     projectId: string,
+    tenantId: string,
     maxNodes: number = 50,
   ): Promise<{
     nodes: Array<{
@@ -204,6 +209,8 @@ export class SemanticKeywordService {
       type: string;
     }>;
   }> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Getting keyword graph for project: ${projectId}`);
 
     const graph = await this.neo4jService.getKeywordGraph(projectId, maxNodes);
@@ -235,6 +242,7 @@ export class SemanticKeywordService {
    */
   async groupKeywordsBySemantic(
     projectId: string,
+    tenantId: string,
     threshold: number = 0.7,
   ): Promise<
     Array<{
@@ -243,6 +251,8 @@ export class SemanticKeywordService {
       avgConfidence: number;
     }>
   > {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Grouping keywords by semantic similarity (threshold: ${threshold})`);
 
     const keywords = await this.keywordRepository.find({
@@ -339,7 +349,9 @@ export class SemanticKeywordService {
   /**
    * Sync existing keywords to Neo4j graph database
    */
-  async syncKeywordsToGraph(projectId: string): Promise<{ synced: number }> {
+  async syncKeywordsToGraph(projectId: string, tenantId: string): Promise<{ synced: number }> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Syncing keywords to Neo4j graph for project: ${projectId}`);
 
     const keywords = await this.keywordRepository.find({
