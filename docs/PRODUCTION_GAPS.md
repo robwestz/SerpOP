@@ -351,6 +351,8 @@ ChatGPT är UTMÄRKT på dokumentation:
 
 ### Phase 8: API Gateway & Pipeline (MOST CRITICAL!)
 **Effort**: 1 week
+**Can ChatGPT Build?**: ✅ YES (80%)
+**Priority**: 🔴 CRITICAL
 **Can ChatGPT Build?**: ✅ YES (100%)
 **Priority**: 🔴 CRITICAL
 **Status**: ✅ **COMPLETE SPECIFICATIONS READY!**
@@ -493,6 +495,14 @@ ChatGPT är UTMÄRKT på dokumentation:
 ## 💡 MIN REKOMMENDATION
 
 **Start här:**
+1. Låt mig (Claude) skapa detaljerad implementation plan för **API Gateway**
+2. Du bygger det med ChatGPT (configs, Kong setup, etc.)
+3. Jag hjälper med NestJS integration-koden
+4. Upprepa för CI/CD och Observability
+
+**Ordning:**
+```
+Week 1: API Gateway (ChatGPT 80% + Claude 20%)
 1. ✅ **API Gateway implementation guide är KLAR!** (`docs/API_GATEWAY_IMPLEMENTATION_GUIDE.md`)
 2. Du kan nu bygga det med ChatGPT direkt (100% complete specs, 15 files)
 3. Nästa: CI/CD Pipeline eller Observability Stack

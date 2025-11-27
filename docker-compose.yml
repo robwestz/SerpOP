@@ -40,12 +40,28 @@ services:
       - "4000:4000"
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=${DATABASE_URL}
-      - REDIS_URL=${REDIS_URL}
+      - PORT=4000
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/seo_platform}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/4}
       - JWT_SECRET=${JWT_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      # Microservice URLs
+      - BACOWR_SERVICE_URL=http://bacowr:8001
+      - SEIX_SERVICE_URL=http://seix:8000
+      - QC_SERVICE_URL=http://qc-validator:8002
+      - LINK_PLANNER_SERVICE_URL=http://link-planner:8003
+      # External APIs
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+      - SENDGRID_API_KEY=${SENDGRID_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
     depends_on:
       - postgres
       - redis
+      - bacowr
+      - seix
+      - qc-validator
+      - link-planner
     networks:
       - seo-platform-network
     restart: unless-stopped
@@ -122,14 +138,44 @@ services:
       retries: 5
       start_period: 40s
 
+  # BACOWR - AI Content Generation
+  bacowr:
+    build:
+      context: ./services/bacowr
+      dockerfile: Dockerfile
+    container_name: seo-platform-bacowr
+    ports:
+      - "8001:8001"
+    environment:
+      - SERVICE_PORT=8001
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - REDIS_URL=redis://redis:6379/0
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    depends_on:
+      - redis
+    networks:
+      - seo-platform-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
   # SEI-X - Semantic Intelligence Engine
   sei-x:
-    image: robwestz/sei-x:latest
+    build:
+      context: ./services/sei-x
+      dockerfile: Dockerfile
+    # Use image for production:
+    # image: robwestz/sei-x:latest
     container_name: seo-platform-sei-x
     ports:
       - "8000:8000"
     environment:
-      - REDIS_URL=redis://redis:6379
+      - SERVICE_PORT=8000
+      - REDIS_URL=redis://redis:6379/1
       - NEO4J_URI=bolt://neo4j:7687
       - NEO4J_USER=neo4j
       - NEO4J_PASSWORD=${NEO4J_PASSWORD:-semantic_intelligence_2024}
@@ -160,6 +206,62 @@ services:
     #         - driver: nvidia
     #           count: 1
     #           capabilities: [gpu]
+
+  # QC Validator - Quality Control & Publisher Profiling
+  qc-validator:
+    build:
+      context: ./services/qc-validator
+      dockerfile: Dockerfile
+    container_name: seo-platform-qc
+    ports:
+      - "8002:8002"
+    environment:
+      - SERVICE_PORT=8002
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/seo_platform
+      - REDIS_URL=redis://redis:6379/2
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - seo-platform-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Link Planner - Strategic Link Building
+  link-planner:
+    build:
+      context: ./services/link-planner
+      dockerfile: Dockerfile
+    container_name: seo-platform-link-planner
+    ports:
+      - "8003:8003"
+    environment:
+      - SERVICE_PORT=8003
+      - DATABASE_URL=${LINK_PLANNER_DB_URL:-sqlite:///./linkdb.db}
+      - REDIS_URL=redis://redis:6379/3
+      - MOZ_API_KEY=${MOZ_API_KEY:-}
+      - AHREFS_API_KEY=${AHREFS_API_KEY:-}
+      - SEMRUSH_API_KEY=${SEMRUSH_API_KEY:-}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - link-planner-data:/app/data
+    depends_on:
+      - redis
+    networks:
+      - seo-platform-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
   # Nginx Reverse Proxy (optional)
   nginx:
@@ -198,4 +300,6 @@ volumes:
   sei-x-models:
     driver: local
   sei-x-cache:
+    driver: local
+  link-planner-data:
     driver: local

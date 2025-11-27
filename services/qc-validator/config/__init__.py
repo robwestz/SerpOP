@@ -1,0 +1,1 @@
+"""QC Validator Configuration"""
