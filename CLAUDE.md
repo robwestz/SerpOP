@@ -1233,14 +1233,44 @@ frontend/
 - FastAPI backend with Claude API integration
 - Generates SEO-optimized backlink content
 - NestJS module: `backend/src/modules/bacowr/`
-- **Status**: Integrated, ready for Phase 2 development
+- Docker service: `bacowr` (port 8002 → 8000)
+- Environment: `BACOWR_SERVICE_URL=http://bacowr:8000`
+- **Status**: ✅ Fully integrated in docker-compose
 
 **SEI-X** (Semantic Intelligence):
 - Python service at `services/sei-x/` (integrated via git subtree)
 - Multi-language semantic analysis (Swedish, English, Spanish, German)
-- Uses spaCy + Transformers
+- Uses spaCy + Transformers for keyword extraction and clustering
 - NestJS module: `backend/src/modules/sei-x/`
-- **Status**: Integrated, ready for Phase 3 development
+- Docker service: `sei-x` (port 8001 → 8000)
+- Environment: `SEI_X_API_URL=http://sei-x:8000`
+- **Status**: ✅ Fully integrated in docker-compose
+
+**Neo4j** (Graph Database for Semantic Relationships):
+- Graph database for keyword relationships and clustering
+- NestJS service: `backend/src/modules/sei-x/neo4j.service.ts`
+- Docker service: `neo4j` (ports 7474 HTTP, 7687 Bolt)
+- Environment: `NEO4J_URI=bolt://neo4j:7687`
+- **Status**: ✅ Fully integrated in docker-compose
+
+**Starting AI Services**:
+```bash
+# Start all services including SEI-X, BACOWR, and Neo4j
+docker compose -f docker-compose.local.yml up -d
+
+# Start only AI services
+docker compose -f docker-compose.local.yml up -d sei-x bacowr neo4j
+
+# Check service health
+curl http://localhost:8001/health  # SEI-X
+curl http://localhost:8002/health  # BACOWR
+curl http://localhost:7474         # Neo4j browser
+
+# View logs
+docker logs -f seo-seix-local
+docker logs -f seo-bacowr-local
+docker logs -f seo-neo4j-local
+```
 
 **Managing Subtrees**:
 ```bash
