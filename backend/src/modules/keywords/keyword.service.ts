@@ -32,19 +32,30 @@ export class KeywordService {
   ) {}
 
   /**
+   * Validate project access for tenant
+   */
+  private async validateProjectAccess(projectId: string, tenantId: string): Promise<Project> {
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
+    if (!project) {
+      throw new NotFoundException('Project not found or access denied');
+    }
+    return project;
+  }
+
+  /**
    * Create a new keyword for tracking
    * @param createKeywordDto - Keyword creation data
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @returns Created keyword
    */
-  async create(createKeywordDto: CreateKeywordDto, projectId: string): Promise<Keyword> {
+  async create(createKeywordDto: CreateKeywordDto, projectId: string, tenantId: string): Promise<Keyword> {
     this.logger.log(`Creating keyword: ${createKeywordDto.keyword} for project: ${projectId}`);
 
-    // Verify project exists
-    const project = await this.projectRepository.findOne({ where: { id: projectId } });
-    if (!project) {
-      throw new NotFoundException('Project not found');
-    }
+    // Verify project exists and belongs to tenant
+    const project = await this.validateProjectAccess(projectId, tenantId);
 
     // Check if keyword already exists in project
     const existingKeyword = await this.keywordRepository.findOne({
@@ -91,14 +102,17 @@ export class KeywordService {
    * Get all keywords for a project with filters
    * @param projectId - Project ID
    * @param query - Filter and pagination options
+   * @param tenantId - Tenant ID
    * @returns Filtered keywords
    */
-  async findAll(projectId: string, query: KeywordQueryDto): Promise<{
+  async findAll(projectId: string, query: KeywordQueryDto, tenantId: string): Promise<{
     data: Keyword[];
     total: number;
     page: number;
     limit: number;
   }> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Finding keywords for project: ${projectId}`);
 
     const queryBuilder = this.keywordRepository
@@ -166,9 +180,12 @@ export class KeywordService {
    * Get a specific keyword by ID
    * @param id - Keyword ID
    * @param projectId - Project ID (for isolation)
+   * @param tenantId - Tenant ID
    * @returns Keyword details
    */
-  async findOne(id: string, projectId: string): Promise<Keyword> {
+  async findOne(id: string, projectId: string, tenantId: string): Promise<Keyword> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Finding keyword: ${id} in project: ${projectId}`);
 
     const keyword = await this.keywordRepository.findOne({
@@ -188,16 +205,18 @@ export class KeywordService {
    * @param id - Keyword ID
    * @param updateKeywordDto - Update data
    * @param projectId - Project ID (for isolation)
+   * @param tenantId - Tenant ID
    * @returns Updated keyword
    */
   async update(
     id: string,
     updateKeywordDto: UpdateKeywordDto,
     projectId: string,
+    tenantId: string,
   ): Promise<Keyword> {
     this.logger.log(`Updating keyword: ${id}`);
 
-    const keyword = await this.findOne(id, projectId);
+    const keyword = await this.findOne(id, projectId, tenantId);
 
     Object.assign(keyword, updateKeywordDto);
     return this.keywordRepository.save(keyword);
@@ -207,11 +226,12 @@ export class KeywordService {
    * Soft delete a keyword
    * @param id - Keyword ID
    * @param projectId - Project ID (for isolation)
+   * @param tenantId - Tenant ID
    */
-  async remove(id: string, projectId: string): Promise<void> {
+  async remove(id: string, projectId: string, tenantId: string): Promise<void> {
     this.logger.log(`Deleting keyword: ${id}`);
 
-    const keyword = await this.findOne(id, projectId);
+    const keyword = await this.findOne(id, projectId, tenantId);
 
     keyword.deletedAt = new Date();
     keyword.status = KeywordStatus.ARCHIVED;
@@ -222,16 +242,20 @@ export class KeywordService {
    * Bulk import keywords
    * @param keywords - Array of keyword data
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @returns Import results
    */
   async bulkImport(
     keywords: CreateKeywordDto[],
     projectId: string,
+    tenantId: string,
   ): Promise<{
     imported: number;
     skipped: number;
     errors: string[];
   }> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Bulk importing ${keywords.length} keywords for project: ${projectId}`);
 
     const results = { imported: 0, skipped: 0, errors: [] };
@@ -253,17 +277,14 @@ export class KeywordService {
    * Research keywords using suggestion service
    * @param seedKeyword - Base keyword
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @param limit - Number of suggestions
    * @returns Keyword suggestions
    */
-  async researchKeywords(seedKeyword: string, projectId: string, limit: number = 50) {
-    this.logger.log(`Researching keywords for: ${seedKeyword}`);
+  async researchKeywords(seedKeyword: string, projectId: string, tenantId: string, limit: number = 50) {
+    await this.validateProjectAccess(projectId, tenantId);
 
-    // Verify project exists
-    const project = await this.projectRepository.findOne({ where: { id: projectId } });
-    if (!project) {
-      throw new NotFoundException('Project not found');
-    }
+    this.logger.log(`Researching keywords for: ${seedKeyword}`);
 
     return this.suggestionService.generateSuggestions(seedKeyword, limit);
   }
@@ -271,9 +292,12 @@ export class KeywordService {
   /**
    * Get keyword statistics for a project
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    * @returns Keyword statistics
    */
-  async getStatistics(projectId: string) {
+  async getStatistics(projectId: string, tenantId: string) {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Getting keyword statistics for project: ${projectId}`);
 
     const keywords = await this.keywordRepository.find({
@@ -311,11 +335,12 @@ export class KeywordService {
    * @param id - Keyword ID
    * @param position - New position
    * @param projectId - Project ID
+   * @param tenantId - Tenant ID
    */
-  async updatePosition(id: string, position: number, projectId: string): Promise<Keyword> {
+  async updatePosition(id: string, position: number, projectId: string, tenantId: string): Promise<Keyword> {
     this.logger.log(`Updating position for keyword: ${id} to ${position}`);
 
-    const keyword = await this.findOne(id, projectId);
+    const keyword = await this.findOne(id, projectId, tenantId);
 
     const previousPosition = keyword.currentPosition;
     keyword.currentPosition = position;

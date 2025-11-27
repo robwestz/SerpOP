@@ -1,7 +1,8 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Keyword } from './entities/keyword.entity';
+import { Project } from '../../database/entities/project.entity';
 import { SeiXService } from '../sei-x/sei-x.service';
 import { Neo4jService } from '../sei-x/neo4j.service';
 
@@ -16,15 +17,31 @@ export class SemanticKeywordService {
   constructor(
     @InjectRepository(Keyword)
     private keywordRepository: Repository<Keyword>,
+    @InjectRepository(Project)
+    private projectRepository: Repository<Project>,
     private seiXService: SeiXService,
     private neo4jService: Neo4jService,
   ) {}
+
+  /**
+   * Validate project access for tenant
+   */
+  private async validateProjectAccess(projectId: string, tenantId: string): Promise<Project> {
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId, tenantId }
+    });
+    if (!project) {
+      throw new NotFoundException('Project not found or access denied');
+    }
+    return project;
+  }
 
   /**
    * Analyze content and extract semantic keywords with AI
    */
   async analyzeContent(
     projectId: string,
+    tenantId: string,
     content: string,
     options?: {
       transformer?: string;
@@ -47,6 +64,8 @@ export class SemanticKeywordService {
     }>;
     metadata: any;
   }> {
+    await this.validateProjectAccess(projectId, tenantId);
+
     this.logger.log(`Analyzing content for semantic keywords (project: ${projectId})`);
 
     // Extract semantic keywords using SEI-X
