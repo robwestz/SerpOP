@@ -24,6 +24,7 @@ import { KeywordModule } from './modules/keywords/keyword.module';
 import { RankingModule } from './modules/rankings/ranking.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { BacklinkModule } from './modules/backlinks/backlink.module';
+import { BacklinkAnalysisModule } from './modules/backlink-analysis/backlink-analysis.module';
 import { CompetitorModule } from './modules/competitors/competitor.module';
 import { ContentModule } from './modules/content/content.module';
 import { KeywordClusteringModule } from './modules/keyword-clustering/keyword-clustering.module';
@@ -130,6 +131,7 @@ import { LoggingMiddleware } from './common/middleware/logging.middleware';
     RankingModule,
     AuditModule,
     BacklinkModule,
+    BacklinkAnalysisModule,
     CompetitorModule,
     ContentModule,
     KeywordClusteringModule,
