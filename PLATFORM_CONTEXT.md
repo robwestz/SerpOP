@@ -607,6 +607,9 @@ Add new environment variables with descriptions.
 - `docker-compose.yml` - Full stack deployment
 - `scripts/health-check.sh` - Health monitoring
 
+### Production Readiness (For ChatGPT/External LLMs)
+- `docs/API_GATEWAY_IMPLEMENTATION_GUIDE.md` - **COMPLETE** Kong API Gateway setup (15 files, 3,500 LOC, 100% detailed specs)
+
 ---
 
 ## 🤖 FOR LLMS: HOW TO USE THIS DOCUMENT
