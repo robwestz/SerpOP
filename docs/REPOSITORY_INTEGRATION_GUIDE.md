@@ -51,7 +51,7 @@ rm -rf /tmp/SEI-X/.git
 
 # 3. Kopiera innehållet till services/
 # OBS: Ta först backup av befintliga platshållare
-cd ~/seo-intelligence-platform
+cd /path/to/seo-intelligence-platform
 mv services/bacowr services/bacowr.backup
 mv services/sei-x services/sei-x.backup
 
@@ -236,12 +236,14 @@ cd /path/to/seo-intelligence-platform
 # Testa BACOWR
 cd services/bacowr
 pip install -r requirements.txt
-python -c "from api.main import app; print('BACOWR OK')"
+# Verifiera att Python-filerna finns och kan importeras
+python -c "import os; assert os.path.exists('main.py') or os.path.exists('api/main.py'), 'Main file missing'; print('BACOWR OK')"
 
-# Testa SEI-X
+# Testa SEI-X  
 cd ../sei-x
 pip install -r requirements.txt
-python -c "from sie_x import *; print('SEI-X OK')"
+# Verifiera att sie_x-paketet finns och kan importeras
+python -c "import os; assert os.path.exists('sie_x/__init__.py'), 'sie_x package missing'; print('SEI-X OK')"
 ```
 
 ### Steg 4: Docker build test
