@@ -36,6 +36,7 @@ npm run format             # Format with Prettier
 # Testing
 npm run test               # Unit tests
 npm run test:watch         # Unit tests in watch mode
+npm run test path/to/file.spec.ts  # Run single test file
 npm run test:integration   # Integration tests
 npm run test:e2e          # End-to-end tests
 npm run test:security     # Security tests
@@ -68,10 +69,12 @@ npm run format             # Format with Prettier
 # Testing
 npm run test               # Component tests
 npm run test:watch         # Tests in watch mode
+npm run test path/to/test.test.tsx  # Run single test file
 npm run test:coverage      # Coverage report
 npm run test:e2e          # Playwright E2E tests
 npm run test:e2e:ui       # Playwright UI mode
 npm run test:e2e:debug    # Playwright debug mode
+npm run test:e2e tests/specific-test.spec.ts  # Run single E2E test
 
 # Analysis
 npm run analyze            # Bundle size analysis
@@ -144,27 +147,33 @@ backend/src/modules/{module-name}/
 Next.js 14 with **App Router**:
 
 ```
-frontend/src/
+frontend/
 ├── app/                    # Next.js App Router pages
-│   ├── (auth)/            # Auth layout group
-│   ├── (dashboard)/       # Dashboard layout group
-│   └── api/               # API routes
-├── components/            # React components
-│   ├── ui/               # shadcn/ui components
-│   └── features/         # Feature-specific components
-├── lib/                   # Utilities
-│   ├── api/              # API client methods
-│   ├── api-client.ts     # Axios instance
-│   └── queryClient.ts    # React Query config
-├── hooks/                 # Custom React hooks
-├── stores/                # Zustand state stores
-└── services/              # Business logic services
+│   ├── (auth)/            # Auth layout group (login, register, forgot-password)
+│   ├── (dashboard)/       # Dashboard layout group (dashboard, projects)
+│   ├── api/               # API routes
+│   ├── error.tsx          # Global error boundary
+│   ├── not-found.tsx      # 404 page
+│   └── loading.tsx        # Loading state
+├── src/
+│   ├── components/        # React components
+│   │   ├── ui/           # shadcn/ui components
+│   │   └── features/     # Feature-specific components
+│   ├── lib/               # Utilities
+│   │   ├── api/          # API client methods
+│   │   ├── api-client.ts # Axios instance
+│   │   └── queryClient.ts # React Query config
+│   ├── hooks/             # Custom React hooks
+│   ├── stores/            # Zustand state stores
+│   └── services/          # Business logic services
+├── components/            # Additional components (legacy structure)
+└── features/              # Feature modules (legacy structure)
 ```
 
 **Key Patterns**:
 - Use React Query (`@tanstack/react-query`) for server state
 - Use Zustand for client state
-- API calls go through `lib/api-client.ts` (auto-adds auth headers)
+- API calls go through `src/lib/api-client.ts` (auto-adds auth headers)
 - Components use shadcn/ui + Radix UI primitives
 - D3.js for custom visualizations (11 chart types)
 
@@ -187,7 +196,7 @@ frontend/src/
 - `backend/src/modules/auth/` - Authentication module
 - `backend/src/common/guards/roles.guard.ts`
 - `backend/src/common/decorators/current-user.decorator.ts`
-- `frontend/src/lib/api-client.ts` - Auto token handling
+- `frontend/src/lib/api-client.ts` - Auto token handling (Axios instance with interceptors)
 
 ### Database Patterns
 
@@ -255,7 +264,7 @@ frontend/src/
 
 **Adding a New Frontend Page**:
 
-1. Create page in `frontend/src/app/(dashboard)/feature/page.tsx`
+1. Create page in `frontend/app/(dashboard)/feature/page.tsx`
 2. Create API methods in `frontend/src/lib/api/feature.api.ts`
 3. Create components in `frontend/src/components/features/feature/`
 4. Use React Query hooks for data fetching
@@ -263,7 +272,7 @@ frontend/src/
 
 **Error Handling**:
 - Backend: Use `HttpExceptionFilter` (auto-applied globally)
-- Frontend: Use error boundaries (see `frontend/src/app/error.tsx`)
+- Frontend: Use error boundaries (see `frontend/app/error.tsx`)
 - GraphQL: Errors transformed via interceptor
 - All responses follow consistent format via `TransformInterceptor`
 
