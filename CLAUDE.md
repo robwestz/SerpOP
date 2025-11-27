@@ -14,6 +14,31 @@ SEO Intelligence Platform is an enterprise-grade, multi-tenant SaaS application 
 
 **Platform Size**: 173,231+ LOC | **Status**: Production Ready
 
+---
+
+## ⚠️ CRITICAL: Production-Ready Standards
+
+**Before implementing any feature, READ**: `DEVELOPMENT_STANDARDS.md`
+
+**Core Principle**: "Everything we build must be at least as good as the market leader for that specific feature."
+
+**Quality Requirements** (Non-Negotiable):
+- ✅ Match or exceed competitors (SEMrush, Ahrefs, Screaming Frog)
+- ✅ Test coverage >25% (unit + integration + E2E)
+- ✅ Performance <500ms API response time (p95)
+- ✅ No placeholders, no TODOs in production code
+- ✅ TypeScript strict mode, no `any` types
+
+**Available Production Projects** (can be developed in parallel):
+1. **Keyword Research** - Match SEMrush Keyword Magic Tool (2-3 weeks)
+2. **Backlink Analysis** - Match Ahrefs Site Explorer (2-3 weeks)
+3. **Site Audit** - Match Screaming Frog + Sitebulb (2-3 weeks)
+4. **Rank Tracking** - Match SEMrush Position Tracking (2 weeks)
+
+See `docs/parallel-projects/` for detailed implementation plans.
+
+---
+
 ## Development Commands
 
 ### Backend (NestJS)
@@ -427,6 +452,8 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
 
 ### Documentation References
 
+- **🎯 Production Standards**: `DEVELOPMENT_STANDARDS.md` - **READ THIS FIRST** for all new features
+- **🚀 Parallel Projects**: `docs/parallel-projects/README.md` - 4 production-ready projects you can start now
 - **Local Development**: `docs/current/LOCAL_DEVELOPMENT_GUIDE.md`
 - **Deployment**: `docs/current/DEPLOYMENT_GUIDE.md`
 - **Testing**: `docs/current/TESTING_GUIDE.md`
