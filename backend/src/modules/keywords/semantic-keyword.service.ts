@@ -318,6 +318,334 @@ export class SemanticKeywordService {
   }
 
   /**
+   * Generate phrase match keyword variations
+   * Examples: "best [keyword]", "[keyword] near me", "cheap [keyword]"
+   */
+  async generatePhraseMatchKeywords(
+    keyword: string,
+    includeModifiers: boolean = true,
+  ): Promise<string[]> {
+    this.logger.debug(`Generating phrase match keywords for: ${keyword}`);
+
+    const phraseMatchVariations: string[] = [];
+
+    // Prefix modifiers
+    const prefixes = [
+      'best',
+      'top',
+      'cheap',
+      'affordable',
+      'free',
+      'professional',
+      'quality',
+      'premium',
+      'online',
+      'local',
+    ];
+
+    // Suffix modifiers
+    const suffixes = [
+      'near me',
+      'online',
+      'services',
+      'tool',
+      'tools',
+      'software',
+      'guide',
+      'tips',
+      'tutorial',
+      '2024',
+    ];
+
+    // Intent-specific variations
+    const intentPrefixes = {
+      informational: ['what is', 'how to', 'why', 'when'],
+      commercial: ['best', 'top', 'review', 'compare'],
+      transactional: ['buy', 'cheap', 'discount', 'deal'],
+    };
+
+    if (includeModifiers) {
+      // Add prefix variations
+      for (const prefix of prefixes) {
+        phraseMatchVariations.push(`${prefix} ${keyword}`);
+      }
+
+      // Add suffix variations
+      for (const suffix of suffixes) {
+        phraseMatchVariations.push(`${keyword} ${suffix}`);
+      }
+
+      // Add combined variations (selective)
+      const selectedPrefixes = ['best', 'cheap', 'free'];
+      const selectedSuffixes = ['online', 'near me', '2024'];
+
+      for (const prefix of selectedPrefixes) {
+        for (const suffix of selectedSuffixes) {
+          phraseMatchVariations.push(`${prefix} ${keyword} ${suffix}`);
+        }
+      }
+    }
+
+    // Always include exact match
+    phraseMatchVariations.unshift(keyword);
+
+    return [...new Set(phraseMatchVariations)]; // Remove duplicates
+  }
+
+  /**
+   * Generate question-based keyword variations
+   * Examples: "how to [keyword]", "what is [keyword]", "why [keyword]"
+   */
+  async generateQuestionKeywords(keyword: string): Promise<string[]> {
+    this.logger.debug(`Generating question keywords for: ${keyword}`);
+
+    const questionVariations: string[] = [];
+
+    // Question starters
+    const questionPrefixes = {
+      how: ['how to', 'how do I', 'how can I', 'how does'],
+      what: ['what is', 'what are', 'what does'],
+      why: ['why is', 'why are', 'why does', 'why do'],
+      when: ['when to', 'when is', 'when should'],
+      where: ['where to', 'where can I', 'where is'],
+      which: ['which', 'which is the best'],
+      who: ['who is', 'who are'],
+    };
+
+    // Generate "how to" variations (most common)
+    questionVariations.push(`how to ${keyword}`);
+    questionVariations.push(`how to use ${keyword}`);
+    questionVariations.push(`how to get ${keyword}`);
+    questionVariations.push(`how does ${keyword} work`);
+
+    // Generate "what is" variations
+    questionVariations.push(`what is ${keyword}`);
+    questionVariations.push(`what are ${keyword}`);
+    questionVariations.push(`what does ${keyword} mean`);
+
+    // Generate "why" variations
+    questionVariations.push(`why ${keyword}`);
+    questionVariations.push(`why is ${keyword} important`);
+
+    // Generate "when" variations
+    questionVariations.push(`when to use ${keyword}`);
+    questionVariations.push(`when is ${keyword}`);
+
+    // Generate "where" variations
+    questionVariations.push(`where to ${keyword}`);
+    questionVariations.push(`where can I find ${keyword}`);
+
+    // Generate "which" variations
+    questionVariations.push(`which ${keyword} is best`);
+
+    // Add specific patterns based on keyword type
+    const isNoun = !keyword.startsWith('how') && !keyword.startsWith('what');
+
+    if (isNoun) {
+      // For nouns (e.g., "SEO tools")
+      questionVariations.push(`can I ${keyword}`);
+      questionVariations.push(`should I ${keyword}`);
+      questionVariations.push(`do I need ${keyword}`);
+    }
+
+    return [...new Set(questionVariations)]; // Remove duplicates
+  }
+
+  /**
+   * Generate broad match keywords using SEI-X semantic analysis
+   * Includes synonyms, related terms, and semantic variations
+   */
+  async generateBroadMatchKeywords(
+    keyword: string,
+    projectId?: string,
+    limit: number = 20,
+  ): Promise<
+    Array<{
+      keyword: string;
+      similarity: number;
+      type: 'synonym' | 'related' | 'semantic';
+    }>
+  > {
+    this.logger.debug(`Generating broad match keywords for: ${keyword}`);
+
+    const broadMatchResults: Array<{
+      keyword: string;
+      similarity: number;
+      type: 'synonym' | 'related' | 'semantic';
+    }> = [];
+
+    // 1. Get manually curated synonyms (common SEO terms)
+    const synonyms = this.getSynonyms(keyword);
+    for (const synonym of synonyms) {
+      broadMatchResults.push({
+        keyword: synonym,
+        similarity: 1.0,
+        type: 'synonym',
+      });
+    }
+
+    // 2. Find semantically similar keywords using SEI-X
+    const similarKeywords = await this.findSimilarKeywords(keyword, projectId, limit);
+
+    for (const similar of similarKeywords) {
+      if (similar.similarity >= 0.7) {
+        broadMatchResults.push({
+          keyword: similar.keyword,
+          similarity: similar.similarity,
+          type: similar.similarity >= 0.9 ? 'synonym' : 'related',
+        });
+      } else if (similar.similarity >= 0.5) {
+        broadMatchResults.push({
+          keyword: similar.keyword,
+          similarity: similar.similarity,
+          type: 'semantic',
+        });
+      }
+    }
+
+    // 3. Generate word variations (plural, singular, etc.)
+    const wordVariations = this.getWordVariations(keyword);
+    for (const variation of wordVariations) {
+      broadMatchResults.push({
+        keyword: variation,
+        similarity: 0.95,
+        type: 'synonym',
+      });
+    }
+
+    // Remove duplicates and sort by similarity
+    const uniqueResults = Array.from(
+      new Map(broadMatchResults.map((item) => [item.keyword.toLowerCase(), item])).values(),
+    ).sort((a, b) => b.similarity - a.similarity);
+
+    return uniqueResults.slice(0, limit);
+  }
+
+  /**
+   * Get manually curated synonyms for common SEO terms
+   */
+  private getSynonyms(keyword: string): string[] {
+    const lowerKeyword = keyword.toLowerCase();
+
+    const synonymMap: { [key: string]: string[] } = {
+      seo: ['search engine optimization', 'organic search', 'search optimization'],
+      'search engine optimization': ['seo', 'organic search'],
+      backlink: ['inbound link', 'incoming link', 'link building'],
+      'link building': ['backlink', 'inbound link'],
+      'keyword research': ['keyword analysis', 'keyword planning', 'keyword discovery'],
+      'rank tracking': ['position tracking', 'serp tracking', 'ranking monitoring'],
+      'content marketing': ['content strategy', 'content creation'],
+      'on-page seo': ['on-page optimization', 'on-site seo'],
+      'off-page seo': ['off-page optimization', 'off-site seo'],
+      'technical seo': ['technical optimization', 'site architecture'],
+    };
+
+    // Check if keyword matches any synonym map
+    for (const [key, synonyms] of Object.entries(synonymMap)) {
+      if (lowerKeyword.includes(key)) {
+        return synonyms;
+      }
+    }
+
+    return [];
+  }
+
+  /**
+   * Generate word variations (plural, singular, etc.)
+   */
+  private getWordVariations(keyword: string): string[] {
+    const variations: string[] = [];
+
+    // Simple pluralization/singularization rules
+    if (keyword.endsWith('s') && keyword.length > 3) {
+      // Plural -> Singular
+      variations.push(keyword.slice(0, -1));
+    } else {
+      // Singular -> Plural
+      if (keyword.endsWith('y')) {
+        variations.push(keyword.slice(0, -1) + 'ies');
+      } else if (keyword.endsWith('s') || keyword.endsWith('x') || keyword.endsWith('ch')) {
+        variations.push(keyword + 'es');
+      } else {
+        variations.push(keyword + 's');
+      }
+    }
+
+    // Add hyphenation variants
+    if (keyword.includes(' ')) {
+      variations.push(keyword.replace(/\s+/g, '-'));
+    } else if (keyword.includes('-')) {
+      variations.push(keyword.replace(/-/g, ' '));
+    }
+
+    return variations;
+  }
+
+  /**
+   * Generate all keyword variations (phrase match + questions + broad match)
+   * This is the main method that combines all variation types
+   */
+  async generateAllKeywordVariations(
+    keyword: string,
+    projectId?: string,
+    options?: {
+      includePhraseMatch?: boolean;
+      includeQuestions?: boolean;
+      includeBroadMatch?: boolean;
+      maxResults?: number;
+    },
+  ): Promise<{
+    phraseMatch: string[];
+    questions: string[];
+    broadMatch: Array<{ keyword: string; similarity: number; type: string }>;
+    total: number;
+  }> {
+    this.logger.log(`Generating all keyword variations for: ${keyword}`);
+
+    const defaults = {
+      includePhraseMatch: true,
+      includeQuestions: true,
+      includeBroadMatch: true,
+      maxResults: 50,
+    };
+
+    const opts = { ...defaults, ...options };
+
+    const result = {
+      phraseMatch: [] as string[],
+      questions: [] as string[],
+      broadMatch: [] as Array<{ keyword: string; similarity: number; type: string }>,
+      total: 0,
+    };
+
+    // Generate phrase match variations
+    if (opts.includePhraseMatch) {
+      result.phraseMatch = await this.generatePhraseMatchKeywords(keyword);
+      result.total += result.phraseMatch.length;
+    }
+
+    // Generate question variations
+    if (opts.includeQuestions) {
+      result.questions = await this.generateQuestionKeywords(keyword);
+      result.total += result.questions.length;
+    }
+
+    // Generate broad match variations
+    if (opts.includeBroadMatch) {
+      result.broadMatch = await this.generateBroadMatchKeywords(
+        keyword,
+        projectId,
+        opts.maxResults,
+      );
+      result.total += result.broadMatch.length;
+    }
+
+    this.logger.log(`Generated ${result.total} keyword variations`);
+
+    return result;
+  }
+
+  /**
    * Sync existing keywords to Neo4j graph database
    */
   async syncKeywordsToGraph(projectId: string): Promise<{ synced: number }> {
