@@ -5,41 +5,42 @@ on:
     branches:
       - main
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: backend
-
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Use Node.js 20
-        uses: actions/setup-node@v3
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
+        working-directory: backend
         run: npm install
 
       - name: Build NestJS project
+        working-directory: backend
         run: npm run build
 
-      - name: Zip artifact for deployment
-        run: zip -r release.zip . 
-
-      - name: Upload artifact for deployment
-        uses: actions/upload-artifact@v3
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
         with:
-          name: node-app
-          path: backend/release.zip
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_EC... }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_0A... }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_C11... }}
 
       - name: Deploy to Azure Web App
-        uses: azure/webapps-deploy@v2
+        uses: azure/webapps-deploy@v3
         with:
-          app-name: 'serpops'
-          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE }}
-          package: backend/release.zip
+          app-name: serpops
+          package: backend
