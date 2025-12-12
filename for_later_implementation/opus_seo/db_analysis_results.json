@@ -1,0 +1,1171 @@
+{
+  "C:/Users/robin/Downloads/opus_seo/Every_Client_BacklinkDbProject/data/output/linkops_history.db": {
+    "path": "C:/Users/robin/Downloads/opus_seo/Every_Client_BacklinkDbProject/data/output/linkops_history.db",
+    "size_mb": 2.29,
+    "last_modified": "2025-10-28 16:45:22",
+    "tables": {
+      "customers": {
+        "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  canonical_root TEXT UNIQUE NOT NULL,\n  brand TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 210,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "canonical_root",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "brand",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "canonical_root",
+            "brand",
+            "created_at"
+          ],
+          "rows": [
+            [
+              1,
+              "haxan.se",
+              "haxan.se",
+              "2025-10-28 15:45:22"
+            ],
+            [
+              2,
+              "ljusgrossisten.se",
+              "ljusgrossisten.se",
+              "2025-10-28 15:45:22"
+            ],
+            [
+              3,
+              "chronos.se",
+              "chronos.se",
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "links_history": {
+        "schema": "CREATE TABLE links_history (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,\n  pub_page_url TEXT NOT NULL,\n  pub_domain TEXT,\n  target_url TEXT NOT NULL,\n  target_domain TEXT,\n  anchor_text TEXT,\n  link_type TEXT,\n  language TEXT,\n  published_at TEXT,\n  topic_tags TEXT,\n  context_excerpt TEXT,\n  anchor_type TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 4736,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_page_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_text",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "link_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "language",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "published_at",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "topic_tags",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "context_excerpt",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "customer_id",
+            "pub_page_url",
+            "pub_domain",
+            "target_url",
+            "target_domain",
+            "anchor_text",
+            "link_type",
+            "language",
+            "published_at",
+            "topic_tags",
+            "context_excerpt",
+            "anchor_type",
+            "created_at"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "https://medialvagledning.com/2022/08/25/varje-ar-har-man-en-bokad-lakartid-for-sin-diabetes/",
+              "medialvagledning.com",
+              "https://haxan.se/",
+              "haxan.se",
+              "St\u00e4dprylar",
+              "Artikel",
+              "SE",
+              "2022-09-02 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              2,
+              1,
+              "https://focusera.se/sa-kan-ett-rent-hem-bidra-till-okat-fokus/",
+              "focusera.se",
+              "https://haxan.se/",
+              "haxan.se",
+              "L\u00e4s mer om hur du st\u00e4dar r\u00e4tt hemma",
+              "Artikel",
+              "SE",
+              "2022-09-18 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              3,
+              1,
+              "https://www.industritorget.se/nyheter/de+b%c3%a4sta+reng%c3%b6ringsshy%3bprodukterna+p%c3%a5+marknaden/33814/?tobs=true",
+              "industritorget.se",
+              "https://haxan.se/",
+              "haxan.se",
+              "St\u00e4dprodukter",
+              "Artikel",
+              "SE",
+              "2022-09-27 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      }
+    },
+    "errors": []
+  },
+  "C:/Users/robin/Downloads/opus_seo/Every_Client_BacklinkDbProject/data/output/linkops.db": {
+    "path": "C:/Users/robin/Downloads/opus_seo/Every_Client_BacklinkDbProject/data/output/linkops.db",
+    "size_mb": 0.02,
+    "last_modified": "2025-10-31 23:08:49",
+    "tables": {},
+    "errors": [
+      "file is not a database"
+    ]
+  },
+  "C:/Users/robin/Downloads/opus_seo/seo-analyst-app/seo_analyst.db": {
+    "path": "C:/Users/robin/Downloads/opus_seo/seo-analyst-app/seo_analyst.db",
+    "size_mb": 1.51,
+    "last_modified": "2025-11-03 01:19:16",
+    "tables": {},
+    "errors": [
+      "file is not a database"
+    ]
+  },
+  "C:\\Users\\robin\\Downloads\\opus_seo\\Every_Client_BacklinkDbProject\\data\\output\\customers\\4him4her.com\\customer.db": {
+    "path": "C:\\Users\\robin\\Downloads\\opus_seo\\Every_Client_BacklinkDbProject\\data\\output\\customers\\4him4her.com\\customer.db",
+    "size_mb": 0.02,
+    "last_modified": "2025-11-06 01:46:20",
+    "tables": {
+      "customers": {
+        "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY,\n  canonical_root TEXT UNIQUE NOT NULL,\n  brand TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 1,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "canonical_root",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "brand",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "canonical_root",
+            "brand",
+            "created_at"
+          ],
+          "rows": [
+            [
+              193,
+              "4him4her.com",
+              "4him4her.com",
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "links_history": {
+        "schema": "CREATE TABLE links_history (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,\n  pub_page_url TEXT NOT NULL,\n  pub_domain TEXT,\n  target_url TEXT NOT NULL,\n  target_domain TEXT,\n  anchor_text TEXT,\n  link_type TEXT,\n  language TEXT,\n  published_at TEXT,\n  topic_tags TEXT,\n  context_excerpt TEXT,\n  anchor_type TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 3,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_page_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_text",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "link_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "language",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "published_at",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "topic_tags",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "context_excerpt",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "customer_id",
+            "pub_page_url",
+            "pub_domain",
+            "target_url",
+            "target_domain",
+            "anchor_text",
+            "link_type",
+            "language",
+            "published_at",
+            "topic_tags",
+            "context_excerpt",
+            "anchor_type",
+            "created_at"
+          ],
+          "rows": [
+            [
+              3545,
+              193,
+              "https://www.sportochfritidsnyheter.se/20250701/4301/naturlig-energi-i-naturen-kombinera-fjallvandring-och-kosttillskott",
+              "sportochfritidsnyheter.se",
+              "https://www.x/sv-se",
+              "https://www.x/sv-se",
+              "kosttillskott",
+              "Artikel",
+              "SE",
+              "2025-06-03 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              3951,
+              193,
+              "https://eventeffect.se/sa-skapar-du-en-halsosam-festivalmiljo/",
+              "eventeffect.se",
+              "https://www.4him4her.com/sv-se",
+              "4him4her.com",
+              "4him4her",
+              "Artikel",
+              "SE",
+              "2025-08-26 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              3959,
+              193,
+              "https://passioneffect.se/sa-utformar-du-som-arbetsgivare-rattvisa-arbetsprov/",
+              "passioneffect.se",
+              "https://www.4him4her.com/sv-se",
+              "4him4her.com",
+              "kosttillskott (s\u00e4tt i kontexten f\u00f6r deras produkter)",
+              "Artikel",
+              "SE",
+              "2025-08-26 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "priority_pages": {
+        "schema": "CREATE TABLE priority_pages (\n  id INTEGER PRIMARY KEY,\n  url TEXT NOT NULL,\n  priority_score REAL DEFAULT 0,\n  intent TEXT,\n  keywords TEXT\n)",
+        "row_count": 6,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "priority_score",
+            "type": "REAL",
+            "not_null": false,
+            "default": "0",
+            "pk": false
+          },
+          {
+            "name": "intent",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "keywords",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "url",
+            "priority_score",
+            "intent",
+            "keywords"
+          ],
+          "rows": [
+            [
+              1,
+              "https://www.4him4her.com/sv-se",
+              2.0,
+              null,
+              null
+            ],
+            [
+              2,
+              "https://www.x/sv-se",
+              1.0,
+              null,
+              null
+            ],
+            [
+              3,
+              "https://www.4him4her.com/sv-se",
+              2.0,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "errors": []
+  },
+  "C:\\Users\\robin\\Downloads\\opus_seo\\Every_Client_BacklinkDbProject\\data\\output\\customers\\aaatak.se\\customer.db": {
+    "path": "C:\\Users\\robin\\Downloads\\opus_seo\\Every_Client_BacklinkDbProject\\data\\output\\customers\\aaatak.se\\customer.db",
+    "size_mb": 0.02,
+    "last_modified": "2025-11-06 01:46:20",
+    "tables": {
+      "customers": {
+        "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY,\n  canonical_root TEXT UNIQUE NOT NULL,\n  brand TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 1,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "canonical_root",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "brand",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "canonical_root",
+            "brand",
+            "created_at"
+          ],
+          "rows": [
+            [
+              92,
+              "Aaatak.se",
+              "Aaatak.se",
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "links_history": {
+        "schema": "CREATE TABLE links_history (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,\n  pub_page_url TEXT NOT NULL,\n  pub_domain TEXT,\n  target_url TEXT NOT NULL,\n  target_domain TEXT,\n  anchor_text TEXT,\n  link_type TEXT,\n  language TEXT,\n  published_at TEXT,\n  topic_tags TEXT,\n  context_excerpt TEXT,\n  anchor_type TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 13,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_page_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_text",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "link_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "language",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "published_at",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "topic_tags",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "context_excerpt",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "customer_id",
+            "pub_page_url",
+            "pub_domain",
+            "target_url",
+            "target_domain",
+            "anchor_text",
+            "link_type",
+            "language",
+            "published_at",
+            "topic_tags",
+            "context_excerpt",
+            "anchor_type",
+            "created_at"
+          ],
+          "rows": [
+            [
+              1156,
+              92,
+              "https://serviceteknikerkarlstad.se/aaa-tak-forstklassigt-skydd-mot-vader-vind-med-langvarig-prestanda/",
+              "serviceteknikerkarlstad.se",
+              "https://aaatak.se/",
+              "aaatak.se",
+              "papptak stockholm",
+              "Artikel",
+              "SE",
+              "2024-04-24 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              1221,
+              92,
+              "https://varmlandsbygden.se/partner/aaa-tak-palitliga-hallbara-taklosningar-i-stockholm/",
+              "varmlandsbygden.se",
+              "https://aaatak.se/",
+              "aaatak.se",
+              "papptak i Stockholm",
+              "Artikel",
+              "SE",
+              "2024-04-30 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              1308,
+              92,
+              "https://kronbacken.se/hur-du-valjer-tak-for-ditt-sommarprojekt/",
+              "kronbacken.se",
+              "https://aaatak.se/",
+              "aaatak.se",
+              "papptak stockholm",
+              "Artikel",
+              "SE",
+              "2024-05-27 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "priority_pages": {
+        "schema": "CREATE TABLE priority_pages (\n  id INTEGER PRIMARY KEY,\n  url TEXT NOT NULL,\n  priority_score REAL DEFAULT 0,\n  intent TEXT,\n  keywords TEXT\n)",
+        "row_count": 3,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "priority_score",
+            "type": "REAL",
+            "not_null": false,
+            "default": "0",
+            "pk": false
+          },
+          {
+            "name": "intent",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "keywords",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "url",
+            "priority_score",
+            "intent",
+            "keywords"
+          ],
+          "rows": [
+            [
+              1,
+              "https://aaatak.se/",
+              13.0,
+              null,
+              null
+            ],
+            [
+              2,
+              "https://aaatak.se/",
+              13.0,
+              null,
+              null
+            ],
+            [
+              3,
+              "https://aaatak.se/",
+              13.0,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "errors": []
+  },
+  "C:\\Users\\robin\\Downloads\\opus_seo\\Every_Client_BacklinkDbProject\\data\\output\\customers\\acnespecialisten.se\\customer.db": {
+    "path": "C:\\Users\\robin\\Downloads\\opus_seo\\Every_Client_BacklinkDbProject\\data\\output\\customers\\acnespecialisten.se\\customer.db",
+    "size_mb": 0.02,
+    "last_modified": "2025-11-06 01:46:20",
+    "tables": {
+      "customers": {
+        "schema": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY,\n  canonical_root TEXT UNIQUE NOT NULL,\n  brand TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 1,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "canonical_root",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "brand",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "canonical_root",
+            "brand",
+            "created_at"
+          ],
+          "rows": [
+            [
+              132,
+              "acnespecialisten.se",
+              "acnespecialisten.se",
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "links_history": {
+        "schema": "CREATE TABLE links_history (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,\n  pub_page_url TEXT NOT NULL,\n  pub_domain TEXT,\n  target_url TEXT NOT NULL,\n  target_domain TEXT,\n  anchor_text TEXT,\n  link_type TEXT,\n  language TEXT,\n  published_at TEXT,\n  topic_tags TEXT,\n  context_excerpt TEXT,\n  anchor_type TEXT,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n)",
+        "row_count": 15,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "INTEGER",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_page_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "pub_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "target_domain",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_text",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "link_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "language",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "published_at",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "topic_tags",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "context_excerpt",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "anchor_type",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "DATETIME",
+            "not_null": false,
+            "default": "CURRENT_TIMESTAMP",
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "customer_id",
+            "pub_page_url",
+            "pub_domain",
+            "target_url",
+            "target_domain",
+            "anchor_text",
+            "link_type",
+            "language",
+            "published_at",
+            "topic_tags",
+            "context_excerpt",
+            "anchor_type",
+            "created_at"
+          ],
+          "rows": [
+            [
+              2075,
+              132,
+              "https://alltombeauty.se/akne-en-guide-till-friskare-hud/",
+              "alltombeauty.se",
+              "https://www.acnespecialisten.se/acne.php",
+              "acnespecialisten.se",
+              "Akne",
+              "Artikel",
+              "SE",
+              "2024-10-16 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              2094,
+              132,
+              "https://www.lifesciencesweden.se/lb-article/180902/vad-ar-akne-och-hur-kan-det-behandlas",
+              "lifesciencesweden.se",
+              "https://acnespecialisten.se/acne.php",
+              "acnespecialisten.se",
+              "acnespecialisten.se",
+              "Artikel",
+              "SE",
+              "2024-10-22 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ],
+            [
+              2121,
+              132,
+              "https://www.saleseffect.se/acnespecialisten-se-expertis-inom-hudvard-och-aknebehandlingar/",
+              "saleseffect.se",
+              "https://acnespecialisten.se",
+              "acnespecialisten.se",
+              "Acne",
+              "Artikel",
+              "SE",
+              "2024-10-23 00:00:00",
+              null,
+              null,
+              null,
+              "2025-10-28 15:45:22"
+            ]
+          ]
+        }
+      },
+      "priority_pages": {
+        "schema": "CREATE TABLE priority_pages (\n  id INTEGER PRIMARY KEY,\n  url TEXT NOT NULL,\n  priority_score REAL DEFAULT 0,\n  intent TEXT,\n  keywords TEXT\n)",
+        "row_count": 18,
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "name": "url",
+            "type": "TEXT",
+            "not_null": true,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "priority_score",
+            "type": "REAL",
+            "not_null": false,
+            "default": "0",
+            "pk": false
+          },
+          {
+            "name": "intent",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "name": "keywords",
+            "type": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "sample_data": {
+          "columns": [
+            "id",
+            "url",
+            "priority_score",
+            "intent",
+            "keywords"
+          ],
+          "rows": [
+            [
+              1,
+              "https://www.acnespecialisten.se/perioral-dermatit.php",
+              8.0,
+              null,
+              null
+            ],
+            [
+              2,
+              "acnespecialisten.se",
+              3.0,
+              null,
+              null
+            ],
+            [
+              3,
+              "www.acnespecialisten.se/perioral-dermatit.php",
+              1.0,
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    "errors": []
+  }
+}

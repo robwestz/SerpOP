@@ -1,0 +1,12 @@
+.................                                                        [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\duckdb\_dbapi_type_object.py:127
+  C:\Users\robin\Downloads\opus_seo\.venv\Lib\site-packages\duckdb\_dbapi_type_object.py:127: DeprecationWarning: '_UnionGenericAlias' is deprecated and slated for removal in Python 3.17
+    sqltypes.DuckDBPyType("BIGNUM"),
+
+..\.venv\Lib\site-packages\duckdb\_dbapi_type_object.py:128
+  C:\Users\robin\Downloads\opus_seo\.venv\Lib\site-packages\duckdb\_dbapi_type_object.py:128: DeprecationWarning: '_UnionGenericAlias' is deprecated and slated for removal in Python 3.17
+    sqltypes.DuckDBPyType("DECIMAL"),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+17 passed, 2 warnings in 14.29s

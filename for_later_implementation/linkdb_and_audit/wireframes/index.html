@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkDB - Wireframes Index</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border: 2px solid #000;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 32px;
+      color: #666;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .card {
+      border: 2px solid #000;
+      padding: 24px;
+      text-decoration: none;
+      color: #000;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      background: #f9f9f9;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .card-features {
+      font-size: 12px;
+      border-top: 1px solid #ccc;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .card-features li {
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #000;
+    }
+    .note {
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      padding: 16px;
+      margin: 24px 0;
+      font-size: 14px;
+    }
+    .note strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    
+    <h1>LinkDB - HTML Wireframes</h1>
+    <div class="subtitle">
+      Skelett/struktur för varje sida - UTAN design, bara placering och element
+    </div>
+
+    <div class="note">
+      <strong>📋 Vad är detta?</strong>
+      Dessa HTML-filer visar exakt struktur och element för varje sida.
+      De innehåller INGEN styling eller färger - bara placering och innehåll.
+      <br><br>
+      <strong>🎯 Använd för:</strong>
+      Backend implementation → Se vilka endpoints och data som behövs<br>
+      Database schema → Förstå vilka fält som krävs<br>
+      Testing → Verifiera att all funktionalitet finns
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN PAGES -->
+    <!-- ============================================ -->
+    <div class="section-title">Main Pages</div>
+
+    <div class="grid">
+      
+      <!-- Dashboard -->
+      <a href="dashboard.html" class="card">
+        <div class="card-title">Dashboard</div>
+        <div class="card-desc">
+          Overview page med KPI cards, charts och recent activity
+        </div>
+        <div class="card-features">
+          <strong>Innehåller:</strong>
+          <ul>
+            <li>4 KPI cards (Customers, Links, Active, Growth)</li>
+            <li>Link growth chart (line chart)</li>
+            <li>Customer distribution (pie chart)</li>
+            <li>Recent activity timeline</li>
+            <li>Top performers table</li>
+            <li>Quick actions</li>
+          </ul>
+        </div>
+      </a>
+
+      <!-- Customers -->
+      <a href="customers.html" class="card">
+        <div class="card-title">Customers</div>
+        <div class="card-desc">
+          Customer list med filters, sorting och pagination
+        </div>
+        <div class="card-features">
+          <strong>Innehåller:</strong>
+          <ul>
+            <li>Search input (debounced)</li>
+            <li>Status filter dropdown</li>
+            <li>Date range picker</li>
+            <li>Sortable table</li>
+            <li>Bulk selection & actions</li>
+            <li>Pagination</li>
+            <li>Add Customer modal</li>
+          </ul>
+        </div>
+      </a>
+
+      <!-- Customer Detail -->
+      <a href="customer-detail.html" class="card">
+        <div class="card-title">Customer Detail</div>
+        <div class="card-desc">
+          Detailed customer view med 5 tabs
+        </div>
+        <div class="card-features">
+          <strong>Innehåller:</strong>
+          <ul>
+            <li>Customer header (brand, domain, status)</li>
+            <li>Tab navigation (5 tabs)</li>
+            <li>Overview: KPI cards + recent links</li>
+            <li>Links: CRUD table</li>
+            <li>Analytics: Charts + metrics</li>
+            <li>Notes: Note list</li>
+            <li>Activity: Timeline</li>
+          </ul>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <a href="links.html" class="card">
+        <div class="card-title">Links</div>
+        <div class="card-desc">
+          Complete CRUD för links - REFERENSIMPLEMENTATION
+        </div>
+        <div class="card-features">
+          <strong>Innehåller (ALLA PATTERNS):</strong>
+          <ul>
+            <li>✅ Debounced search</li>
+            <li>✅ Date range picker</li>
+            <li>✅ Sortable table</li>
+            <li>✅ Bulk selection</li>
+            <li>✅ Add modal med validation</li>
+            <li>✅ Delete confirmation</li>
+            <li>✅ Toast notifications</li>
+            <li>✅ Export CSV</li>
+            <li>✅ Pagination</li>
+          </ul>
+        </div>
+      </a>
+
+      <!-- Analysis -->
+      <a href="analysis.html" class="card">
+        <div class="card-title">Analysis</div>
+        <div class="card-desc">
+          Advanced analytics och insights
+        </div>
+        <div class="card-features">
+          <strong>Innehåller:</strong>
+          <ul>
+            <li>Analysis filters (customer, date, metric)</li>
+            <li>Overview metrics (4 KPIs)</li>
+            <li>Temporal patterns chart</li>
+            <li>Anchor distribution (pie)</li>
+            <li>Domain quality (bar)</li>
+            <li>Publisher breakdown table</li>
+            <li>AI insights & recommendations</li>
+          </ul>
+        </div>
+      </a>
+
+      <!-- Reports -->
+      <a href="reports.html" class="card">
+        <div class="card-title">Reports</div>
+        <div class="card-desc">
+          Report generator och history
+        </div>
+        <div class="card-features">
+          <strong>Innehåller:</strong>
+          <ul>
+            <li>Report generator form</li>
+            <li>Type selection (5 types)</li>
+            <li>Customer filter</li>
+            <li>Date range</li>
+            <li>Format (PDF/Excel/CSV)</li>
+            <li>Section checkboxes</li>
+            <li>Recent reports table</li>
+          </ul>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TEMPLATES & EXAMPLES -->
+    <!-- ============================================ -->
+    <div class="section-title">Templates & Examples</div>
+
+    <div class="grid">
+      
+      <!-- Base Layout -->
+      <a href="_base-layout.html" class="card">
+        <div class="card-title">Base Layout</div>
+        <div class="card-desc">
+          Mall för alla sidor med sidebar och header
+        </div>
+        <div class="card-features">
+          <strong>Innehåller:</strong>
+          <ul>
+            <li>Sidebar (256px) med navigation</li>
+            <li>Header med title + actions</li>
+            <li>Page content (scrollable)</li>
+            <li>User profile</li>
+          </ul>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- API DOCUMENTATION -->
+    <!-- ============================================ -->
+    <div class="section-title">API Endpoints Documentation</div>
+
+    <div class="note">
+      <strong>📡 API Endpoints finns i varje HTML fil</strong>
+      Varje wireframe innehåller kommentarer längst ner med:
+      <ul style="margin-top: 8px;">
+        <li>Alla API endpoints som krävs</li>
+        <li>Request/Response format</li>
+        <li>Query parameters</li>
+        <li>Body structure</li>
+        <li>Expected return data</li>
+      </ul>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PATTERN REFERENCE -->
+    <!-- ============================================ -->
+    <div class="section-title">Pattern Reference Guide</div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+      <thead>
+        <tr style="background: #f0f0f0;">
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Pattern</th>
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Best Example</th>
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Debounced Search</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="links.html">links.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Search input med 500ms debounce</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Date Range Picker</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="links.html">links.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">From/To dates + quick presets</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Sortable Table</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="customers.html">customers.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Click header to sort asc/desc</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Pagination</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="customers.html">customers.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Smart page numbers med ellipsis</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Bulk Selection</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="links.html">links.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Checkboxes + bulk actions bar</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Form Validation</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="links.html">links.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Add Link modal med field validation</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Tabs</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="customer-detail.html">customer-detail.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">5 tabs med lazy loading</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Charts</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="dashboard.html">dashboard.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Line, Pie, Bar charts placeholders</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Timeline</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="dashboard.html">dashboard.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Activity timeline med icons</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;">Modal</td>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="links.html">links.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Add/Edit modals med backdrop</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ============================================ -->
+    <!-- IMPLEMENTATION GUIDE -->
+    <!-- ============================================ -->
+    <div class="section-title">Implementation Steps</div>
+
+    <div class="note">
+      <strong>🚀 Hur du använder dessa wireframes:</strong>
+      <ol style="margin-top: 8px; margin-left: 20px;">
+        <li style="margin-bottom: 8px;">
+          <strong>1. Öppna wireframe i browser</strong><br>
+          Se strukturen och alla element
+        </li>
+        <li style="margin-bottom: 8px;">
+          <strong>2. Läs API kommentarerna längst ner</strong><br>
+          Se vilka endpoints och data som behövs
+        </li>
+        <li style="margin-bottom: 8px;">
+          <strong>3. Implementera backend endpoints</strong><br>
+          Skapa API routes baserat på wireframe requirements
+        </li>
+        <li style="margin-bottom: 8px;">
+          <strong>4. Testa med mock data först</strong><br>
+          Verifiera att strukturen fungerar
+        </li>
+        <li style="margin-bottom: 8px;">
+          <strong>5. Koppla till riktig databas</strong><br>
+          Ersätt mock data med faktiska queries
+        </li>
+        <li style="margin-bottom: 8px;">
+          <strong>6. Lägg till styling från React components</strong><br>
+          Kopiera styling från /gui/frontend/src/components
+        </li>
+      </ol>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- FILES LIST -->
+    <!-- ============================================ -->
+    <div class="section-title">All Files</div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+      <thead>
+        <tr style="background: #f0f0f0;">
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">File</th>
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">Elements</th>
+          <th style="border: 1px solid #000; padding: 8px; text-align: left;">API Endpoints</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="_base-layout.html">_base-layout.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Sidebar, Header, Layout</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">3 endpoints</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="dashboard.html">dashboard.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">KPIs, Charts, Timeline, Table</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">5 endpoints</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="customers.html">customers.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Filters, Table, Pagination, Modals</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">6 endpoints</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="customer-detail.html">customer-detail.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Tabs, KPIs, Charts, Timeline</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">9 endpoints</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="links.html">links.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">ALLA PATTERNS (Reference)</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">6 endpoints</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="analysis.html">analysis.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Filters, Charts, Table, Insights</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">6 endpoints</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #ccc; padding: 8px;"><a href="reports.html">reports.html</a></td>
+          <td style="border: 1px solid #ccc; padding: 8px;">Generator Form, Table</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">4 endpoints</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Footer -->
+    <div style="margin-top: 48px; padding-top: 24px; border-top: 2px solid #000; text-align: center; color: #666;">
+      LinkDB GUI Wireframes v1.0 - Created for backend implementation reference
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+# BACOWR Service Dependencies
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+
+# Anthropic SDK
+anthropic>=0.18.0
+
+# HTTP Client
+httpx>=0.26.0
+
+# HTML Parsing
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+
+# Redis
+redis>=5.0.0
+
+# Utilities
+python-multipart>=0.0.6
+python-dotenv>=1.0.0
+
+# ML (optional - for quality scoring)
+# numpy>=1.26.0
+# scikit-learn>=1.4.0
+# lightgbm>=4.3.0

@@ -1,0 +1,19 @@
+{
+  "generated_components": [
+    {
+      "type": "endpoint",
+      "name": "get_stats_overview",
+      "path": "/stats/overview"
+    },
+    {
+      "type": "endpoint",
+      "name": "bulk_process",
+      "path": "/bulk/process"
+    }
+  ],
+  "templates_used": [
+    "api_endpoint",
+    "adapter",
+    "algorithm"
+  ]
+}

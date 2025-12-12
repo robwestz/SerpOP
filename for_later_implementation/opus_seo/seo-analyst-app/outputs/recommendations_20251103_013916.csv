@@ -1,0 +1,7 @@
+type,severity,target_url,action,reason,eta_weeks,priority_score,metric_exact_pct,metric_partial_pct,metric_brand_pct,metric_generic_pct,metric_url_pct,metric_total_links,metric_avg_tms_score
+anchor_policy,medium,https://example.com/seo-guide,adjust_anchor_distribution,Brand anchors too low: 14.0% < 20.0%|Generic anchors too high: 54.0% > 25.0%|URL anchors too high: 20.0% > 15.0%,10,22,2.0,10.0,14.000000000000002,54.0,20.0,50,
+anchor_policy,medium,https://example.com/marketing-tips,adjust_anchor_distribution,Brand anchors too low: 6.0% < 20.0%|Generic anchors too high: 58.0% > 25.0%|URL anchors too high: 18.0% > 15.0%,10,22,6.0,12.0,6.0,57.99999999999999,18.0,50,
+anchor_policy,medium,https://example.com/analytics,adjust_anchor_distribution,Brand anchors too low: 16.0% < 20.0%|Generic anchors too high: 52.0% > 25.0%,10,22,4.0,14.000000000000002,16.0,52.0,14.000000000000002,50,
+tms,medium,https://example.com/seo-guide,improve_anchor_relevance,Low topical relevance score: 0.37,6,21,,,,,,50,0.3732
+tms,medium,https://example.com/analytics,improve_anchor_relevance,Low topical relevance score: 0.38,6,21,,,,,,50,0.3824
+tms,medium,https://example.com/marketing-tips,improve_anchor_relevance,Low topical relevance score: 0.39,6,21,,,,,,50,0.3887

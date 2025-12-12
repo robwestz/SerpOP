@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/for_later_implementation/Måste sorteras/andra/seo-platform-database-complete.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/linkdb_and_audit/wireframes/DATABASE_SCHEMA.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/Every_Client_BacklinkDbProject/app/schema.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/Every_Client_BacklinkDbProject/app/schema_planning.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/docs/integration_analysis/UNIFIED_SCHEMA.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/migration/migrate_central_links.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/migration/migrate_customers.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/migration/validate_migration.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/for_later_implementation/opus_seo/seo-analyst-app/data/schema.sql" dialect="GenericSQL" />
+  </component>
+</project>

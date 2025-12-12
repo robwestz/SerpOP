@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - LinkDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">[LOGO: LinkDB]</div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li>[ICON] Dashboard</li>
+          <li class="active">[ICON] Customers</li>
+          <li>[ICON] Links</li>
+          <li>[ICON] Analysis</li>
+          <li>[ICON] Reports</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-title">Customers</div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications</button>
+          <button>[ICON] Theme</button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <h1>Customers</h1>
+          <p>Manage all your customers and their link portfolios</p>
+          <div class="page-header-actions">
+            <button>[BUTTON: Export CSV]</button>
+            <button>[BUTTON: Add Customer]</button>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- FILTERS -->
+        <!-- ============================================ -->
+        <div class="filters">
+          
+          <!-- Search Input -->
+          <div style="flex: 1;">
+            <input 
+              type="text" 
+              placeholder="Search by brand or domain..." 
+              style="width: 100%;"
+            >
+          </div>
+
+          <!-- Status Filter -->
+          <div>
+            <select>
+              <option>All Statuses</option>
+              <option>Active</option>
+              <option>Trial</option>
+              <option>Inactive</option>
+            </select>
+          </div>
+
+          <!-- Date Range -->
+          <div>
+            <button>[ICON] Date Range</button>
+          </div>
+
+          <!-- Clear Filters -->
+          <div>
+            <button>[X] Clear Filters</button>
+          </div>
+
+        </div>
+
+        <!-- Active Filters Display -->
+        <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="badge">Search: "acme" [X]</span>
+          <span class="badge">Status: Active [X]</span>
+          <span class="badge">Date: 2024-01-01 to 2024-12-31 [X]</span>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- BULK ACTIONS BAR (shows when rows selected) -->
+        <!-- ============================================ -->
+        <div class="bulk-actions" style="display: none;">
+          <div class="bulk-actions-info">
+            3 customers selected
+          </div>
+          <div class="bulk-actions-buttons">
+            <button>[BUTTON: Clear Selection]</button>
+            <button>[BUTTON: Export Selected]</button>
+            <button>[BUTTON: Delete Selected]</button>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- RESULTS SUMMARY -->
+        <!-- ============================================ -->
+        <div style="margin-bottom: 16px; font-size: 14px;">
+          Showing <strong>1-20</strong> of <strong>147</strong> customers
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CUSTOMERS TABLE -->
+        <!-- ============================================ -->
+        <table>
+          <thead>
+            <tr>
+              <!-- Checkbox Column -->
+              <th style="width: 40px;">
+                <input type="checkbox" title="Select all">
+              </th>
+              
+              <!-- Sortable Columns -->
+              <th>
+                Brand [ICON: Sort]
+              </th>
+              <th>
+                Domain [ICON: Sort]
+              </th>
+              <th>
+                Total Links [ICON: Sort]
+              </th>
+              <th>
+                Status
+              </th>
+              <th>
+                Last Updated [ICON: Sort]
+              </th>
+              <th style="width: 100px;">
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <!-- Row 1 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>Acme Corp</strong></td>
+              <td>acme.com</td>
+              <td>1,245</td>
+              <td><span class="badge">Active</span></td>
+              <td>2024-01-15</td>
+              <td>
+                <button title="View details">[ICON]</button>
+                <button title="Edit">[ICON]</button>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>Tech Inc</strong></td>
+              <td>techinc.io</td>
+              <td>856</td>
+              <td><span class="badge">Active</span></td>
+              <td>2024-01-14</td>
+              <td>
+                <button title="View details">[ICON]</button>
+                <button title="Edit">[ICON]</button>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>Global Solutions</strong></td>
+              <td>global.net</td>
+              <td>432</td>
+              <td><span class="badge">Trial</span></td>
+              <td>2024-01-13</td>
+              <td>
+                <button title="View details">[ICON]</button>
+                <button title="Edit">[ICON]</button>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>Digital Media</strong></td>
+              <td>digitalmedia.com</td>
+              <td>287</td>
+              <td><span class="badge">Active</span></td>
+              <td>2024-01-12</td>
+              <td>
+                <button title="View details">[ICON]</button>
+                <button title="Edit">[ICON]</button>
+              </td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>Creative Agency</strong></td>
+              <td>creative.agency</td>
+              <td>156</td>
+              <td><span class="badge">Inactive</span></td>
+              <td>2024-01-10</td>
+              <td>
+                <button title="View details">[ICON]</button>
+                <button title="Edit">[ICON]</button>
+              </td>
+            </tr>
+
+            <!-- ... more rows ... -->
+
+          </tbody>
+        </table>
+
+        <!-- ============================================ -->
+        <!-- PAGINATION -->
+        <!-- ============================================ -->
+        <div class="pagination">
+          
+          <div class="pagination-info">
+            Showing 1-20 of 147 results
+          </div>
+
+          <div class="pagination-buttons">
+            <button disabled>« Previous</button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <span>...</span>
+            <button>8</button>
+            <button>Next »</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODALS (hidden by default) -->
+  <!-- ============================================ -->
+
+  <!-- Add Customer Modal -->
+  <div class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        Add New Customer
+        <button style="float: right;">[X]</button>
+      </div>
+      <div class="modal-content">
+        
+        <div class="form-group">
+          <label class="form-label">Brand Name *</label>
+          <input type="text" class="form-input" placeholder="Acme Corp">
+          <div class="form-error" style="display: none;">Brand name is required</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Domain *</label>
+          <input type="text" class="form-input" placeholder="acme.com">
+          <div class="form-error" style="display: none;">Enter a valid domain</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-input">
+            <option>Active</option>
+            <option>Trial</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-input" rows="3" placeholder="Additional notes..."></textarea>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button>[BUTTON: Cancel]</button>
+        <button>[BUTTON: Create Customer]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- API ENDPOINTS NEEDED -->
+  <!-- ============================================ -->
+  <!--
+    
+    1. Get Customers List (paginated, filtered):
+       GET /api/customers?page=1&limit=20&search=acme&status=active&date_from=2024-01-01&date_to=2024-12-31&sort=brand&order=asc
+       
+       Returns: {
+         customers: [
+           {
+             customer_id: number,
+             brand: string,
+             domain: string,
+             canonical_root: string,
+             total_links: number,
+             status: 'active' | 'trial' | 'inactive',
+             created_at: ISO8601,
+             updated_at: ISO8601
+           }
+         ],
+         total: number,
+         page: number,
+         limit: number,
+         total_pages: number
+       }
+    
+    2. Create Customer:
+       POST /api/customers
+       Body: {
+         brand: string,
+         domain: string,
+         status?: string,
+         notes?: string
+       }
+       Returns: { customer_id: number, ...customer data }
+    
+    3. Update Customer:
+       PUT /api/customers/:id
+       Body: { brand?, domain?, status?, notes? }
+       Returns: { ...updated customer data }
+    
+    4. Delete Customer:
+       DELETE /api/customers/:id
+       Returns: { success: true }
+    
+    5. Bulk Delete Customers:
+       POST /api/customers/bulk-delete
+       Body: { customer_ids: number[] }
+       Returns: { deleted_count: number }
+    
+    6. Export Customers:
+       GET /api/customers/export?format=csv&customer_ids=1,2,3
+       Returns: CSV file download
+    
+    ACTIONS:
+    
+    - Search input → Debounced (500ms) → Refetch with search param
+    - Filter dropdown → Immediate refetch with filter param
+    - Date range → Refetch with date params
+    - Clear filters → Reset all filters and refetch
+    - Sort column → Toggle asc/desc and refetch
+    - Select all checkbox → Select all visible rows
+    - Select row checkbox → Add/remove from selection
+    - Click row → Navigate to /customers/:id
+    - Click Edit → Open edit modal
+    - Click Delete (bulk) → Show confirmation, then bulk delete
+    - Click Export → Download CSV of selected or all
+    - Pagination → Change page and refetch
+    
+  -->
+
+</body>
+</html>

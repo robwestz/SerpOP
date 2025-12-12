@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links - LinkDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">[LOGO: LinkDB]</div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li>[ICON] Dashboard</li>
+          <li>[ICON] Customers</li>
+          <li class="active">[ICON] Links</li>
+          <li>[ICON] Analysis</li>
+          <li>[ICON] Reports</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-title">Links</div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications</button>
+          <button>[ICON] Theme</button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <h1>Links</h1>
+          <p>Manage all backlinks across your customers</p>
+          <div class="page-header-actions">
+            <button>[BUTTON: Export CSV]</button>
+            <button>[BUTTON: Add Link]</button>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- FILTERS -->
+        <!-- ============================================ -->
+        <div class="filters">
+          
+          <!-- Search Input (Debounced) -->
+          <div style="flex: 1;">
+            <input 
+              type="text" 
+              placeholder="Search by domain, URL, or anchor text..." 
+              style="width: 100%;"
+              id="search-input"
+            >
+            <small style="display: block; margin-top: 4px; font-size: 11px;">
+              [Debounced 500ms - shows "Searching..." while typing]
+            </small>
+          </div>
+
+          <!-- Date Range Picker -->
+          <div>
+            <button>[ICON] Filter by Date</button>
+            <!-- When clicked, shows dropdown with:
+                 - From: [date input]
+                 - To: [date input]
+                 - Quick presets: Last 7d, 30d, 3m, 1y
+                 - Apply / Clear buttons
+            -->
+          </div>
+
+          <!-- Clear All Filters -->
+          <div>
+            <button>[X] Clear</button>
+          </div>
+
+        </div>
+
+        <!-- Active Filters Display -->
+        <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="badge">Search: "techcrunch" [X]</span>
+          <span class="badge">Date: Jan 1 - Dec 31, 2024 [X]</span>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- BULK ACTIONS BAR (visible when rows selected) -->
+        <!-- ============================================ -->
+        <div class="bulk-actions" style="display: none;">
+          <div class="bulk-actions-info">
+            15 link(s) selected
+          </div>
+          <div class="bulk-actions-buttons">
+            <button>[BUTTON: Clear Selection]</button>
+            <button>[BUTTON: Export Selected]</button>
+            <button>[BUTTON: Delete Selected]</button>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- RESULTS INFO -->
+        <!-- ============================================ -->
+        <div style="margin-bottom: 16px; font-size: 14px;">
+          Showing <strong>1-50</strong> of <strong>1,245</strong> links
+        </div>
+
+        <!-- ============================================ -->
+        <!-- LINKS TABLE -->
+        <!-- ============================================ -->
+        <table>
+          <thead>
+            <tr>
+              <!-- Checkbox -->
+              <th style="width: 40px;">
+                <input type="checkbox" title="Select all">
+              </th>
+              
+              <!-- Sortable Columns -->
+              <th>
+                Publisher [ICON: Sort ↕]
+              </th>
+              <th>
+                Target URL
+              </th>
+              <th>
+                Anchor Text
+              </th>
+              <th>
+                Published [ICON: Sort ↕]
+              </th>
+              <th style="width: 100px;">
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <!-- Row 1 (selected) -->
+            <tr style="background: #f0f0f0;">
+              <td><input type="checkbox" checked></td>
+              <td><strong>techcrunch.com</strong></td>
+              <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+                https://acme.com/products/innovative-solution
+              </td>
+              <td>"innovative solution for modern businesses"</td>
+              <td>2024-01-15</td>
+              <td>
+                <button title="Open link">[ICON: External]</button>
+                <button title="Edit">[ICON: Edit]</button>
+                <button title="Delete">[ICON: Trash]</button>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>forbes.com</strong></td>
+              <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+                https://acme.com/about
+              </td>
+              <td>"leading provider in the industry"</td>
+              <td>2024-01-14</td>
+              <td>
+                <button title="Open link">[ICON: External]</button>
+                <button title="Edit">[ICON: Edit]</button>
+                <button title="Delete">[ICON: Trash]</button>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr>
+              <td><input type="checkbox"></td>
+              <td><strong>wired.com</strong></td>
+              <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+                https://acme.com/blog/tech-trends
+              </td>
+              <td>"industry expert with proven track record"</td>
+              <td>2024-01-13</td>
+              <td>
+                <button title="Open link">[ICON: External]</button>
+                <button title="Edit">[ICON: Edit]</button>
+                <button title="Delete">[ICON: Trash]</button>
+              </td>
+            </tr>
+
+            <!-- ... more rows ... -->
+
+          </tbody>
+        </table>
+
+        <!-- Empty State (when no results) -->
+        <div class="empty-state" style="display: none;">
+          <div class="empty-state-title">[ICON] No Links Found</div>
+          <div class="empty-state-text">
+            Try adjusting your filters or add a new link
+          </div>
+          <button>[BUTTON: Add Link]</button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- PAGINATION -->
+        <!-- ============================================ -->
+        <div class="pagination">
+          
+          <div class="pagination-info">
+            Showing 1-50 of 1,245 results
+          </div>
+
+          <div class="pagination-buttons">
+            <button disabled>« Prev</button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <span>...</span>
+            <button>25</button>
+            <button>Next »</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL: ADD LINK -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop">
+    <div class="modal">
+      
+      <div class="modal-header">
+        Add New Link
+        <button style="float: right;" title="Close">[X]</button>
+      </div>
+
+      <div class="modal-content">
+        
+        <!-- Publisher Domain -->
+        <div class="form-group">
+          <label class="form-label">Publisher Domain *</label>
+          <input 
+            type="text" 
+            class="form-input" 
+            placeholder="example.com"
+            id="publisher-domain"
+          >
+          <div class="form-error" style="display: none;">
+            Publisher domain is required
+          </div>
+          <small style="font-size: 11px; display: block; margin-top: 4px;">
+            Validation: Required, must be valid domain (e.g., example.com)
+          </small>
+        </div>
+
+        <!-- Target URL -->
+        <div class="form-group">
+          <label class="form-label">Target URL *</label>
+          <input 
+            type="text" 
+            class="form-input" 
+            placeholder="https://example.com/page"
+            id="target-url"
+          >
+          <div class="form-error" style="display: none;">
+            Enter a valid URL (include http:// or https://)
+          </div>
+          <small style="font-size: 11px; display: block; margin-top: 4px;">
+            Validation: Required, must be valid URL
+          </small>
+        </div>
+
+        <!-- Anchor Text -->
+        <div class="form-group">
+          <label class="form-label">Anchor Text *</label>
+          <input 
+            type="text" 
+            class="form-input" 
+            placeholder="Click here"
+            id="anchor-text"
+          >
+          <div class="form-error" style="display: none;">
+            Anchor text must be at least 3 characters
+          </div>
+          <small style="font-size: 11px; display: block; margin-top: 4px;">
+            Validation: Required, min 3 characters
+          </small>
+        </div>
+
+        <!-- Published Date -->
+        <div class="form-group">
+          <label class="form-label">Published Date *</label>
+          <input 
+            type="date" 
+            class="form-input"
+            id="published-date"
+          >
+          <div class="form-error" style="display: none;">
+            Date cannot be in the future
+          </div>
+          <small style="font-size: 11px; display: block; margin-top: 4px;">
+            Validation: Required, cannot be future date
+          </small>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button>[BUTTON: Cancel]</button>
+        <button disabled>[BUTTON: Creating...]</button>
+        <!-- Shows "Creating..." while isSubmitting = true -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL: CONFIRM DELETE -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop" style="display: none;">
+    <div class="modal" style="max-width: 400px;">
+      
+      <div class="modal-header">
+        ⚠️ Delete Link?
+        <button style="float: right;">[X]</button>
+      </div>
+
+      <div class="modal-content">
+        <p>This action cannot be undone. The link will be permanently removed.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button>[BUTTON: Cancel]</button>
+        <button>[BUTTON: Delete Permanently]</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TOAST NOTIFICATIONS (top-right) -->
+  <!-- ============================================ -->
+  <div style="position: fixed; top: 16px; right: 16px; z-index: 1000; display: none;">
+    
+    <!-- Success Toast -->
+    <div style="background: #f0f0f0; border: 2px solid #000; padding: 16px; margin-bottom: 8px; max-width: 350px;">
+      <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+          <div style="font-weight: bold;">[✓] Link Created</div>
+          <div style="font-size: 12px; margin-top: 4px;">The link has been added successfully</div>
+        </div>
+        <button>[X]</button>
+      </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div style="background: #f0f0f0; border: 2px solid #000; padding: 16px; margin-bottom: 8px; max-width: 350px;">
+      <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+          <div style="font-weight: bold;">[✗] Create Failed</div>
+          <div style="font-size: 12px; margin-top: 4px;">Could not create link: Network error</div>
+        </div>
+        <button>[X]</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- API ENDPOINTS NEEDED -->
+  <!-- ============================================ -->
+  <!--
+    
+    1. Get Links List (paginated, filtered, sorted):
+       GET /api/links?page=1&limit=50&search=techcrunch&date_from=2024-01-01&date_to=2024-12-31&sort=published_date&order=desc
+       
+       Returns: {
+         links: [
+           {
+             link_id: number,
+             publisher_domain: string,
+             target_url: string,
+             anchor_text: string,
+             published_date: string (ISO8601),
+             customer_id: number,
+             customer_brand?: string
+           }
+         ],
+         total: number,
+         page: number,
+         limit: number,
+         total_pages: number
+       }
+    
+    2. Create Link:
+       POST /api/links
+       Body: {
+         publisher_domain: string,
+         target_url: string,
+         anchor_text: string,
+         published_date: string (YYYY-MM-DD),
+         customer_id?: number
+       }
+       Returns: { link_id: number, ...link data }
+    
+    3. Update Link:
+       PUT /api/links/:id
+       Body: { publisher_domain?, target_url?, anchor_text?, published_date? }
+       Returns: { ...updated link data }
+    
+    4. Delete Link:
+       DELETE /api/links/:id
+       Returns: { success: true }
+    
+    5. Bulk Delete Links:
+       POST /api/links/bulk-delete
+       Body: { link_ids: number[] }
+       Returns: { deleted_count: number }
+    
+    6. Export Links:
+       GET /api/links/export?format=csv&link_ids=1,2,3
+       OR
+       POST /api/links/export
+       Body: { format: 'csv', link_ids?: number[], filters?: {...} }
+       Returns: CSV file download
+    
+    FORM VALIDATION:
+    
+    publisher_domain:
+      - Required
+      - Must match domain regex: /^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]?\.([a-zA-Z]{2,}\.?)+$/
+      - Error: "Enter a valid domain (e.g., example.com)"
+    
+    target_url:
+      - Required
+      - Must be valid URL (use: new URL(value))
+      - Error: "Enter a valid URL (include http:// or https://)"
+    
+    anchor_text:
+      - Required
+      - Min length: 3 characters
+      - Error: "Anchor text must be at least 3 characters"
+    
+    published_date:
+      - Required
+      - Cannot be in future (new Date(value) <= new Date())
+      - Error: "Date cannot be in the future"
+    
+    INTERACTIONS:
+    
+    1. Search Input:
+       - Debounce 500ms
+       - Show "Searching..." indicator while typing
+       - Reset page to 1 on search
+    
+    2. Date Range:
+       - Click button → Show dropdown
+       - Select dates or quick preset
+       - Click Apply → Update filters
+       - Click Clear → Remove date filter
+    
+    3. Sorting:
+       - Click column header → Toggle asc/desc
+       - Update sort icon (↑↓)
+       - Refetch with new sort params
+    
+    4. Selection:
+       - Click row checkbox → Add/remove from selection
+       - Click header checkbox → Select all visible rows
+       - Show bulk actions bar when any selected
+    
+    5. Pagination:
+       - Click page number → Load that page
+       - Click Prev/Next → Navigate pages
+       - Disable buttons at boundaries
+    
+    6. Add Link:
+       - Click Add button → Open modal
+       - Fill form → Validate on submit
+       - Show field errors if invalid
+       - Show loading state on submit
+       - On success → Close modal, show toast, refetch list
+       - On error → Show error toast, keep modal open
+    
+    7. Delete Link:
+       - Click delete icon → Show confirmation modal
+       - Click confirm → Delete link
+       - On success → Show toast, refetch list
+       - On error → Show error toast
+    
+    8. Bulk Delete:
+       - Select multiple → Show bulk actions
+       - Click Delete Selected → Show confirmation
+       - Confirm → Delete all selected
+       - Show toast with count
+    
+    9. Export:
+       - Click Export → Download CSV of current view
+       - If rows selected → Export only selected
+       - Include filters in filename (e.g., links-techcrunch-2024.csv)
+    
+    10. Toast Notifications:
+        - Auto-dismiss after 5 seconds
+        - Manual close with X button
+        - Types: success (green), error (red), warning (yellow), info (blue)
+    
+  -->
+
+</body>
+</html>

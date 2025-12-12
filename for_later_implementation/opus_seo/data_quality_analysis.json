@@ -1,0 +1,3359 @@
+{
+  "4him4her.com": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          193,
+          "4him4her.com",
+          "4him4her.com",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 3,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 3,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          3545,
+          193,
+          "https://www.sportochfritidsnyheter.se/20250701/4301/naturlig-energi-i-naturen-kombinera-fjallvandring-och-kosttillskott",
+          "sportochfritidsnyheter.se",
+          "https://www.x/sv-se",
+          "https://www.x/sv-se",
+          "kosttillskott",
+          "Artikel",
+          "SE",
+          "2025-06-03 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3951,
+          193,
+          "https://eventeffect.se/sa-skapar-du-en-halsosam-festivalmiljo/",
+          "eventeffect.se",
+          "https://www.4him4her.com/sv-se",
+          "4him4her.com",
+          "4him4her",
+          "Artikel",
+          "SE",
+          "2025-08-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3959,
+          193,
+          "https://passioneffect.se/sa-utformar-du-som-arbetsgivare-rattvisa-arbetsprov/",
+          "passioneffect.se",
+          "https://www.4him4her.com/sv-se",
+          "4him4her.com",
+          "kosttillskott (s\u00e4tt i kontexten f\u00f6r deras produkter)",
+          "Artikel",
+          "SE",
+          "2025-08-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 3
+        },
+        "language": {
+          "SE": 3
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 6,
+      "sample_data": [
+        [
+          1,
+          "https://www.4him4her.com/sv-se",
+          2.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://www.x/sv-se",
+          1.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://www.4him4her.com/sv-se",
+          2.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://www.x/sv-se",
+          1.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://www.4him4her.com/sv-se",
+          2.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "https://www.x/sv-se",
+          1.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "aaatak.se": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          92,
+          "Aaatak.se",
+          "Aaatak.se",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 13,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 13,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          1156,
+          92,
+          "https://serviceteknikerkarlstad.se/aaa-tak-forstklassigt-skydd-mot-vader-vind-med-langvarig-prestanda/",
+          "serviceteknikerkarlstad.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak stockholm",
+          "Artikel",
+          "SE",
+          "2024-04-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1221,
+          92,
+          "https://varmlandsbygden.se/partner/aaa-tak-palitliga-hallbara-taklosningar-i-stockholm/",
+          "varmlandsbygden.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak i Stockholm",
+          "Artikel",
+          "SE",
+          "2024-04-30 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1308,
+          92,
+          "https://kronbacken.se/hur-du-valjer-tak-for-ditt-sommarprojekt/",
+          "kronbacken.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak stockholm",
+          "Artikel",
+          "SE",
+          "2024-05-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1342,
+          92,
+          "https://www.totallystockholm.se/olika-sorters-takmaterial-for-olika-klimat/",
+          "totallystockholm.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak stockholm",
+          "Artikel",
+          "SE",
+          "2024-05-28 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1365,
+          92,
+          "https://www.favorreklambyra.se/taklagsfest-ar-kul",
+          "favorreklambyra.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak i Stockholm",
+          "Artikel",
+          "SE",
+          "2024-06-10 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1433,
+          92,
+          "https://poolstart.se/skapa-din-drompool/",
+          "poolstart.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak",
+          "Artikel",
+          "SE",
+          "2024-06-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1450,
+          92,
+          "https://www.xpublishing.se/barnsanger-ger-smartare-barn",
+          "xpublishing.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak i Stockholm",
+          "Artikel",
+          "SE",
+          "2024-06-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1592,
+          92,
+          "https://brofastet.se/miljovanliga-byggmaterial-for-moderna-hem/",
+          "brofastet.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak stockholm",
+          "Artikel",
+          "SE",
+          "2024-07-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1593,
+          92,
+          "https://bloggfamiljen.se/energibesparing-med-papptak/",
+          "bloggfamiljen.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak stockholm",
+          "Artikel",
+          "SE",
+          "2024-07-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1732,
+          92,
+          "https://alltomnorrtalje.se/papptak-en-vaxande-trend-i-stockholmsomradet/",
+          "alltomnorrtalje.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak i stockholm",
+          "Artikel",
+          "SE",
+          "2024-08-22 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1772,
+          92,
+          "https://www.imike.se/galler-rot-for-takbyte",
+          "imike.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "byta papptak i Stockholm",
+          "Artikel",
+          "SE",
+          "2024-09-02 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1773,
+          92,
+          "https://www.interiorguiden.se/slipp-stressen-lat-proffsen-lagga-om-ditt-papptak",
+          "interiorguiden.se",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "papptak i Stockholm",
+          "Artikel",
+          "SE",
+          "2024-09-02 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1959,
+          92,
+          "https://komponenthus.com/2024/09/28/taksakerhet-en-omfattande-guide-for-sakra-hallbara-taklosningar/",
+          "komponenthus.com",
+          "https://aaatak.se/",
+          "aaatak.se",
+          "taks\u00e4kerhet",
+          "Artikel",
+          "SE",
+          "2024-09-29 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 13
+        },
+        "language": {
+          "SE": 13
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 3,
+      "sample_data": [
+        [
+          1,
+          "https://aaatak.se/",
+          13.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://aaatak.se/",
+          13.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://aaatak.se/",
+          13.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "acnespecialisten.se": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          132,
+          "acnespecialisten.se",
+          "acnespecialisten.se",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 15,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 15,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          2075,
+          132,
+          "https://alltombeauty.se/akne-en-guide-till-friskare-hud/",
+          "alltombeauty.se",
+          "https://www.acnespecialisten.se/acne.php",
+          "acnespecialisten.se",
+          "Akne",
+          "Artikel",
+          "SE",
+          "2024-10-16 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2094,
+          132,
+          "https://www.lifesciencesweden.se/lb-article/180902/vad-ar-akne-och-hur-kan-det-behandlas",
+          "lifesciencesweden.se",
+          "https://acnespecialisten.se/acne.php",
+          "acnespecialisten.se",
+          "acnespecialisten.se",
+          "Artikel",
+          "SE",
+          "2024-10-22 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2121,
+          132,
+          "https://www.saleseffect.se/acnespecialisten-se-expertis-inom-hudvard-och-aknebehandlingar/",
+          "saleseffect.se",
+          "https://acnespecialisten.se",
+          "acnespecialisten.se",
+          "Acne",
+          "Artikel",
+          "SE",
+          "2024-10-23 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2418,
+          132,
+          "https://beautyforyou.se/perioral-dermatit-vad-du-behover-veta-for-att-fa-en-stralande-hy/",
+          "beautyforyou.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2024-12-10 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2482,
+          132,
+          "https://www.totallystockholm.se/perioral-dermatit-vad-det-ar-och-vad-du-kan-gora",
+          "totallystockholm.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2024-12-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2606,
+          132,
+          "https://vackerhud.se/perioral-dermatit-forsta-och-hantera-hudproblem/",
+          "vackerhud.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-01-12 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2703,
+          132,
+          "https://ng.se/artiklar/klubbkvallar-akne-hur-nattliv-och-smink-kan-paverka-din-hud",
+          "ng.se",
+          "acnespecialisten.se",
+          "acnespecialisten.se",
+          "hudspecialist",
+          "Artikel",
+          "SE",
+          "2025-01-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2770,
+          132,
+          "https://beautymama.se/hantera-perioral-dermatit-for-en-stralande-hy/",
+          "beautymama.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-02-14 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2890,
+          132,
+          "https://alltomnorrtalje.se/hudvardsrapport-fran-norrtalje-forskning-belyser-hur-klimatet-paverkar-akne/",
+          "alltomnorrtalje.se",
+          "acnespecialisten.se",
+          "acnespecialisten.se",
+          "Akne",
+          "Artikel",
+          "SE",
+          "2025-02-28 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2962,
+          132,
+          "https://beautyagenten.se/forsta-perioral-dermatit-symptom-orsaker-och-effektiva-behandlingar-for-en-vackrare-hy/",
+          "beautyagenten.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-03-14 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3150,
+          132,
+          "https://veganbeauty.se/perioral-dermatit-och-dess-paverkan-pa-din-skonhet/",
+          "veganbeauty.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-04-09 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3201,
+          132,
+          "https://www.nykommun.se/2025/04/13/de-vanligaste-hudbesvaren-i-sverige/",
+          "nykommun.se",
+          "acnespecialisten.se",
+          "acnespecialisten.se",
+          "acnespecialisten.se",
+          "Artikel",
+          "SE",
+          "2025-04-15 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3261,
+          132,
+          "https://www.kingsizemag.se/okategoriserat/sa-blir-du-av-med-akne-2025-med-moderna-metoder-langsiktiga-resultat/",
+          "kingsizemag.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-04-29 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3364,
+          132,
+          "https://beautytube.se/perioral-dermatit-och-dess-paverkan-pa-din-skonhetsrutin/",
+          "beautytube.se",
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-05-23 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3434,
+          132,
+          "https://spaweekendhotell.se/artiklar/spabehandlingar-bra-for-huden-eller-bara-hokus-pokus/",
+          "spaweekendhotell.se",
+          "www.acnespecialisten.se/perioral-dermatit.php",
+          "acnespecialisten.se",
+          "Perioral dermatit",
+          "Artikel",
+          "SE",
+          "2025-05-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 15
+        },
+        "language": {
+          "SE": 15
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 18,
+      "sample_data": [
+        [
+          1,
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          8.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "acnespecialisten.se",
+          3.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "www.acnespecialisten.se/perioral-dermatit.php",
+          1.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://www.acnespecialisten.se/acne.php",
+          1.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://acnespecialisten.se/acne.php",
+          1.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "https://acnespecialisten.se",
+          1.0,
+          null,
+          null
+        ],
+        [
+          7,
+          "https://www.acnespecialisten.se/perioral-dermatit.php",
+          8.0,
+          null,
+          null
+        ],
+        [
+          8,
+          "acnespecialisten.se",
+          3.0,
+          null,
+          null
+        ],
+        [
+          9,
+          "www.acnespecialisten.se/perioral-dermatit.php",
+          1.0,
+          null,
+          null
+        ],
+        [
+          10,
+          "https://www.acnespecialisten.se/acne.php",
+          1.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "adligo.io": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          203,
+          "adligo.io",
+          "adligo.io",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 1,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          4060,
+          203,
+          "https://xn--malmcloud-37a.se/the-power-of-onboarding-uniting-the-workspace-getting-organized-motivated-and-engaged/",
+          "xn--malmcloud-37a.se",
+          "https://www.adligo.io/",
+          "adligo.io",
+          "Onboarding",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 1
+        },
+        "language": {
+          "SE": 1
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0,
+      "date_logic_issues": 1
+    },
+    "priority_pages": {
+      "total_rows": 3,
+      "sample_data": [
+        [
+          1,
+          "https://www.adligo.io/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://www.adligo.io/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://www.adligo.io/",
+          1.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "advancepointcap.com": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          22,
+          "advancepointcap.com",
+          "advancepointcap.com",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 26,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 26,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          154,
+          22,
+          "https://calbizjournal.com/fast-track-financing-how-same-day-business-loans-keep-your-business-moving/",
+          "calbizjournal.com",
+          "https://advancepointcap.com/blog/same-day-smb-loan/",
+          "advancepointcap.com",
+          "same day business loans.",
+          "Artikel",
+          "US",
+          "2023-04-01 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          160,
+          22,
+          "https://sflcn.com/navigating-supply-chain-disruptions-emergency-business-loans-for-mitigating-supplier-issues/",
+          "sflcn.com",
+          "https://advancepointcap.com/emergency-loan/",
+          "advancepointcap.com",
+          "emergency business loans",
+          "Artikel",
+          "US",
+          "2023-04-04 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          435,
+          22,
+          "https://infomeddnews.com/5-considerations-if-you-want-to-start-a-medical-or-wellness-business/",
+          "infomeddnews.com",
+          "https://advancepointcap.com/medical-business-loans/",
+          "advancepointcap.com",
+          "medical business loans",
+          "Artikel",
+          "US",
+          "2023-08-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          439,
+          22,
+          "https://thedigestonline.com/branded-content/5-ways-to-finance-your-small-business/",
+          "thedigestonline.com",
+          "https://advancepointcap.com/blog/same-day-smb-loan/",
+          "advancepointcap.com",
+          "same day business loans",
+          "Artikel",
+          "US",
+          "2023-08-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          457,
+          22,
+          "https://dailyiowan.com/2023/10/16/alternative-business-lending-a-new-era-of-financing-for-small-enterprises/",
+          "dailyiowan.com",
+          "https://advancepointcap.com/alternative-business-financing/",
+          "advancepointcap.com",
+          "alternative business lending.",
+          "Artikel",
+          "US",
+          "2023-08-29 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          475,
+          22,
+          "https://www.hometownstation.com/featured-stories/how-to-launch-a-medical-practice-with-the-right-financing-480113",
+          "hometownstation.com",
+          "https://advancepointcap.com/medical-business-loans/",
+          "advancepointcap.com",
+          "medical business loans",
+          "Artikel",
+          "US",
+          "2023-08-31 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          476,
+          22,
+          "https://www.healthsoothe.com/dental-clinic-expansion-and-medical-practice-loans/",
+          "healthsoothe.com",
+          "https://advancepointcap.com/medical-business-loans/",
+          "advancepointcap.com",
+          "medical business loans",
+          "Artikel",
+          "US",
+          "2023-08-31 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          495,
+          22,
+          "https://easyreadernews.com/5-tips-for-succeeding-as-a-business-contractor-in-california/",
+          "easyreadernews.com",
+          "https://advancepointcap.com/construction-loans/",
+          "advancepointcap.com",
+          "loans for construction",
+          "Artikel",
+          "US",
+          "2023-09-18 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          503,
+          22,
+          "https://econotimes.com/5-Essential-Considerations-When-Taking-Out-a-Business-Loan-1662973",
+          "econotimes.com",
+          "https://advancepointcap.com/blog/same-day-smb-loan/",
+          "advancepointcap.com",
+          "same day business loans",
+          "Artikel",
+          "US",
+          "2023-09-21 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          505,
+          22,
+          "https://onlinehealthmedia.com/fund-your-business-with-a-medical-business-loan/",
+          "onlinehealthmedia.com",
+          "https://advancepointcap.com/medical-business-loans/",
+          "advancepointcap.com",
+          "Medical business loans",
+          "Artikel",
+          "US",
+          "2023-09-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          510,
+          22,
+          "https://newcarbike.com/applying-for-auto-repair-business-loans/",
+          "newcarbike.com",
+          "https://advancepointcap.com/auto-repair-loans/",
+          "advancepointcap.com",
+          "auto repair loans",
+          "Artikel",
+          "US",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          511,
+          22,
+          "https://debrabernier.com/3-types-of-loans-for-auto-repair-shops-to-consider/",
+          "debrabernier.com",
+          "https://advancepointcap.com/auto-repair-loans/",
+          "advancepointcap.com",
+          "small business loans for auto repair shop",
+          "Artikel",
+          "US",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          512,
+          22,
+          "https://www.smartbusinessdaily.com/alternative-business-lending-options/",
+          "smartbusinessdaily.com",
+          "https://advancepointcap.com/alternative-business-financing/",
+          "advancepointcap.com",
+          "alternative business lending",
+          "Artikel",
+          "US",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          513,
+          22,
+          "https://contentrally.com/alternative-business-financing/",
+          "contentrally.com",
+          "https://advancepointcap.com/alternative-business-financing/",
+          "advancepointcap.com",
+          "alternative business financing",
+          "Artikel",
+          "US",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          514,
+          22,
+          "https://www.socialmediamagazine.org/business-loans/",
+          "socialmediamagazine.org",
+          "https://advancepointcap.com/",
+          "advancepointcap.com",
+          "Find all type of business loans here",
+          "Artikel",
+          "US",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          515,
+          22,
+          "https://thedailynotes.com/construction-business-up-and-running/",
+          "thedailynotes.com",
+          "https://advancepointcap.com/blog/construction-company-loc/",
+          "advancepointcap.com",
+          "construction line of credit.",
+          "Artikel",
+          "US",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          517,
+          22,
+          "https://www.omnihomeideas.com/home-and-kitchen/5-things-to-consider-before-starting-a-construction-business/",
+          "omnihomeideas.com",
+          "https://advancepointcap.com/construction-loans/",
+          "advancepointcap.com",
+          "construction business loans",
+          "Artikel",
+          "US",
+          "2023-09-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          520,
+          22,
+          "https://emilyandblair.com/emergency-business-loans/",
+          "emilyandblair.com",
+          "https://advancepointcap.com/emergency-loan/",
+          "advancepointcap.com",
+          "Emergency Business Loans",
+          "Artikel",
+          "US",
+          "2023-09-28 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          539,
+          22,
+          "https://mitechnews.com/guest-columns/how-to-deal-with-financial-emergency-in-your-business/",
+          "mitechnews.com",
+          "https://advancepointcap.com/emergency-loan/",
+          "advancepointcap.com",
+          "Emergency Business Loans",
+          "Artikel",
+          "US",
+          "2023-10-10 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          565,
+          22,
+          "https://northernskymag.com/starting-a-medical-business-in-five-steps/",
+          "northernskymag.com",
+          "https://advancepointcap.com/medical-business-loans/",
+          "advancepointcap.com",
+          "medical business financing",
+          "Artikel",
+          "SE",
+          "2023-10-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 26
+        },
+        "language": {
+          "SE": 1,
+          "US": 25
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 24,
+      "sample_data": [
+        [
+          1,
+          "https://advancepointcap.com/blog/same-day-smb-loan/",
+          6.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://advancepointcap.com/medical-business-loans/",
+          5.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://advancepointcap.com/emergency-loan/",
+          5.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://advancepointcap.com/alternative-business-financing/",
+          3.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://advancepointcap.com/construction-loans/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "https://advancepointcap.com/blog/construction-company-loc/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          7,
+          "https://advancepointcap.com/auto-repair-loans/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          8,
+          "https://advancepointcap.com/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          9,
+          "https://advancepointcap.com/blog/same-day-smb-loan/",
+          6.0,
+          null,
+          null
+        ],
+        [
+          10,
+          "https://advancepointcap.com/medical-business-loans/",
+          5.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "aerius.se": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          147,
+          "aerius.se",
+          "aerius.se",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 16,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 16,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          2279,
+          147,
+          "https://www.nordiskaprojekt.se/2024/11/27/ventilationssystemens-betydelse-for-industrin/",
+          "nordiskaprojekt.se",
+          "https://aerius.se/",
+          "aerius.se",
+          "Ventilation",
+          "Artikel",
+          "SE",
+          "2024-11-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2301,
+          147,
+          "https://www.executiveeffect.se/effektiv-arbetsmiljo-genom-optimal-ventilation/",
+          "executiveeffect.se",
+          "https://aerius.se/tjanster/sjalvdrag/",
+          "aerius.se",
+          "Sj\u00e4lvdrag",
+          "Artikel",
+          "SE",
+          "2024-11-29 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2410,
+          147,
+          "https://byggbalans.se/ftx-ventilation-en-nyckel-till-battre-inomhusklimat-i-byggnader/",
+          "byggbalans.se",
+          "https://aerius.se/tjanster/ftx-system/",
+          "aerius.se",
+          "FTX system",
+          "Artikel",
+          "SE",
+          "2024-12-10 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2431,
+          147,
+          "https://eventeffect.se/optimal-ventilation-for-eventlokaler-skapa-en-halsosam-behaglig-miljo-for-besokare/",
+          "eventeffect.se",
+          "https://aerius.se/",
+          "aerius.se",
+          "Ventilation v\u00e4ster\u00e5s",
+          "Artikel",
+          "SE",
+          "2024-12-19 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2598,
+          147,
+          "https://butikslista.se/ftx-ventilation-en-losning-for-effektivt-inomhusklimat/",
+          "butikslista.se",
+          "https://aerius.se/tjanster/ftx-system/",
+          "aerius.se",
+          "FTX system",
+          "Artikel",
+          "SE",
+          "2025-01-12 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2633,
+          147,
+          "https://www.dagensinfrastruktur.se/2025/01/22/osynlig-infrastruktur-luftfloden-folkhalsa/",
+          "dagensinfrastruktur.se",
+          "https://aerius.se/ventilation-vasteras/",
+          "aerius.se",
+          "Ventilation v\u00e4ster\u00e5s",
+          "Artikel",
+          "SE",
+          "2025-01-22 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2771,
+          147,
+          "https://direktbygg.se/framtiden-for-byggindustrin-hur-ftx-systemet-kan-revolutionera-projektledning/",
+          "direktbygg.se",
+          "https://aerius.se/tjanster/ftx-system/",
+          "aerius.se",
+          "FTX system",
+          "Artikel",
+          "SE",
+          "2025-02-14 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2830,
+          147,
+          "https://www.grontsamhallsbyggande.se/2025/02/20/ventilationens-roll-i-gront-samhallsbyggande/",
+          "grontsamhallsbyggande.se",
+          "https://aerius.se/har-finns-vi/",
+          "aerius.se",
+          "ventilation partisk (F\u00f6rs\u00f6k g\u00e4rna f\u00e5 med n\u00e5got fr\u00e5n m\u00e5lsidan)",
+          "Artikel",
+          "SE",
+          "2025-02-20 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          2963,
+          147,
+          "https://byggavilla.se/fordelarna-med-ftx-ventilation-vid-nybyggnationer/",
+          "byggavilla.se",
+          "https://aerius.se/tjanster/ftx-system/",
+          "aerius.se",
+          "FTX system",
+          "Artikel",
+          "SE",
+          "2025-03-14 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3116,
+          147,
+          "https://www.nyaprojekt.se/2025/03/31/hur-kan-vi-skapa-renare-och-mer-hallbara-stader/",
+          "nyaprojekt.se",
+          "aerius.se/ventilation-vasteras/",
+          "aerius.se",
+          "Ventilation v\u00e4ster\u00e5s",
+          "Artikel",
+          "SE",
+          "2025-04-02 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3117,
+          147,
+          "https://www.svenskbyggtidning.se/2025/03/31/vikten-av-ventilationsrengoring-i-den-grona-omstallningen/",
+          "svenskbyggtidning.se",
+          "aerius.se/ventilationsrengoring-vasteras/",
+          "aerius.se",
+          "Ventilationsreng\u00f6ring v\u00e4ster\u00e5s",
+          "Artikel",
+          "SE",
+          "2025-04-02 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3151,
+          147,
+          "https://dinbyggnad.se/effektiv-ventilation-med-ftx-system-forbattrar-inomhusklimatet-i-svenska-hem/",
+          "dinbyggnad.se",
+          "https://aerius.se/tjanster/ftx-system/",
+          "aerius.se",
+          "FTX system",
+          "Artikel",
+          "SE",
+          "2025-04-09 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3216,
+          147,
+          "https://www.stockholmsbyggnyheter.se/20250425/6459/stockholm-vs-mindre-stader-hur-forandras-hantverkarens-status-med-stadens-storlek",
+          "stockholmsbyggnyheter.se",
+          "aerius.se/ventilation-vasteras/",
+          "aerius.se",
+          "Ventilationsreng\u00f6ring v\u00e4ster\u00e5s",
+          "Artikel",
+          "SE",
+          "2025-04-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3217,
+          147,
+          "https://www.dagensfastigheter.se/20250425/12815/det-forsta-du-vill-gora-nar-du-flyttar-i-din-nya-bostad",
+          "dagensfastigheter.se",
+          "https://aerius.se/vad-kostar-det-att-installera-en-badrumsflakt/",
+          "aerius.se",
+          "installera badrumsfl\u00e4kt",
+          "Artikel",
+          "SE",
+          "2025-04-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3365,
+          147,
+          "https://skaparum.se/ftx-ventilation-och-dess-fordelar-i-nordiska-byggprojekt/",
+          "skaparum.se",
+          "https://aerius.se/tjanster/ftx-system/",
+          "aerius.se",
+          "FTX system",
+          "Artikel",
+          "SE",
+          "2025-05-23 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          3520,
+          147,
+          "https://www.industrinyheter.se/20250526/43981/hall-koll-pa-de-aktuella-arbetsmiljokraven-en-vag-till-sakrare-friskare",
+          "industrinyheter.se",
+          "https://aerius.se/ventilation-uppsala/",
+          "aerius.se",
+          "ventalationsreng\u00f6ring uppsala",
+          "Artikel",
+          "SE",
+          "2025-06-02 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 16
+        },
+        "language": {
+          "SE": 16
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 27,
+      "sample_data": [
+        [
+          1,
+          "https://aerius.se/tjanster/ftx-system/",
+          6.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://aerius.se/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "aerius.se/ventilation-vasteras/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://aerius.se/ventilation-vasteras/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://aerius.se/ventilation-uppsala/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "https://aerius.se/vad-kostar-det-att-installera-en-badrumsflakt/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          7,
+          "https://aerius.se/tjanster/sjalvdrag/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          8,
+          "https://aerius.se/har-finns-vi/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          9,
+          "aerius.se/ventilationsrengoring-vasteras/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          10,
+          "https://aerius.se/tjanster/ftx-system/",
+          6.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "alexbyggkonsult.se": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          58,
+          "alexbyggkonsult.se",
+          "alexbyggkonsult.se",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 7,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 7,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          636,
+          58,
+          "https://andreanorrman.se/husbesiktningar-en-avgorande-process-for-bade-saljare-och-kopare/",
+          "andreanorrman.se",
+          "https://alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "Husbesiktningar",
+          "Artikel",
+          "SE",
+          "2023-12-28 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          724,
+          58,
+          "https://www.kulturakademintrappan.se/",
+          "kulturakademintrappan.se",
+          "https://www.alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "husbesiktning i Sundsvall",
+          "Site",
+          "SE",
+          "2024-01-16 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4057,
+          58,
+          "https://www.kulturakademintrappan.se/",
+          "kulturakademintrappan.se",
+          "https://www.alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "husbesiktning sundsvall",
+          "Artikel",
+          "SE",
+          "2024-01-??",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4352,
+          58,
+          "https://eventeffect.se/husbesiktning-i-sundsvall-allt-du-behover-veta/",
+          "eventeffect.se",
+          "https://www.alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "husbesiktning i Sundsvall.",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4445,
+          58,
+          "https://www.frii.se/forsta-huskopet-fran-lanelofte-till-ratt-hus-i-ratt-omrade/",
+          "frii.se",
+          "https://www.alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "Husbesiktningar",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4456,
+          58,
+          "https://handlaomhem.se/den-vasentliga-rollen-av-husbesiktning-for-sakra-bostadskop/",
+          "handlaomhem.se",
+          "https://www.alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "husbesiktning i Sundsvall",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4552,
+          58,
+          "https://ecommunity.se/upptack-norrlands-skonhet-i-sundsvall/",
+          "ecommunity.se",
+          "https://www.alexbyggkonsult.se/",
+          "alexbyggkonsult.se",
+          "Husbesiktning Sundsvall",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 6,
+          "Site": 1
+        },
+        "language": {
+          "SE": 7
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0,
+      "date_logic_issues": 4
+    },
+    "priority_pages": {
+      "total_rows": 6,
+      "sample_data": [
+        [
+          1,
+          "https://www.alexbyggkonsult.se/",
+          6.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://alexbyggkonsult.se/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://www.alexbyggkonsult.se/",
+          6.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://alexbyggkonsult.se/",
+          1.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://www.alexbyggkonsult.se/",
+          6.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "https://alexbyggkonsult.se/",
+          1.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "alfa.no": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          37,
+          "Alfa.no",
+          "Alfa.no",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 38,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 38,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [
+        {
+          "row_id": 477,
+          "url": "https://www.reviewgorilla.co.no/blog/vinterens-forste-skitur-derfor-ma-du-velge-riktig-fottoy/",
+          "stored_domain": "co.no",
+          "extracted_domain": "reviewgorilla.co.no",
+          "issue": "Domain mismatch"
+        },
+        {
+          "row_id": 1002,
+          "url": "https://no.moyens.net/netthandel/netthandel-i-norge-nar-nye-hoyder/",
+          "stored_domain": "moyens.net",
+          "extracted_domain": "no.moyens.net",
+          "issue": "Domain mismatch"
+        }
+      ],
+      "sample_data": [
+        [
+          345,
+          37,
+          "https://ranaposten.no/pa-tide-med-nye-fritidssko-dette-bor-du-se-etter/",
+          "ranaposten.no",
+          "https://www.alfa.no/collections/fritidssko",
+          "alfa.no",
+          "fritidssko",
+          "Artikel",
+          "NO",
+          "2023-07-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          346,
+          37,
+          "https://www.pengenytt.no/er-du-klar-for-norgesferie-3-rad-for-en-vellykket-ferie/",
+          "pengenytt.no",
+          "https://www.alfa.no/",
+          "alfa.no",
+          "https://www.alfa.no/",
+          "Artikel",
+          "NO",
+          "2023-07-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          347,
+          37,
+          "https://xn--bodposten-n8a.no/5-mater-a-forberede-seg-til-skisesongen/",
+          "xn--bodposten-n8a.no",
+          "https://www.alfa.no/collections/fjellskisko",
+          "alfa.no",
+          "fjellskisko",
+          "Artikel",
+          "NO",
+          "2023-07-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          378,
+          37,
+          "https://www.radionordkapp.no/nyheter/23842/dette-ma-du-huske-til-sommerens-fjellturer/",
+          "radionordkapp.no",
+          "https://www.alfa.no/collections/tursko",
+          "alfa.no",
+          "Tursko",
+          "Artikel",
+          "NO",
+          "2023-07-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          379,
+          37,
+          "https://dfly.no/fem-mater-a-forberede-seg-til-skisesongen/",
+          "dfly.no",
+          "https://www.alfa.no/collections/fjellskisko",
+          "alfa.no",
+          "fjellskisko",
+          "Artikel",
+          "NO",
+          "2023-07-28 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          431,
+          37,
+          "https://bergen2017.no/vestlandsvaer-krever-vestlandsklaer/",
+          "bergen2017.no",
+          "https://www.alfa.no/",
+          "alfa.no",
+          "https://www.alfa.no/",
+          "Artikel",
+          "NO",
+          "2023-08-23 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          433,
+          37,
+          "https://dagensperspektiv.no/annonsorinnhold/2023/ut-pa-tur-aldri-sur-slik-far-du-barna-med-pa-tur",
+          "dagensperspektiv.no",
+          "https://www.alfa.no/collections/tursko",
+          "alfa.no",
+          "tursko",
+          "Artikel",
+          "NO",
+          "2023-08-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          477,
+          37,
+          "https://www.reviewgorilla.co.no/blog/vinterens-forste-skitur-derfor-ma-du-velge-riktig-fottoy/",
+          "co.no",
+          "https://www.alfa.no/collections/fjellskisko",
+          "alfa.no",
+          "fjellskisko",
+          "Artikel",
+          "NO",
+          "2023-08-31 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          506,
+          37,
+          "https://www.bedriftsguiden.no/articles/article-17069.htm",
+          "bedriftsguiden.no",
+          "www.alfa.no",
+          "alfa.no",
+          "www.alfa.no",
+          "Artikel",
+          "NO",
+          "2023-09-25 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          516,
+          37,
+          "https://norskeanmeldelser.no/nettbutikker/ut-pa-tur-sjekk-norges-topp-5-perler-a-besoke",
+          "norskeanmeldelser.no",
+          "https://www.alfa.no/collections/tursko-til-herre",
+          "alfa.no",
+          "tursko til herre",
+          "Artikel",
+          "NO",
+          "2023-09-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          546,
+          37,
+          "https://abm-utvikling.no/herresko-for-vinteren-stil-og-funksjonalitet-i-ett/",
+          "abm-utvikling.no",
+          "https://www.alfa.no/collections/tursko-til-herre",
+          "alfa.no",
+          "Vintersko til herre",
+          "Artikel",
+          "NO",
+          "2023-10-13 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          577,
+          37,
+          "https://dinenettsider.no/hvordan-impregnere-sko/",
+          "dinenettsider.no",
+          "https://www.alfa.no/collections/tursko-til-herre",
+          "alfa.no",
+          "tursko herre",
+          "Artikel",
+          "NO",
+          "2023-10-30 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          578,
+          37,
+          "https://dittnettsted.com/slik-fjerner-du-vond-lukt-fra-sko/",
+          "dittnettsted.com",
+          "https://www.alfa.no/collections/vintersko-til-herre",
+          "alfa.no",
+          "varme vintersko",
+          "Artikel",
+          "NO",
+          "2023-10-30 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          580,
+          37,
+          "https://177finnmark.no/jakten-pa-den-beste-turskoen/",
+          "177finnmark.no",
+          "https://www.alfa.no/pages/hvilken-tursko-skal-jeg-velge",
+          "alfa.no",
+          "hvilken tursko skal jeg velge",
+          "Artikel",
+          "NO",
+          "2023-10-31 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          586,
+          37,
+          "https://www.lenkeguiden.no/hvordan-vaske-sko-i-vaskemaskin/",
+          "lenkeguiden.no",
+          "https://www.alfa.no/collections/vintersko-til-dame",
+          "alfa.no",
+          "vintersko dame",
+          "Artikel",
+          "NO",
+          "2023-11-08 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          598,
+          37,
+          "https://m360.no/hvordan-vaske-sko/",
+          "m360.no",
+          "https://www.alfa.no/collections/sikkerhet-vernesko",
+          "alfa.no",
+          "vernesko",
+          "Artikel",
+          "NO",
+          "2023-11-21 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          612,
+          37,
+          "https://nettxpress.no/kjop-nye-sko-pa-nett/",
+          "nettxpress.no",
+          "https://www.alfa.no/collections/fritidssko-til-dame",
+          "alfa.no",
+          "fritidssko dame",
+          "Artikel",
+          "NO",
+          "2023-12-01 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          638,
+          37,
+          "https://ethereumkurs.org/kan-du-kjope-sko-med-krypto/",
+          "ethereumkurs.org",
+          "https://www.alfa.no/collections/tursko-til-herre",
+          "alfa.no",
+          "tursko herre",
+          "Artikel",
+          "SE",
+          "2023-12-28 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          649,
+          37,
+          "https://mobilt-bredband.no/kan-sko-vaere-miljovennlige/",
+          "mobilt-bredband.no",
+          "https://alfa.no/collections/skisko-til-herre",
+          "alfa.no",
+          "skisko herre",
+          "Artikel",
+          "NO",
+          "2023-12-29 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          656,
+          37,
+          "https://xn--beste-ln-g0a.com/coop-mastercard/",
+          "xn--beste-ln-g0a.com",
+          "https://www.alfa.no/collections/vintersko-til-dame",
+          "alfa.no",
+          "vintersko dame",
+          "Artikel",
+          "NO",
+          "2024-01-10 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 38
+        },
+        "language": {
+          "NO": 35,
+          "SE": 3
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 36,
+      "sample_data": [
+        [
+          1,
+          "https://www.alfa.no/",
+          5.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://www.alfa.no/collections/tursko-til-herre",
+          4.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://www.alfa.no/pages/hvilken-tursko-skal-jeg-velge",
+          3.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://www.alfa.no/collections/vintersko-til-dame",
+          3.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://www.alfa.no/collections/fjellskisko",
+          3.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "www.alfa.no",
+          2.0,
+          null,
+          null
+        ],
+        [
+          7,
+          "https://www.alfa.no/pages/hvilken-fjellsko-skal-jeg-velge",
+          2.0,
+          null,
+          null
+        ],
+        [
+          8,
+          "https://www.alfa.no/collections/vintersko-til-herre",
+          2.0,
+          null,
+          null
+        ],
+        [
+          9,
+          "https://www.alfa.no/collections/tursko",
+          2.0,
+          null,
+          null
+        ],
+        [
+          10,
+          "https://www.alfa.no/collections/sikkerhet-vernesko",
+          2.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "alfa.se": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          74,
+          "Alfa.se",
+          "Alfa.se",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 8,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          881,
+          74,
+          "https://www.mynewsdesk.com/se/visibility-punktum-group/blog_posts/fritidsskor-foer-herr-en-guide-till-stil-och-komfort-117309",
+          "mynewsdesk.com",
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          "alfaoutdoor.se",
+          "fritidsskor f\u00f6r herr",
+          "Artikel",
+          "SE",
+          "2024-02-10 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1049,
+          74,
+          "https://eventeffect.se/alfa-outdoors-herr-fritidsskor-upplev-kvalitet-komfort-mangsidighet/",
+          "eventeffect.se",
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          "alfaoutdoor.se",
+          "fritidsskor herr",
+          "Artikel",
+          "SE",
+          "2024-03-26 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1208,
+          74,
+          "https://alltomnorrtalje.se/upplev-naturen-med-alfas-hogkvalitativa-vandringskangor-for-damer/",
+          "alltomnorrtalje.se",
+          "https://alfaoutdoor.se/collections/vandringskangor-till-dam",
+          "alfaoutdoor.se",
+          "vandringsk\u00e4ngor till dam",
+          "Artikel",
+          "SE",
+          "2024-04-30 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1222,
+          74,
+          "https://varmlandsbygden.se/partner/alfa-forstahandsvalet-for-hogkvalitativa-slitstarka-bekvama-fritidsskor-for-herr/",
+          "varmlandsbygden.se",
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          "alfaoutdoor.se",
+          "fritidsskor f\u00f6r herr",
+          "Artikel",
+          "SE",
+          "2024-04-30 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1351,
+          74,
+          "https://www.jaktsidan.se/2024/06/03/5-tips-for-tjejer-som-vill-borja-jaga/",
+          "jaktsidan.se",
+          "https://alfaoutdoor.se/collections/vandringskangor-till-dam",
+          "alfaoutdoor.se",
+          "vandringsk\u00e4ngor som \u00e4r specialanpassade f\u00f6r dam",
+          "Artikel",
+          "SE",
+          "2024-05-30 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1428,
+          74,
+          "https://modernalivet.se/reseguider/packa-ratt-en-komplett-checklista-for-din-nasta-campingresa/",
+          "modernalivet.se",
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          "alfaoutdoor.se",
+          "fritidskor f\u00f6r herrar",
+          "Artikel",
+          "SE",
+          "2024-06-24 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1542,
+          74,
+          "https://xn--lpskola-90a.nu/blogg/gor-aldrig-kompromissar-med-kvaliteten-pa-dina-frtidsskor/",
+          "xn--lpskola-90a.nu",
+          "https://alfaoutdoor.se/",
+          "alfaoutdoor.se",
+          "premiumkvalitet p\u00e5 dina nya fritidsskor",
+          "Artikel",
+          "SE",
+          "2024-07-23 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1731,
+          74,
+          "https://alltomnorrtalje.se/ta-hand-om-dina-fotter-sa-valjer-du-ratt-fritidsskor-for-dina-aventyr/",
+          "alltomnorrtalje.se",
+          "https://alfaoutdoor.se/",
+          "alfaoutdoor.se",
+          "slitstarka fritidsskor",
+          "Artikel",
+          "SE",
+          "2024-08-22 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 8
+        },
+        "language": {
+          "SE": 8
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0
+    },
+    "priority_pages": {
+      "total_rows": 9,
+      "sample_data": [
+        [
+          1,
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          4.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://alfaoutdoor.se/collections/vandringskangor-till-dam",
+          2.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://alfaoutdoor.se/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          4,
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          4.0,
+          null,
+          null
+        ],
+        [
+          5,
+          "https://alfaoutdoor.se/collections/vandringskangor-till-dam",
+          2.0,
+          null,
+          null
+        ],
+        [
+          6,
+          "https://alfaoutdoor.se/",
+          2.0,
+          null,
+          null
+        ],
+        [
+          7,
+          "https://alfaoutdoor.se/collections/fritidsskor-herr",
+          4.0,
+          null,
+          null
+        ],
+        [
+          8,
+          "https://alfaoutdoor.se/collections/vandringskangor-till-dam",
+          2.0,
+          null,
+          null
+        ],
+        [
+          9,
+          "https://alfaoutdoor.se/",
+          2.0,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "alvtorpet.se": {
+    "customers": {
+      "total_rows": 1,
+      "completeness": {
+        "canonical_root": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "brand": {
+          "filled": 1,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "duplicates": [],
+      "sample_data": [
+        [
+          88,
+          "alvtorpet.se",
+          "alvtorpet.se",
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "columns": [
+        "id",
+        "canonical_root",
+        "brand",
+        "created_at"
+      ]
+    },
+    "links_history": {
+      "total_rows": 8,
+      "completeness": {
+        "pub_page_url": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "anchor_text": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "link_type": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "language": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "pub_domain": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "created_at": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "published_at": {
+          "filled": 8,
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "validity_issues": [],
+      "consistency_issues": [],
+      "sample_data": [
+        [
+          1086,
+          88,
+          "https://serviceteknikerkarlstad.se/alvtorpet-en-vagledande-forebild-inom-fastighetsforvaltning-trivsel-i-solleftea/",
+          "serviceteknikerkarlstad.se",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "L\u00e4genhet [i] Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "2024-04-04 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1087,
+          88,
+          "https://bygghuddinge.se/alvtorpet-lagenheter-i-centrala-solleftea/",
+          "bygghuddinge.se",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "Bostad [i] Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "2024-04-04 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1189,
+          88,
+          "https://edgehyllie.se/alvtorpet-harmoniska-hem-vid-den-ljuva-alven/",
+          "edgehyllie.se",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "L\u00e4genhet Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "2024-04-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          1190,
+          88,
+          "https://tommytappar.se/upptack-mangfalden-av-lagenheter-bostader-hos-alvtorpet-i-solleftea/",
+          "tommytappar.se",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "Bostad [i] Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "2024-04-27 00:00:00",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4507,
+          88,
+          "https://gardets.nu/det-dromlika-boende-och-lagenhetssokandet-i-solleftea-en-resa-genom-naturskona-landskap/",
+          "gardets.nu",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "L\u00e4genhet Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4508,
+          88,
+          "https://grimetonradio.se/utforskning-av-alvtorpet-en-skatt-i-centrala-solleftea/",
+          "grimetonradio.se",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "Bostad Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4517,
+          88,
+          "https://grimetonradio.se/utforskning-av-alvtorpet-en-skatt-i-centrala-solleftea/",
+          "grimetonradio.se",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "bostad i Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ],
+        [
+          4518,
+          88,
+          "https://gardets.nu/det-dromlika-boende-och-lagenhetssokandet-i-solleftea-en-resa-genom-naturskona-landskap/",
+          "gardets.nu",
+          "https://www.alvtorpet.se/",
+          "alvtorpet.se",
+          "l\u00e4genheter i Sollefte\u00e5",
+          "Artikel",
+          "SE",
+          "nan",
+          null,
+          null,
+          null,
+          "2025-10-28 15:45:22"
+        ]
+      ],
+      "data_distribution": {
+        "link_type": {
+          "Artikel": 8
+        },
+        "language": {
+          "SE": 8
+        }
+      },
+      "columns": [
+        "id",
+        "customer_id",
+        "pub_page_url",
+        "pub_domain",
+        "target_url",
+        "target_domain",
+        "anchor_text",
+        "link_type",
+        "language",
+        "published_at",
+        "topic_tags",
+        "context_excerpt",
+        "anchor_type",
+        "created_at"
+      ],
+      "url_validity_issues": 0,
+      "date_logic_issues": 4
+    },
+    "priority_pages": {
+      "total_rows": 3,
+      "sample_data": [
+        [
+          1,
+          "https://www.alvtorpet.se/",
+          8.0,
+          null,
+          null
+        ],
+        [
+          2,
+          "https://www.alvtorpet.se/",
+          8.0,
+          null,
+          null
+        ],
+        [
+          3,
+          "https://www.alvtorpet.se/",
+          8.0,
+          null,
+          null
+        ]
+      ]
+    }
+  }
+}

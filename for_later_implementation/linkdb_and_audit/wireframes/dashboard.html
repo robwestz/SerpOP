@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - LinkDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR (same as base layout) -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">[LOGO: LinkDB]</div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="active">[ICON] Dashboard</li>
+          <li>[ICON] Customers</li>
+          <li>[ICON] Links</li>
+          <li>[ICON] Analysis</li>
+          <li>[ICON] Reports</li>
+          <li>[ICON] Settings</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-title">Dashboard</div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications (3)</button>
+          <button>[ICON] Theme</button>
+          <button>[ICON] User</button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Overview of your SEO link analytics</p>
+          <div class="page-header-actions">
+            <button>[BUTTON: Export Report]</button>
+            <button>[BUTTON: Add Customer]</button>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- KPI CARDS - 4 columns -->
+        <!-- ============================================ -->
+        <div class="grid-4 mb-24">
+          
+          <!-- KPI 1: Total Customers -->
+          <div class="kpi-card">
+            <div class="kpi-label">Total Customers</div>
+            <div class="kpi-value">147</div>
+            <div>[ICON] +12% vs last month</div>
+          </div>
+
+          <!-- KPI 2: Total Links -->
+          <div class="kpi-card">
+            <div class="kpi-label">Total Links</div>
+            <div class="kpi-value">1,245</div>
+            <div>[ICON] +8% vs last month</div>
+          </div>
+
+          <!-- KPI 3: Active Links -->
+          <div class="kpi-card">
+            <div class="kpi-label">Active Links</div>
+            <div class="kpi-value">1,189</div>
+            <div>[ICON] 95.5% active rate</div>
+          </div>
+
+          <!-- KPI 4: Growth Rate -->
+          <div class="kpi-card">
+            <div class="kpi-label">Growth Rate</div>
+            <div class="kpi-value">15.3%</div>
+            <div>[ICON] Accelerating</div>
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- MAIN CONTENT - 2 COLUMNS -->
+        <!-- ============================================ -->
+        <div class="grid-2">
+
+          <!-- LEFT COLUMN: Charts -->
+          <div>
+            
+            <!-- Link Growth Chart -->
+            <div class="card mb-24">
+              <div class="card-header">Link Growth (Last 6 Months)</div>
+              <div class="card-content">
+                <div class="chart-placeholder">
+                  [CHART: Line Chart]<br>
+                  X-axis: Months (Jan-Jun)<br>
+                  Y-axis: Link Count<br>
+                  Data: [85, 92, 108, 125, 142, 158]
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Distribution Chart -->
+            <div class="card">
+              <div class="card-header">Customers by Status</div>
+              <div class="card-content">
+                <div class="chart-placeholder">
+                  [CHART: Pie Chart]<br>
+                  Active: 78%<br>
+                  Trial: 15%<br>
+                  Inactive: 7%
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Activity + Top Performers -->
+          <div>
+            
+            <!-- Recent Activity -->
+            <div class="card mb-24">
+              <div class="card-header">Recent Activity</div>
+              <div class="card-content">
+                
+                <!-- Activity Timeline -->
+                <div class="timeline">
+                  
+                  <div class="timeline-item">
+                    <div class="timeline-date">2 hours ago</div>
+                    <div class="timeline-content">
+                      <strong>New link added</strong><br>
+                      Customer: Acme Corp<br>
+                      Publisher: techcrunch.com
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-date">5 hours ago</div>
+                    <div class="timeline-content">
+                      <strong>Customer updated</strong><br>
+                      Customer: Tech Inc<br>
+                      Updated profile information
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-date">1 day ago</div>
+                    <div class="timeline-content">
+                      <strong>Report generated</strong><br>
+                      Monthly SEO Report - January 2024
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-date">2 days ago</div>
+                    <div class="timeline-content">
+                      <strong>New customer added</strong><br>
+                      Customer: Global Solutions
+                    </div>
+                  </div>
+
+                </div>
+
+                <button style="margin-top: 16px;">[BUTTON: View All Activity]</button>
+
+              </div>
+            </div>
+
+            <!-- Top Performers -->
+            <div class="card">
+              <div class="card-header">Top Performers (by Links)</div>
+              <div class="card-content">
+                
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Customer</th>
+                      <th>Links</th>
+                      <th>Growth</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Acme Corp</td>
+                      <td>1,245</td>
+                      <td>+15%</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Tech Inc</td>
+                      <td>856</td>
+                      <td>+8%</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Global Solutions</td>
+                      <td>432</td>
+                      <td>+22%</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Digital Media</td>
+                      <td>287</td>
+                      <td>+5%</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>Creative Agency</td>
+                      <td>156</td>
+                      <td>+12%</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- QUICK ACTIONS -->
+        <!-- ============================================ -->
+        <div class="card">
+          <div class="card-header">Quick Actions</div>
+          <div class="card-content">
+            <div class="flex gap-8">
+              <button>[ICON] Add Customer</button>
+              <button>[ICON] Add Link</button>
+              <button>[ICON] Generate Report</button>
+              <button>[ICON] Export Data</button>
+              <button>[ICON] Import Data</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- API ENDPOINTS NEEDED -->
+  <!-- ============================================ -->
+  <!--
+    
+    1. Dashboard Stats:
+       GET /api/dashboard/stats
+       Returns: {
+         total_customers: number,
+         total_links: number,
+         active_links: number,
+         growth_rate: number,
+         customer_growth_percent: number,
+         link_growth_percent: number,
+         active_rate_percent: number
+       }
+    
+    2. Link Growth Chart Data:
+       GET /api/dashboard/link-growth?months=6
+       Returns: {
+         labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+         data: [85, 92, 108, 125, 142, 158]
+       }
+    
+    3. Customer Distribution:
+       GET /api/dashboard/customer-distribution
+       Returns: {
+         active: 115,
+         trial: 22,
+         inactive: 10
+       }
+    
+    4. Recent Activity:
+       GET /api/dashboard/recent-activity?limit=10
+       Returns: [
+         {
+           id: 1,
+           type: 'link_added' | 'customer_updated' | 'report_generated',
+           message: string,
+           customer_name?: string,
+           timestamp: ISO8601 string
+         }
+       ]
+    
+    5. Top Performers:
+       GET /api/dashboard/top-performers?limit=5
+       Returns: [
+         {
+           rank: number,
+           customer_id: number,
+           customer_name: string,
+           total_links: number,
+           growth_percent: number
+         }
+       ]
+    
+    ACTIONS:
+    
+    - Click "Add Customer" → Open Add Customer modal
+    - Click "Add Link" → Open Add Link modal
+    - Click "Generate Report" → Open report generator
+    - Click "Export Data" → Start CSV export
+    - Click "View All Activity" → Navigate to activity page
+    - Click customer name → Navigate to customer detail
+    
+  -->
+
+</body>
+</html>

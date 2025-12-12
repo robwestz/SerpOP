@@ -1,0 +1,465 @@
+{
+  "backlinks": {
+    "schema": [
+      {
+        "column": "id",
+        "type": "INTEGER"
+      },
+      {
+        "column": "customer_id",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "src_url",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "src_domain",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "dst_url",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "target_domain",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "anchor_text",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "rel",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "first_seen",
+        "type": "DATE"
+      },
+      {
+        "column": "last_seen",
+        "type": "DATE"
+      },
+      {
+        "column": "source",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "created_at",
+        "type": "TIMESTAMP"
+      }
+    ],
+    "total_rows": 150,
+    "sample_data": [
+      {
+        "id": 59,
+        "customer_id": "demo",
+        "src_url": "https://source3.com/page3",
+        "src_domain": "source3.com",
+        "dst_url": "https://example.com/seo-guide",
+        "target_domain": "example.com",
+        "anchor_text": "analytics",
+        "rel": "nofollow",
+        "first_seen": "2025-07-15",
+        "last_seen": "2025-10-23",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 60,
+        "customer_id": "demo",
+        "src_url": "https://source4.com/page4",
+        "src_domain": "source4.com",
+        "dst_url": "https://example.com/seo-guide",
+        "target_domain": "example.com",
+        "anchor_text": "click here",
+        "rel": "dofollow",
+        "first_seen": "2025-06-27",
+        "last_seen": "2025-10-30",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 61,
+        "customer_id": "demo",
+        "src_url": "https://source10.com/page10",
+        "src_domain": "source10.com",
+        "dst_url": "https://example.com/seo-guide",
+        "target_domain": "example.com",
+        "anchor_text": "complete seo guide",
+        "rel": "dofollow",
+        "first_seen": "2025-07-15",
+        "last_seen": "2025-10-27",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 62,
+        "customer_id": "demo",
+        "src_url": "https://source2.com/page42",
+        "src_domain": "source2.com",
+        "dst_url": "https://example.com/seo-guide",
+        "target_domain": "example.com",
+        "anchor_text": "web analytics tool",
+        "rel": "dofollow",
+        "first_seen": "2025-07-10",
+        "last_seen": "2025-10-15",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 63,
+        "customer_id": "demo",
+        "src_url": "https://source18.com/page18",
+        "src_domain": "source18.com",
+        "dst_url": "https://example.com/marketing-tips",
+        "target_domain": "example.com",
+        "anchor_text": "complete seo guide",
+        "rel": "dofollow",
+        "first_seen": "2025-07-21",
+        "last_seen": "2025-10-18",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 64,
+        "customer_id": "demo",
+        "src_url": "https://source5.com/page25",
+        "src_domain": "source5.com",
+        "dst_url": "https://example.com/marketing-tips",
+        "target_domain": "example.com",
+        "anchor_text": "learn more",
+        "rel": "dofollow",
+        "first_seen": "2025-07-08",
+        "last_seen": "2025-10-23",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 65,
+        "customer_id": "demo",
+        "src_url": "https://source13.com/page33",
+        "src_domain": "source13.com",
+        "dst_url": "https://example.com/marketing-tips",
+        "target_domain": "example.com",
+        "anchor_text": "example.com",
+        "rel": "dofollow",
+        "first_seen": "2025-07-02",
+        "last_seen": "2025-10-06",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 66,
+        "customer_id": "demo",
+        "src_url": "https://source5.com/page45",
+        "src_domain": "source5.com",
+        "dst_url": "https://example.com/marketing-tips",
+        "target_domain": "example.com",
+        "anchor_text": "Example Official",
+        "rel": "dofollow",
+        "first_seen": "2025-09-11",
+        "last_seen": "2025-10-19",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 67,
+        "customer_id": "demo",
+        "src_url": "https://source9.com/page9",
+        "src_domain": "source9.com",
+        "dst_url": "https://example.com/analytics",
+        "target_domain": "example.com",
+        "anchor_text": "learn more",
+        "rel": "dofollow",
+        "first_seen": "2025-07-27",
+        "last_seen": "2025-10-09",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      },
+      {
+        "id": 68,
+        "customer_id": "demo",
+        "src_url": "https://source6.com/page46",
+        "src_domain": "source6.com",
+        "dst_url": "https://example.com/analytics",
+        "target_domain": "example.com",
+        "anchor_text": "example.com",
+        "rel": "dofollow",
+        "first_seen": "2025-06-07",
+        "last_seen": "2025-10-13",
+        "source": "sample",
+        "created_at": "2025-11-03 01:19:16.560822"
+      }
+    ],
+    "completeness": {
+      "id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "customer_id": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "src_url": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "src_domain": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "dst_url": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "target_domain": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "anchor_text": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "rel": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "first_seen": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "last_seen": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "source": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      },
+      "created_at": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "filled": 150
+      }
+    },
+    "url_validity": {
+      "src_url": {
+        "invalid_count": 0,
+        "invalid_pct": 0.0
+      }
+    },
+    "date_range": {
+      "first_seen_min": "2025-05-07",
+      "first_seen_max": "2025-10-03"
+    }
+  },
+  "links_history": {
+    "schema": [
+      {
+        "column": "id",
+        "type": "INTEGER"
+      },
+      {
+        "column": "customer_id",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "pub_domain",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "src_url",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "target_url",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "target_domain",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "anchor_text",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "rel",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "link_type",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "language",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "published_at",
+        "type": "TIMESTAMP"
+      },
+      {
+        "column": "first_seen",
+        "type": "DATE"
+      },
+      {
+        "column": "last_seen",
+        "type": "DATE"
+      },
+      {
+        "column": "source",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "created_at",
+        "type": "TIMESTAMP"
+      }
+    ],
+    "total_rows": 0
+  },
+  "referring_domains": {
+    "schema": [
+      {
+        "column": "id",
+        "type": "INTEGER"
+      },
+      {
+        "column": "customer_id",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "domain",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "first_seen",
+        "type": "DATE"
+      },
+      {
+        "column": "last_seen",
+        "type": "DATE"
+      },
+      {
+        "column": "dr",
+        "type": "DOUBLE"
+      },
+      {
+        "column": "rd_links",
+        "type": "BIGINT"
+      },
+      {
+        "column": "source",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "created_at",
+        "type": "TIMESTAMP"
+      }
+    ],
+    "total_rows": 0
+  },
+  "gsc_performance": {
+    "schema": [
+      {
+        "column": "id",
+        "type": "INTEGER"
+      },
+      {
+        "column": "day",
+        "type": "DATE"
+      },
+      {
+        "column": "site",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "url",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "query",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "clicks",
+        "type": "INTEGER"
+      },
+      {
+        "column": "impressions",
+        "type": "INTEGER"
+      },
+      {
+        "column": "ctr",
+        "type": "DOUBLE"
+      },
+      {
+        "column": "position",
+        "type": "DOUBLE"
+      },
+      {
+        "column": "created_at",
+        "type": "TIMESTAMP"
+      }
+    ],
+    "total_rows": 0
+  },
+  "pagespeed": {
+    "schema": [
+      {
+        "column": "id",
+        "type": "INTEGER"
+      },
+      {
+        "column": "url",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "strategy",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "fetched_at",
+        "type": "TIMESTAMP"
+      },
+      {
+        "column": "lcp_ms",
+        "type": "INTEGER"
+      },
+      {
+        "column": "cls",
+        "type": "DOUBLE"
+      },
+      {
+        "column": "fid_ms",
+        "type": "INTEGER"
+      },
+      {
+        "column": "score",
+        "type": "DOUBLE"
+      },
+      {
+        "column": "raw_json",
+        "type": "JSON"
+      },
+      {
+        "column": "created_at",
+        "type": "TIMESTAMP"
+      }
+    ],
+    "total_rows": 0
+  }
+}

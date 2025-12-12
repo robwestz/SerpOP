@@ -1,0 +1,46 @@
+xml<idea-plugin>
+    <id>com.example.seo-analyst</id>
+    <name>SEO Analyst</name>
+    <vendor>Example Corp</vendor>
+    <version>1.0.0</version>
+    
+    <description><![CDATA[
+    SEO Analyst tool window for managing backlink data and recommendations.
+    Features:
+    - Import backlinks from Ahrefs and Semrush
+    - View priority coverage reports  
+    - Generate and view SEO recommendations
+    ]]></description>
+    
+    <depends>com.intellij.modules.platform</depends>
+    
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow 
+            id="SEO Analyst"
+            factoryClass="com.example.seoanalyst.SeoAnalystToolWindowFactory"
+            anchor="right"
+            icon="/icons/seo.png" />
+            
+        <applicationService 
+            serviceImplementation="com.example.seoanalyst.SeoAnalystSettings"/>
+    </extensions>
+</idea-plugin>
+=== RUN_GUIDE ===
+
+Initialize project: task setup then task init-db
+Test URL canonicalization: python ingest/url_canon.py "HTTP://Example.COM?utm_source=test"
+Import Ahrefs CSV: task import:ahrefs FILE=inputs/ahrefs.csv CUSTOMER=client1
+Import Semrush CSV: task import:semrush FILE=inputs/semrush.csv CUSTOMER=client1
+Normalize URLs: task normalize:urls
+Run TMS scoring: task algo:tms
+Run anchor policy: task algo:anchor
+Generate recommendations: task algo:recommendations
+Start API server: task api
+Run tests: task test
+View exports: Check outputs/ directory for JSON/CSV files
+Import GSC data: task import:gsc SITE=https://example.com DFROM=2024-01-01 DTO=2024-01-31
+Import PSI data: task import:psi URLS=inputs/urls.txt STRATEGY=mobile
+For JetBrains plugin: Build with Gradle and install in IDE
+RetryRHur kan jag ladda ner hela paketet med filer och mappar som du skapat? Skulle du bedöma detta som färdigt?Jag kan inte direkt skapa en nedladdningsbar fil, men jag kan hjälpa dig med instruktioner för att skapa hela strukturen:
+Skapa strukturen manuellt
+Här är ett bash-script som skapar alla filer och mappar:

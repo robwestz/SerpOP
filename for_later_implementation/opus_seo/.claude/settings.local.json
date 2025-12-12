@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlite3:*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(source .venv/Scripts/activate)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

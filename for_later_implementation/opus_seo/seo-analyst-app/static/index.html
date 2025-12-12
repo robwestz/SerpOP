@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Analyst - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: opacity 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .upload-form {
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 SEO Analyst</h1>
+            <p>Analysera backlinks, anchor text och Core Web Vitals</p>
+            <p><span class="status success">● System Online</span></p>
+        </div>
+
+        <div class="dashboard">
+            <!-- Swagger UI Card -->
+            <div class="card">
+                <h2>📖 API Dokumentation</h2>
+                <p>Interaktiv API-dokumentation med Swagger UI. Testa alla endpoints direkt i webbläsaren.</p>
+                <div class="quick-actions">
+                    <a href="/docs" target="_blank" class="btn">Öppna Swagger UI</a>
+                    <a href="/redoc" target="_blank" class="btn btn-secondary">ReDoc</a>
+                </div>
+            </div>
+
+            <!-- Upload Ahrefs Card -->
+            <div class="card">
+                <h2>📥 Ladda upp Ahrefs CSV</h2>
+                <p>Importera backlinks från Ahrefs CSV-export.</p>
+                <form class="upload-form" id="ahrefsForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Customer ID:</label>
+                        <input type="text" id="ahrefsCustomerId" value="demo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CSV-fil:</label>
+                        <input type="file" id="ahrefsFile" accept=".csv" required>
+                    </div>
+                    <button type="submit" class="btn">Ladda upp</button>
+                </form>
+                <div id="ahrefsResult" class="result"></div>
+            </div>
+
+            <!-- Generate Recommendations Card -->
+            <div class="card">
+                <h2>💡 Generera Rekommendationer</h2>
+                <p>Kör komplett SEO-analys och få actionable rekommendationer.</p>
+                <button class="btn" onclick="generateRecommendations()">Kör Analys</button>
+                <div id="recsResult" class="result"></div>
+            </div>
+
+            <!-- Anchor Policy Card -->
+            <div class="card">
+                <h2>🔗 Anchor Text Analys</h2>
+                <p>Analysera anchor text-distribution och identifiera policy-violations.</p>
+                <button class="btn" onclick="runAnchorPolicy()">Kör Analys</button>
+                <div id="anchorResult" class="result"></div>
+            </div>
+
+            <!-- Database Stats Card -->
+            <div class="card">
+                <h2>📊 Databas Status</h2>
+                <p>Nuvarande data i systemet:</p>
+                <div class="stats" id="dbStats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="backlinksCount">-</div>
+                        <div class="stat-label">Backlinks</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="domainsCount">-</div>
+                        <div class="stat-label">Referring Domains</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="loadStats()">Uppdatera</button>
+            </div>
+
+            <!-- Health Check Card -->
+            <div class="card">
+                <h2>💚 System Health</h2>
+                <p>Status för alla system-komponenter:</p>
+                <div id="healthStatus">
+                    <p>Laddar...</p>
+                </div>
+                <button class="btn btn-secondary" onclick="checkHealth()">Kontrollera</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-load stats on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            checkHealth();
+        });
+
+        // Load database statistics
+        async function loadStats() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+
+                // This is a placeholder - would need actual endpoints for these stats
+                document.getElementById('backlinksCount').textContent = 'N/A';
+                document.getElementById('domainsCount').textContent = 'N/A';
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Check system health
+        async function checkHealth() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+
+                const healthDiv = document.getElementById('healthStatus');
+                if (data.status === 'healthy') {
+                    healthDiv.innerHTML = `
+                        <span class="status success">✓ Healthy</span>
+                        <p style="margin-top:10px; font-size:0.9em;">
+                            Database: ${data.checks.database}<br>
+                            Tables: ${data.checks.tables_count}
+                        </p>
+                    `;
+                } else {
+                    healthDiv.innerHTML = `<span class="status error">✗ Unhealthy</span>`;
+                }
+            } catch (error) {
+                document.getElementById('healthStatus').innerHTML =
+                    '<span class="status error">✗ Connection Error</span>';
+            }
+        }
+
+        // Upload Ahrefs CSV
+        document.getElementById('ahrefsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('file', document.getElementById('ahrefsFile').files[0]);
+            formData.append('customer_id', document.getElementById('ahrefsCustomerId').value);
+
+            const resultDiv = document.getElementById('ahrefsResult');
+            resultDiv.textContent = 'Laddar upp...';
+            resultDiv.className = 'result info';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch('/upload/ahrefs/backlinks', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        ✓ Success!<br>
+                        Inserted: ${data.rows_inserted} rows<br>
+                        ${data.message}
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${data.detail || 'Upload failed'}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        });
+
+        // Generate Recommendations
+        async function generateRecommendations() {
+            const resultDiv = document.getElementById('recsResult');
+            resultDiv.textContent = 'Genererar rekommendationer...';
+            resultDiv.className = 'result info';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch('/algos/recommendations/run', {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        ✓ Genererade ${data.count} rekommendationer<br>
+                        <small>Se fullständig rapport i outputs/recommendations.json</small>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${data.detail || 'Failed'}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Run Anchor Policy Analysis
+        async function runAnchorPolicy() {
+            const resultDiv = document.getElementById('anchorResult');
+            resultDiv.textContent = 'Analyserar anchor text...';
+            resultDiv.className = 'result info';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch('/algos/anchor-policy/run', {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        ✓ Analyserade ${data.count} URLs<br>
+                        <small>${data.results.length > 0 ?
+                            `Violations funna för vissa URLs` :
+                            'Inga violations funna'}</small>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${data.detail || 'Failed'}`;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
+

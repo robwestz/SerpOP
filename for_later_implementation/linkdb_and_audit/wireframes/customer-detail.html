@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Detail - LinkDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">[LOGO: LinkDB]</div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li>[ICON] Dashboard</li>
+          <li class="active">[ICON] Customers</li>
+          <li>[ICON] Links</li>
+          <li>[ICON] Analysis</li>
+          <li>[ICON] Reports</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-title">Customer Details</div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications</button>
+          <button>[ICON] Theme</button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        
+        <!-- BACK BUTTON -->
+        <div style="margin-bottom: 16px;">
+          <button>[← Back to Customers]</button>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CUSTOMER HEADER -->
+        <!-- ============================================ -->
+        <div class="card mb-24">
+          <div class="flex-between">
+            <div>
+              <h1 style="font-size: 28px; margin-bottom: 8px;">Acme Corp</h1>
+              <div style="font-size: 16px; margin-bottom: 12px;">
+                [ICON] acme.com
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <span class="badge">Active</span>
+                <span style="font-size: 12px;">Customer since Jan 15, 2024</span>
+              </div>
+            </div>
+            <div>
+              <button>[BUTTON: Edit Customer]</button>
+              <button>[BUTTON: Add Link]</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TABS NAVIGATION -->
+        <!-- ============================================ -->
+        <div class="tabs">
+          <div class="tab active">
+            [ICON] Overview
+          </div>
+          <div class="tab">
+            [ICON] Links <span class="badge">1,245</span>
+          </div>
+          <div class="tab">
+            [ICON] Analytics
+          </div>
+          <div class="tab">
+            [ICON] Notes
+          </div>
+          <div class="tab">
+            [ICON] Activity
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB CONTENT: OVERVIEW (active) -->
+        <!-- ============================================ -->
+        <div class="tab-content active">
+          
+          <!-- KPI Cards -->
+          <div class="grid-4 mb-24">
+            
+            <div class="kpi-card">
+              <div class="kpi-label">Total Links</div>
+              <div class="kpi-value">1,245</div>
+              <div>[ICON] +15% vs last month</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Publishers</div>
+              <div class="kpi-value">156</div>
+              <div>[ICON] Unique domains</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Target URLs</div>
+              <div class="kpi-value">89</div>
+              <div>[ICON] Diversity score: 7.2/10</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Growth Rate</div>
+              <div class="kpi-value">15.3%</div>
+              <div>[ICON] Accelerating</div>
+            </div>
+
+          </div>
+
+          <!-- Recent Links -->
+          <div class="card mb-24">
+            <div class="card-header flex-between">
+              <span>Recent Links</span>
+              <button>[BUTTON: View All]</button>
+            </div>
+            <div class="card-content">
+              
+              <div style="border: 1px solid #000; padding: 12px; margin-bottom: 8px;">
+                <div style="font-weight: bold;">techcrunch.com</div>
+                <div>"innovative solution for modern businesses"</div>
+                <div style="font-size: 12px; margin-top: 4px;">Published: 2024-01-15</div>
+              </div>
+
+              <div style="border: 1px solid #000; padding: 12px; margin-bottom: 8px;">
+                <div style="font-weight: bold;">forbes.com</div>
+                <div>"leading provider in the industry"</div>
+                <div style="font-size: 12px; margin-top: 4px;">Published: 2024-01-14</div>
+              </div>
+
+              <div style="border: 1px solid #000; padding: 12px;">
+                <div style="font-weight: bold;">wired.com</div>
+                <div>"industry expert with proven track record"</div>
+                <div style="font-size: 12px; margin-top: 4px;">Published: 2024-01-13</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Date Range Stats -->
+          <div class="card">
+            <div class="card-header">Date Range</div>
+            <div class="card-content">
+              <div class="grid-2">
+                <div>
+                  <div style="font-size: 12px; margin-bottom: 4px;">First Link</div>
+                  <div style="font-weight: bold;">Jan 15, 2023</div>
+                </div>
+                <div>
+                  <div style="font-size: 12px; margin-bottom: 4px;">Latest Link</div>
+                  <div style="font-weight: bold;">Jan 15, 2024</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB CONTENT: LINKS -->
+        <!-- ============================================ -->
+        <div class="tab-content">
+          
+          <div class="flex-between mb-24">
+            <h3>Manage Links</h3>
+            <div class="flex gap-8">
+              <button>[ICON] Export</button>
+              <button>[ICON] Add Link</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="text-center" style="padding: 48px;">
+              <div style="font-weight: bold; font-size: 16px; margin-bottom: 8px;">
+                Link Management Coming Soon
+              </div>
+              <div style="margin-bottom: 16px;">
+                Full CRUD table with add, edit, delete, and bulk operations
+              </div>
+              <button>[BUTTON: Add First Link]</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB CONTENT: ANALYTICS -->
+        <!-- ============================================ -->
+        <div class="tab-content">
+          
+          <!-- Link Growth Chart -->
+          <div class="card mb-24">
+            <div class="card-header">Link Growth (Last 6 Months)</div>
+            <div class="card-content">
+              <div class="chart-placeholder">
+                [CHART: Line Chart]<br>
+                Monthly link acquisition trend
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Column Charts -->
+          <div class="grid-2 mb-24">
+            
+            <!-- Publisher Distribution -->
+            <div class="card">
+              <div class="card-header">Publisher Distribution</div>
+              <div class="card-content">
+                <div class="chart-placeholder" style="height: 250px;">
+                  [CHART: Pie Chart]<br>
+                  News Sites: 45%<br>
+                  Blogs: 30%<br>
+                  Forums: 15%<br>
+                  Social: 10%
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Anchor Texts -->
+            <div class="card">
+              <div class="card-header">Top Anchor Texts</div>
+              <div class="card-content">
+                
+                <div style="margin-bottom: 16px;">
+                  <div class="flex-between" style="margin-bottom: 4px;">
+                    <span style="font-size: 12px;">innovative solution</span>
+                    <span style="font-size: 12px;">45 (15.2%)</span>
+                  </div>
+                  <div style="width: 100%; height: 8px; border: 1px solid #000; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; width: 65%; height: 100%; background: #000;"></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                  <div class="flex-between" style="margin-bottom: 4px;">
+                    <span style="font-size: 12px;">leading provider</span>
+                    <span style="font-size: 12px;">38 (12.8%)</span>
+                  </div>
+                  <div style="width: 100%; height: 8px; border: 1px solid #000; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; width: 55%; height: 100%; background: #000;"></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                  <div class="flex-between" style="margin-bottom: 4px;">
+                    <span style="font-size: 12px;">industry expert</span>
+                    <span style="font-size: 12px;">32 (10.8%)</span>
+                  </div>
+                  <div style="width: 100%; height: 8px; border: 1px solid #000; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; width: 45%; height: 100%; background: #000;"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Domain Quality Metrics -->
+          <div class="card">
+            <div class="card-header">Domain Quality Metrics</div>
+            <div class="card-content">
+              <div class="grid-3">
+                
+                <div>
+                  <div style="font-size: 12px; margin-bottom: 8px;">Average DA</div>
+                  <div style="font-size: 28px; font-weight: bold; margin-bottom: 4px;">68 <span style="font-size: 14px;">+5</span></div>
+                  <div style="width: 100%; height: 8px; border: 1px solid #000; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; width: 68%; height: 100%; background: #000;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size: 12px; margin-bottom: 8px;">Average DR</div>
+                  <div style="font-size: 28px; font-weight: bold; margin-bottom: 4px;">72 <span style="font-size: 14px;">+3</span></div>
+                  <div style="width: 100%; height: 8px; border: 1px solid #000; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; width: 72%; height: 100%; background: #000;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size: 12px; margin-bottom: 8px;">Link Quality Score</div>
+                  <div style="font-size: 28px; font-weight: bold; margin-bottom: 4px;">8.5 <span style="font-size: 14px;">/10</span></div>
+                  <div style="width: 100%; height: 8px; border: 1px solid #000; position: relative;">
+                    <div style="position: absolute; left: 0; top: 0; width: 85%; height: 100%; background: #000;"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB CONTENT: NOTES -->
+        <!-- ============================================ -->
+        <div class="tab-content">
+          
+          <div class="flex-between mb-24">
+            <h3>Customer Notes</h3>
+            <button>[ICON] Add Note</button>
+          </div>
+
+          <div class="empty-state">
+            <div class="empty-state-title">[ICON] No Notes Yet</div>
+            <div class="empty-state-text">
+              Add notes to keep track of important information about this customer
+            </div>
+            <button>[BUTTON: Create First Note]</button>
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- TAB CONTENT: ACTIVITY -->
+        <!-- ============================================ -->
+        <div class="tab-content">
+          
+          <h3 style="margin-bottom: 16px;">Activity History</h3>
+          <p style="margin-bottom: 24px; font-size: 14px;">
+            All activities related to this customer
+          </p>
+
+          <div class="card">
+            <div class="card-content">
+              
+              <div class="timeline">
+                
+                <div class="timeline-item">
+                  <div class="timeline-date">2 hours ago • by John Doe</div>
+                  <div class="timeline-content">
+                    <div>[ICON: Green]</div>
+                    <div>New link added from techcrunch.com</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-date">1 day ago • by Jane Smith</div>
+                  <div class="timeline-content">
+                    <div>[ICON: Blue]</div>
+                    <div>Customer information updated</div>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-date">3 days ago • by Admin</div>
+                  <div class="timeline-content">
+                    <div>[ICON: Red]</div>
+                    <div>Link removed from spam-site.com</div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- API ENDPOINTS NEEDED -->
+  <!-- ============================================ -->
+  <!--
+    
+    1. Get Customer Detail:
+       GET /api/customers/:id
+       Returns: {
+         customer_id, brand, domain, canonical_root,
+         total_links, status, created_at, updated_at
+       }
+    
+    2. Get Customer Stats:
+       GET /api/customers/:id/stats
+       Returns: {
+         total_links, total_publishers, total_domains,
+         avg_quality, growth_rate, last_link_date,
+         date_range: { first_published, last_published }
+       }
+    
+    3. Get Recent Links for Customer:
+       GET /api/customers/:id/links/recent?limit=3
+       Returns: [ { link_id, publisher_domain, anchor_text, published_date } ]
+    
+    4. Get Link Growth Data:
+       GET /api/customers/:id/analytics/growth?months=6
+       Returns: { labels: [], data: [] }
+    
+    5. Get Publisher Distribution:
+       GET /api/customers/:id/analytics/publishers
+       Returns: { news: 45, blogs: 30, forums: 15, social: 10 }
+    
+    6. Get Top Anchors:
+       GET /api/customers/:id/analytics/anchors?limit=5
+       Returns: [ { text, count, percentage } ]
+    
+    7. Get Domain Quality Metrics:
+       GET /api/customers/:id/analytics/quality
+       Returns: { avg_da, avg_dr, quality_score }
+    
+    8. Get Customer Activity:
+       GET /api/customers/:id/activity?limit=10
+       Returns: [ { id, type, description, timestamp, user } ]
+    
+    9. Get Customer Notes:
+       GET /api/customers/:id/notes
+       Returns: [ { note_id, content, created_at, user } ]
+    
+    TAB SWITCHING:
+    
+    - Click tab → Show corresponding tab-content
+    - Load data for tab on demand (lazy loading)
+    - Each tab can have its own API calls
+    
+  -->
+
+</body>
+</html>

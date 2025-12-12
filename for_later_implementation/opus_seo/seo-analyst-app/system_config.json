@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "created_by": "setup_system",
+  "description": "Systemkonfig för SEO-Analyst setup",
+  "scripts": [
+    "verify_environment.py",
+    "auto_fixer.py",
+    "component_generator.py",
+    "pattern_enhancer.py",
+    "monitor_builder.py"
+  ],
+  "verified": {},
+  "generated": {},
+  "enhanced": {},
+  "last_run": null
+}

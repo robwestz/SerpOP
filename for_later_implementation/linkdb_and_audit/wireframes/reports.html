@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - LinkDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">[LOGO: LinkDB]</div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li>[ICON] Dashboard</li>
+          <li>[ICON] Customers</li>
+          <li>[ICON] Links</li>
+          <li>[ICON] Analysis</li>
+          <li class="active">[ICON] Reports</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-title">Reports</div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications</button>
+          <button>[ICON] Theme</button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <h1>Reports</h1>
+          <p>Generate and download custom SEO reports</p>
+          <div class="page-header-actions">
+            <button>[BUTTON: Generate Report]</button>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- REPORT GENERATOR -->
+        <!-- ============================================ -->
+        <div class="card mb-24">
+          <div class="card-header">Report Generator</div>
+          <div class="card-content">
+            
+            <div class="grid-2 mb-24">
+              
+              <!-- Left Column: Configuration -->
+              <div>
+                
+                <div class="form-group">
+                  <label class="form-label">Report Type</label>
+                  <select class="form-input">
+                    <option>Monthly Summary</option>
+                    <option>Customer Performance</option>
+                    <option>Link Quality Audit</option>
+                    <option>Competitor Analysis</option>
+                    <option>Custom Report</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Customer (optional)</label>
+                  <select class="form-input">
+                    <option>All Customers</option>
+                    <option>Acme Corp</option>
+                    <option>Tech Inc</option>
+                    <option>Global Solutions</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Date Range</label>
+                  <div class="flex gap-8">
+                    <input type="date" class="form-input" placeholder="From">
+                    <input type="date" class="form-input" placeholder="To">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Format</label>
+                  <div class="flex gap-8">
+                    <label>
+                      <input type="radio" name="format" checked> PDF
+                    </label>
+                    <label>
+                      <input type="radio" name="format"> Excel
+                    </label>
+                    <label>
+                      <input type="radio" name="format"> CSV
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Right Column: Options -->
+              <div>
+                
+                <div class="form-group">
+                  <label class="form-label">Include in Report</label>
+                  <div>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox" checked> Executive Summary
+                    </label>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox" checked> Link Growth Chart
+                    </label>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox" checked> Domain Quality Metrics
+                    </label>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox"> Anchor Text Analysis
+                    </label>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox"> Publisher Breakdown
+                    </label>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox"> Top Performers
+                    </label>
+                    <label style="display: block; margin-bottom: 8px;">
+                      <input type="checkbox"> Recommendations
+                    </label>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Generate Button -->
+            <div class="flex-between">
+              <div>
+                <small>Report will be generated and downloaded automatically</small>
+              </div>
+              <button>[BUTTON: Generate Report]</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- RECENT REPORTS -->
+        <!-- ============================================ -->
+        <div class="card">
+          <div class="card-header">Recent Reports</div>
+          <div class="card-content">
+            
+            <table>
+              <thead>
+                <tr>
+                  <th>Report Name</th>
+                  <th>Type</th>
+                  <th>Customer</th>
+                  <th>Generated</th>
+                  <th>Format</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr>
+                  <td>Monthly Summary - January 2024</td>
+                  <td>Monthly Summary</td>
+                  <td>All Customers</td>
+                  <td>2024-02-01</td>
+                  <td><span class="badge">PDF</span></td>
+                  <td>
+                    <button title="Download">[ICON: Download]</button>
+                    <button title="Delete">[ICON: Trash]</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Acme Corp Q4 2023</td>
+                  <td>Customer Performance</td>
+                  <td>Acme Corp</td>
+                  <td>2024-01-15</td>
+                  <td><span class="badge">Excel</span></td>
+                  <td>
+                    <button title="Download">[ICON: Download]</button>
+                    <button title="Delete">[ICON: Trash]</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Link Quality Audit 2023</td>
+                  <td>Link Quality Audit</td>
+                  <td>All Customers</td>
+                  <td>2024-01-01</td>
+                  <td><span class="badge">PDF</span></td>
+                  <td>
+                    <button title="Download">[ICON: Download]</button>
+                    <button title="Delete">[ICON: Trash]</button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+
+            <!-- Empty State (when no reports) -->
+            <div class="empty-state" style="display: none;">
+              <div class="empty-state-title">[ICON] No Reports Yet</div>
+              <div class="empty-state-text">
+                Generate your first report using the form above
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!--
+    API ENDPOINTS:
+    
+    1. Generate Report:
+       POST /api/reports/generate
+       Body: {
+         type: 'monthly' | 'customer' | 'quality' | 'competitor' | 'custom',
+         customer_id?: number,
+         date_from: string,
+         date_to: string,
+         format: 'pdf' | 'excel' | 'csv',
+         sections: string[] (e.g., ['summary', 'growth', 'quality'])
+       }
+       Returns: { report_id, download_url }
+    
+    2. Get Recent Reports:
+       GET /api/reports?limit=10
+       Returns: [
+         {
+           report_id, name, type, customer_id, customer_name,
+           generated_at, format, file_size, download_url
+         }
+       ]
+    
+    3. Download Report:
+       GET /api/reports/:id/download
+       Returns: File download
+    
+    4. Delete Report:
+       DELETE /api/reports/:id
+       Returns: { success: true }
+    
+    ACTIONS:
+    
+    - Select report type → Update form options
+    - Fill form → Validate
+    - Click Generate → Create report (async)
+    - Show progress → "Generating..."
+    - On complete → Auto-download + add to list
+    - Click Download (in list) → Download file
+    - Click Delete → Confirm → Remove from list
+  -->
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+yamlversion: '3'
+
+tasks:
+  setup:
+    desc: Setup project environment
+    cmds:
+      - uv venv
+      - uv pip install -r requirements.txt
+
+  init-db:
+    desc: Initialize database schema
+    cmds:
+      - uv run python -c "import duckdb; con=duckdb.connect('seo_analyst.db'); con.execute(open('data/schema.sql').read())"
+
+  api:
+    desc: Start the FastAPI server
+    cmds:
+      - uv run uvicorn app.api:app --reload --host 0.0.0.0 --port 8000
+
+  test:
+    desc: Run tests
+    cmds:
+      - uv run pytest tests/ -v
+
+  # Import tasks
+  import:ahrefs:
+    desc: Import Ahrefs backlinks CSV
+    cmds:
+      - uv run python -m ingest.adapters.ahrefs_backlinks --file {{.FILE}} --customer {{.CUSTOMER}}
+    vars:
+      FILE: '{{.FILE}}'
+      CUSTOMER: '{{.CUSTOMER}}'
+
+  import:semrush:
+    desc: Import Semrush backlinks CSV
+    cmds:
+      - uv run python -m ingest.adapters.semrush_backlinks --file {{.FILE}} --customer {{.CUSTOMER}}
+    vars:
+      FILE: '{{.FILE}}'
+      CUSTOMER: '{{.CUSTOMER}}'
+
+  import:gsc:
+    desc: Import Google Search Console data
+    cmds:
+      - uv run python -m ingest.adapters.gsc --site {{.SITE}} --date_from {{.DFROM}} --date_to {{.DTO}}
+    vars:
+      SITE: '{{.SITE}}'
+      DFROM: '{{.DFROM}}'
+      DTO: '{{.DTO}}'
+
+  import:psi:
+    desc: Import PageSpeed Insights data
+    cmds:
+      - uv run python -m ingest.adapters.pagespeed --urls {{.URLS}} --strategy {{.STRATEGY | default "mobile"}}'
+    vars:
+      URLS: '{{.URLS}}'
+      STRATEGY: '{{.STRATEGY}}'
+
+  import:cc:
+    desc: Import Common Crawl data
+    cmds:
+      - uv run python -m ingest.adapters.commoncrawl --domains {{.DOMAINS}}
+    vars:
+      DOMAINS: '{{.DOMAINS}}'
+
+  # Normalize tasks  
+  normalize:urls:
+    desc: Normalize all URLs in database
+    cmds:
+      - uv run python ingest/normalize.py
+
+  # Algorithm tasks
+  algo:recommendations:
+    desc: Run recommendation algorithm
+    cmds:
+      - uv run python -m algos.recommendations
+
+  algo:tms:
+    desc: Run TMS scoring algorithm
+    cmds:
+      - uv run python -m algos.tms_embeddings
+
+  algo:anchor:
+    desc: Run anchor policy analysis
+    cmds:
+      - uv run python -m algos.anchor_policy
+
+  # Utility tasks
+  clean:
+    desc: Clean generated files
+    cmds:
+      - rm -rf outputs/*.json outputs/*.csv
+
+  reset-db:
+    desc: Reset database (WARNING: deletes all data)
+    cmds:
+      - rm -f seo_analyst.db
+      - task: init-db

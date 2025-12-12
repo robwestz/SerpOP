@@ -1,0 +1,1120 @@
+openapi: 3.0.3
+info:
+  title: LinkDB API
+  description: |
+    SEO Link Analytics Dashboard API
+    
+    Complete API specification for LinkDB - a professional SEO backlink tracking and analytics platform.
+    
+    **Features:**
+    - Customer management (CRUD)
+    - Backlink tracking and analysis
+    - Analytics and reporting
+    - Dashboard statistics
+    
+    **Authentication:**
+    - JWT tokens (to be implemented)
+    - Session-based auth (alternative)
+    
+    **Base URL:** `http://localhost:3000/api` (development)
+    
+  version: 1.0.0
+  contact:
+    name: LinkDB Support
+    email: support@linkdb.com
+
+servers:
+  - url: http://localhost:3000/api
+    description: Development server
+  - url: https://api.linkdb.com/v1
+    description: Production server
+
+tags:
+  - name: Auth
+    description: Authentication endpoints
+  - name: Customers
+    description: Customer management
+  - name: Links
+    description: Backlink management
+  - name: Dashboard
+    description: Dashboard statistics
+  - name: Analytics
+    description: Advanced analytics
+  - name: Reports
+    description: Report generation
+
+# ============================================
+# REUSABLE COMPONENTS
+# ============================================
+
+components:
+  schemas:
+    # ============================================
+    # CORE MODELS
+    # ============================================
+    
+    User:
+      type: object
+      properties:
+        user_id:
+          type: integer
+          example: 1
+        email:
+          type: string
+          format: email
+          example: john@example.com
+        name:
+          type: string
+          example: John Doe
+        avatar_url:
+          type: string
+          nullable: true
+          example: https://example.com/avatar.jpg
+        role:
+          type: string
+          enum: [admin, user]
+          example: admin
+        created_at:
+          type: string
+          format: date-time
+          example: 2024-01-01T10:00:00Z
+    
+    Customer:
+      type: object
+      required:
+        - brand
+        - domain
+      properties:
+        customer_id:
+          type: integer
+          readOnly: true
+          example: 1
+        brand:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: Acme Corp
+        domain:
+          type: string
+          pattern: '^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]?\\.([a-zA-Z]{2,}\\.?)+$'
+          example: acme.com
+        canonical_root:
+          type: string
+          format: uri
+          example: https://acme.com
+        status:
+          type: string
+          enum: [active, trial, inactive]
+          default: active
+          example: active
+        notes:
+          type: string
+          nullable: true
+          example: Focus on tech news sites
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          example: 2024-01-01T10:00:00Z
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          example: 2024-01-15T14:30:00Z
+        total_links:
+          type: integer
+          readOnly: true
+          description: Total number of links (from stats)
+          example: 1245
+    
+    Link:
+      type: object
+      required:
+        - publisher_domain
+        - target_url
+        - anchor_text
+        - published_date
+      properties:
+        link_id:
+          type: integer
+          readOnly: true
+          example: 1
+        customer_id:
+          type: integer
+          example: 1
+        publisher_domain:
+          type: string
+          pattern: '^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]?\\.([a-zA-Z]{2,}\\.?)+$'
+          example: techcrunch.com
+        target_url:
+          type: string
+          format: uri
+          example: https://acme.com/products/innovative-solution
+        anchor_text:
+          type: string
+          minLength: 3
+          example: innovative solution for modern businesses
+        published_date:
+          type: string
+          format: date
+          example: '2024-01-15'
+        link_type:
+          type: string
+          enum: [dofollow, nofollow, ugc, sponsored]
+          nullable: true
+          example: dofollow
+        link_status:
+          type: string
+          enum: [active, broken, removed]
+          default: active
+          example: active
+        domain_authority:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+          example: 92
+        domain_rating:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+          example: 91
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          example: 2024-01-15T10:00:00Z
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          example: 2024-01-15T10:00:00Z
+    
+    Report:
+      type: object
+      properties:
+        report_id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Monthly Summary - January 2024
+        report_type:
+          type: string
+          enum: [monthly, customer, quality, competitor, custom]
+          example: monthly
+        customer_id:
+          type: integer
+          nullable: true
+          example: 1
+        date_from:
+          type: string
+          format: date
+          example: '2024-01-01'
+        date_to:
+          type: string
+          format: date
+          example: '2024-01-31'
+        format:
+          type: string
+          enum: [pdf, excel, csv]
+          example: pdf
+        file_path:
+          type: string
+          nullable: true
+          example: /reports/monthly-2024-01.pdf
+        file_size:
+          type: integer
+          description: File size in bytes
+          example: 2048576
+        download_url:
+          type: string
+          format: uri
+          example: https://linkdb.com/reports/download/1
+        generated_at:
+          type: string
+          format: date-time
+          example: 2024-02-01T09:00:00Z
+    
+    # ============================================
+    # RESPONSE MODELS
+    # ============================================
+    
+    PaginatedCustomers:
+      type: object
+      properties:
+        customers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Customer'
+        total:
+          type: integer
+          example: 147
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        total_pages:
+          type: integer
+          example: 8
+    
+    PaginatedLinks:
+      type: object
+      properties:
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        total:
+          type: integer
+          example: 1245
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 50
+        total_pages:
+          type: integer
+          example: 25
+    
+    DashboardStats:
+      type: object
+      properties:
+        total_customers:
+          type: integer
+          example: 147
+        total_links:
+          type: integer
+          example: 1245
+        active_links:
+          type: integer
+          example: 1189
+        growth_rate:
+          type: number
+          format: float
+          example: 15.3
+        customer_growth_percent:
+          type: number
+          format: float
+          example: 12.0
+        link_growth_percent:
+          type: number
+          format: float
+          example: 8.0
+        active_rate_percent:
+          type: number
+          format: float
+          example: 95.5
+    
+    CustomerStats:
+      type: object
+      properties:
+        total_links:
+          type: integer
+          example: 1245
+        total_publishers:
+          type: integer
+          example: 156
+        total_target_urls:
+          type: integer
+          example: 89
+        avg_domain_authority:
+          type: number
+          format: float
+          example: 68.5
+        avg_domain_rating:
+          type: number
+          format: float
+          example: 72.3
+        quality_score:
+          type: number
+          format: float
+          example: 8.5
+        growth_rate:
+          type: number
+          format: float
+          example: 15.3
+        first_link_date:
+          type: string
+          format: date
+          example: '2023-01-15'
+        last_link_date:
+          type: string
+          format: date
+          example: '2024-01-15'
+    
+    # ============================================
+    # ERROR MODELS
+    # ============================================
+    
+    Error:
+      type: object
+      properties:
+        error:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: An error occurred
+        code:
+          type: string
+          example: ERROR_CODE
+        status:
+          type: integer
+          example: 400
+    
+    ValidationError:
+      type: object
+      properties:
+        error:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Validation failed
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        status:
+          type: integer
+          example: 400
+        fields:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            domain: Enter a valid domain (e.g., example.com)
+            published_date: Date cannot be in the future
+
+# ============================================
+# ENDPOINTS
+# ============================================
+
+paths:
+  # ============================================
+  # AUTH
+  # ============================================
+  
+  /auth/me:
+    get:
+      tags:
+        - Auth
+      summary: Get current user
+      description: Returns information about the currently authenticated user
+      responses:
+        '200':
+          description: Current user information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  
+  # ============================================
+  # CUSTOMERS
+  # ============================================
+  
+  /customers:
+    get:
+      tags:
+        - Customers
+      summary: List customers
+      description: Get paginated list of customers with optional filtering and sorting
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+          example: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+          example: 20
+        - name: search
+          in: query
+          description: Search in brand and domain
+          schema:
+            type: string
+          example: acme
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, trial, inactive]
+          example: active
+        - name: date_from
+          in: query
+          description: Filter by created_at >= date
+          schema:
+            type: string
+            format: date
+          example: '2024-01-01'
+        - name: date_to
+          in: query
+          description: Filter by created_at <= date
+          schema:
+            type: string
+            format: date
+          example: '2024-12-31'
+        - name: sort
+          in: query
+          description: Column to sort by
+          schema:
+            type: string
+            enum: [brand, domain, total_links, created_at, updated_at]
+            default: brand
+          example: brand
+        - name: order
+          in: query
+          description: Sort order
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: asc
+          example: asc
+      responses:
+        '200':
+          description: List of customers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCustomers'
+    
+    post:
+      tags:
+        - Customers
+      summary: Create customer
+      description: Create a new customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - brand
+                - domain
+              properties:
+                brand:
+                  type: string
+                  example: Acme Corp
+                domain:
+                  type: string
+                  example: acme.com
+                status:
+                  type: string
+                  enum: [active, trial, inactive]
+                  default: active
+                  example: active
+                notes:
+                  type: string
+                  example: Focus on tech news sites
+      responses:
+        '201':
+          description: Customer created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+  
+  /customers/{id}:
+    get:
+      tags:
+        - Customers
+      summary: Get customer
+      description: Get customer by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Customer details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Customer not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    
+    put:
+      tags:
+        - Customers
+      summary: Update customer
+      description: Update customer by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                brand:
+                  type: string
+                  example: Acme Corporation
+                domain:
+                  type: string
+                  example: acme.com
+                status:
+                  type: string
+                  enum: [active, trial, inactive]
+                  example: active
+                notes:
+                  type: string
+                  example: Updated notes
+      responses:
+        '200':
+          description: Customer updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '404':
+          description: Customer not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    
+    delete:
+      tags:
+        - Customers
+      summary: Delete customer
+      description: Delete customer by ID (also deletes all links via CASCADE)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Customer deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Customer deleted successfully
+        '404':
+          description: Customer not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  
+  /customers/bulk-delete:
+    post:
+      tags:
+        - Customers
+      summary: Bulk delete customers
+      description: Delete multiple customers by IDs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - customer_ids
+              properties:
+                customer_ids:
+                  type: array
+                  items:
+                    type: integer
+                  example: [1, 2, 3]
+      responses:
+        '200':
+          description: Customers deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  deleted_count:
+                    type: integer
+                    example: 3
+  
+  /customers/export:
+    get:
+      tags:
+        - Customers
+      summary: Export customers
+      description: Export customers to CSV
+      parameters:
+        - name: customer_ids
+          in: query
+          description: Comma-separated IDs (export selected only)
+          schema:
+            type: string
+          example: '1,2,3'
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [csv]
+            default: csv
+      responses:
+        '200':
+          description: CSV file download
+          content:
+            text/csv:
+              schema:
+                type: string
+  
+  /customers/{id}/stats:
+    get:
+      tags:
+        - Customers
+      summary: Get customer statistics
+      description: Get detailed statistics for a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          example: 1
+      responses:
+        '200':
+          description: Customer statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerStats'
+        '404':
+          description: Customer not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  
+  # ============================================
+  # LINKS
+  # ============================================
+  
+  /links:
+    get:
+      tags:
+        - Links
+      summary: List links
+      description: Get paginated list of links with optional filtering and sorting
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+        - name: search
+          in: query
+          description: Search in publisher_domain, target_url, anchor_text
+          schema:
+            type: string
+          example: techcrunch
+        - name: customer_id
+          in: query
+          schema:
+            type: integer
+          example: 1
+        - name: date_from
+          in: query
+          schema:
+            type: string
+            format: date
+          example: '2024-01-01'
+        - name: date_to
+          in: query
+          schema:
+            type: string
+            format: date
+          example: '2024-12-31'
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [published_date, publisher_domain, created_at]
+            default: published_date
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: List of links
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLinks'
+    
+    post:
+      tags:
+        - Links
+      summary: Create link
+      description: Create a new link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - publisher_domain
+                - target_url
+                - anchor_text
+                - published_date
+              properties:
+                customer_id:
+                  type: integer
+                  example: 1
+                publisher_domain:
+                  type: string
+                  example: techcrunch.com
+                target_url:
+                  type: string
+                  format: uri
+                  example: https://acme.com/products
+                anchor_text:
+                  type: string
+                  minLength: 3
+                  example: innovative solution
+                published_date:
+                  type: string
+                  format: date
+                  example: '2024-01-15'
+                domain_authority:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                  example: 92
+                domain_rating:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                  example: 91
+      responses:
+        '201':
+          description: Link created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Link'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              examples:
+                invalid_domain:
+                  value:
+                    error: true
+                    message: Validation failed
+                    code: VALIDATION_ERROR
+                    status: 400
+                    fields:
+                      publisher_domain: Enter a valid domain (e.g., example.com)
+                invalid_url:
+                  value:
+                    error: true
+                    message: Validation failed
+                    code: VALIDATION_ERROR
+                    status: 400
+                    fields:
+                      target_url: Enter a valid URL (include http:// or https://)
+                short_anchor:
+                  value:
+                    error: true
+                    message: Validation failed
+                    code: VALIDATION_ERROR
+                    status: 400
+                    fields:
+                      anchor_text: Anchor text must be at least 3 characters
+                future_date:
+                  value:
+                    error: true
+                    message: Validation failed
+                    code: VALIDATION_ERROR
+                    status: 400
+                    fields:
+                      published_date: Date cannot be in the future
+  
+  /links/{id}:
+    put:
+      tags:
+        - Links
+      summary: Update link
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                publisher_domain:
+                  type: string
+                target_url:
+                  type: string
+                anchor_text:
+                  type: string
+                published_date:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: Link updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Link'
+        '404':
+          description: Link not found
+    
+    delete:
+      tags:
+        - Links
+      summary: Delete link
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Link deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+  
+  /links/bulk-delete:
+    post:
+      tags:
+        - Links
+      summary: Bulk delete links
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - link_ids
+              properties:
+                link_ids:
+                  type: array
+                  items:
+                    type: integer
+                  example: [1, 2, 3]
+      responses:
+        '200':
+          description: Links deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  deleted_count:
+                    type: integer
+                    example: 3
+  
+  /links/export:
+    post:
+      tags:
+        - Links
+      summary: Export links
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                format:
+                  type: string
+                  enum: [csv]
+                  default: csv
+                link_ids:
+                  type: array
+                  items:
+                    type: integer
+                  description: Export only these IDs (optional)
+      responses:
+        '200':
+          description: CSV download
+          content:
+            text/csv:
+              schema:
+                type: string
+  
+  # ============================================
+  # DASHBOARD
+  # ============================================
+  
+  /dashboard/stats:
+    get:
+      tags:
+        - Dashboard
+      summary: Get dashboard statistics
+      responses:
+        '200':
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardStats'
+  
+  /dashboard/link-growth:
+    get:
+      tags:
+        - Dashboard
+      summary: Get link growth chart data
+      parameters:
+        - name: months
+          in: query
+          schema:
+            type: integer
+            default: 6
+      responses:
+        '200':
+          description: Chart data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  labels:
+                    type: array
+                    items:
+                      type: string
+                    example: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+                  data:
+                    type: array
+                    items:
+                      type: integer
+                    example: [85, 92, 108, 125, 142, 158]
+  
+  # ============================================
+  # REPORTS
+  # ============================================
+  
+  /reports/generate:
+    post:
+      tags:
+        - Reports
+      summary: Generate report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+                - date_from
+                - date_to
+                - format
+              properties:
+                type:
+                  type: string
+                  enum: [monthly, customer, quality, competitor, custom]
+                customer_id:
+                  type: integer
+                  nullable: true
+                date_from:
+                  type: string
+                  format: date
+                date_to:
+                  type: string
+                  format: date
+                format:
+                  type: string
+                  enum: [pdf, excel, csv]
+                sections:
+                  type: array
+                  items:
+                    type: string
+                  example: ['summary', 'growth', 'quality']
+      responses:
+        '201':
+          description: Report generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  report_id:
+                    type: integer
+                    example: 1
+                  download_url:
+                    type: string
+                    example: https://linkdb.com/reports/download/1

@@ -1,0 +1,49 @@
+SEO Analyst Master Setup Starting...
+
+[Component] Running Environment Check...
+OK: Python 3.14 OK
+OK: Found system_config.json
+OK: Environment verification passed
+OK: Environment Check completed
+
+[Component] Running Auto-Fix Issues...
+[dry-run] Fixes that would be applied: []
+OK: Auto-Fix Issues completed
+
+[Component] Running Generate Components...
+[dry-run] Would add endpoint /stats/overview to app/api.py
+[dry-run] Would add endpoint /bulk/process to app/api.py
+[dry-run] Generated components: [{'type': 'endpoint', 'name': 'get_stats_overview', 'path': '/stats/overview'}, {'type': 'endpoint', 'name': 'bulk_process', 'path': '/bulk/process'}]
+OK: Generate Components completed
+
+[Component] Running Enhance System...
+[dry-run] Would add rate-limiting middleware to app/api.py
+[dry-run] Would add parallel processing helper to algos\anchor_policy.py
+[dry-run] Would add parallel processing helper to algos\competitor_gap.py
+[dry-run] Would add parallel processing helper to algos\cwv_impact.py
+[dry-run] Would add parallel processing helper to algos\link_velocity.py
+[dry-run] Would add parallel processing helper to algos\recommendations.py
+[dry-run] Would add parallel processing helper to algos\tms_embeddings.py
+[dry-run] Would add data quality checker to ingest\adapters\ahrefs_backlinks.py
+[dry-run] Would add data quality checker to ingest\adapters\commoncrawl.py
+[dry-run] Would add data quality checker to ingest\adapters\gsc.py
+[dry-run] Would add data quality checker to ingest\adapters\majestic.py
+[dry-run] Would add data quality checker to ingest\adapters\moz.py
+[dry-run] Would add data quality checker to ingest\adapters\pagespeed.py
+[dry-run] Would add data quality checker to ingest\adapters\screaming_frog.py
+[dry-run] Would add data quality checker to ingest\adapters\semrush_backlinks.py
+[dry-run] Would create monitoring module: utils\monitoring.py
+[dry-run] Would create middleware: app\middleware.py
+[dry-run] Enhancements planned: [{'type': 'middleware', 'target': 'api.py', 'enhancement': 'rate_limiting'}, {'type': 'parallel_processing', 'target': 'algos\\anchor_policy.py', 'enhancement': 'process_parallel'}, {'type': 'parallel_processing', 'target': 'algos\\competitor_gap.py', 'enhancement': 'process_parallel'}, {'type': 'parallel_processing', 'target': 'algos\\cwv_impact.py', 'enhancement': 'process_parallel'}, {'type': 'parallel_processing', 'target': 'algos\\link_velocity.py', 'enhancement': 'process_parallel'}, {'type': 'parallel_processing', 'target': 'algos\\recommendations.py', 'enhancement': 'process_parallel'}, {'type': 'parallel_processing', 'target': 'algos\\tms_embeddings.py', 'enhancement': 'process_parallel'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\ahrefs_backlinks.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\commoncrawl.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\gsc.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\majestic.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\moz.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\pagespeed.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\screaming_frog.py', 'enhancement': 'quality_checker'}, {'type': 'data_quality', 'target': 'ingest\\adapters\\semrush_backlinks.py', 'enhancement': 'quality_checker'}, {'type': 'monitoring', 'target': 'utils/monitoring.py', 'enhancement': 'system_monitor'}, {'type': 'middleware', 'target': 'app/middleware.py', 'enhancement': 'request_tracing'}]
+OK: Enhance System completed
+
+[Component] Running Build Monitoring...
+[dry-run] Would create dashboard: monitoring\dashboard.py
+[dry-run] Would create health checks: monitoring\health.py
+[dry-run] Would create alerting module: monitoring\alerts.py
+[dry-run] Would create reporting module: monitoring\reports.py
+[dry-run] Would create CLI tools: cli.py
+[dry-run] Components planned: ['dashboard', 'health_checks', 'alerting', 'reporting', 'cli_tools']
+OK: Build Monitoring completed
+
+Setup Complete! Run: python app/api.py

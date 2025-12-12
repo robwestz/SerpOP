@@ -1,0 +1,73 @@
+```
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv
+
+# Database
+*.db
+*.db-journal
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Output files
+outputs/
+*.csv
+*.json
+
+# Credentials
+.env
+*credentials.json
+*token.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+htmlcov/
+.coverage
+.pytest_cache/
+=== COMPLETION_INSTRUCTIONS ===
+Budget nära gräns. Om du behöver slutföra:
+
+Docker setup (docker-compose.yml):
+
+yamlversion: '3.8'
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./:/app"]
+    environment: ["DB_PATH=/app/seo_analyst.db"]
+
+Saknade tester - skapa i tests/:
+
+
+test_semrush_adapter.py
+test_gsc_adapter.py
+test_api_endpoints.py
+
+
+Production config:
+
+
+Lägg till logging i alla moduler
+Environment variables för API nycklar
+Rate limiting för externa API:er
+Connection pooling för DuckDB
+
+
+Build JetBrains plugin:
+
+bashcd ide/
+gradle build
+Koden är 95% klar och körbar. Testa med: task setup && task init-db && task apiRetryRkan du skapa bash för att sätta upp filer och mappar i korrekt projektstruktur (obs tomma filer, koden flyttar jag över sen)Här är ett bash-script som skapar hela projektstrukturen med tomma filer:

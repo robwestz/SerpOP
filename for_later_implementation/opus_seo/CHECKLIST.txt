@@ -1,0 +1,131 @@
+╔════════════════════════════════════════════════════════════════╗
+║         SEO ANALYST - GUI TESTNING CHECKLIST                   ║
+║                                                                ║
+║  Status: KLAR - Alla system go! ✓                             ║
+╚════════════════════════════════════════════════════════════════╝
+
+□ STEG 1: Öppna IntelliJ
+  └─ File > Open
+  └─ Välj: C:\Users\robin\Downloads\opus_seo\seo-analyst-app
+  └─ Vänta på indexering
+
+□ STEG 2: Konfigurera Python SDK
+  └─ File > Project Structure > Project
+  └─ SDK: .venv\Scripts\python.exe
+  └─ Apply & OK
+
+□ STEG 3: Starta om IntelliJ
+  └─ File > Exit
+  └─ Starta om
+  └─ (Laddar MCP-konfigurationen)
+
+□ STEG 4: Testa Copilot Chat
+  └─ Ctrl+Shift+A > "Copilot Chat"
+  └─ Skriv: @seo-analyst get_recommendations
+  └─ Se resultat från MCP-servern
+
+□ STEG 5: Kör Tester
+  └─ Högerklicka på "tests/" mappen
+  └─ Run 'pytest in tests'
+  └─ Förväntat: 17 passed ✓
+
+╔════════════════════════════════════════════════════════════════╗
+║  SNABBTESTER (välj vad du vill testa)                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+□ TEST A: Python Console
+  Tools > Python Console
+  Kopiera:
+    import duckdb
+    con = duckdb.connect("seo_analyst.db")
+    print(con.execute("SELECT COUNT(*) FROM backlinks").fetchone())
+
+□ TEST B: Debug Breakpoint
+  1. Öppna: tests/test_anchor_policy.py
+  2. Klicka i marginalen på rad 58 (sätt breakpoint)
+  3. Högerklicka > Debug
+  4. Tryck F7/F8 för att stega
+
+□ TEST C: Database Browser
+  1. View > Tool Windows > Database
+  2. + > Data Source > DuckDB
+  3. Filen: seo_analyst.db
+  4. Test Connection
+  5. Kör query: SELECT * FROM backlinks LIMIT 10
+
+□ TEST D: API Swagger UI
+  Terminal (Alt+F12):
+    python app/api.py
+  Browser:
+    http://localhost:8000/docs
+
+□ TEST E: MCP Tools (via Copilot)
+  @seo-analyst query_backlinks för https://example.com/seo-guide
+  @seo-analyst analyze_anchor_policy för https://example.com/marketing-tips
+
+╔════════════════════════════════════════════════════════════════╗
+║  FILER ATT ÖPPNA FÖRST                                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+Dokumentation:
+  ☑ START_HERE.md              → Snabbstart
+  ☑ GUI_TESTING_GUIDE.md       → Detaljerad guide
+  ☑ SETUP_SUMMARY.md           → Vad som gjordes
+
+Test Dessa:
+  ☑ tests/test_anchor_policy.py
+  ☑ algos/anchor_policy.py
+  ☑ mcp_server.py
+
+Kör Dessa:
+  ☑ gui_test_setup.bat         → Setup-verifiering
+  ☑ generate_sample_data.py    → Mer testdata
+
+╔════════════════════════════════════════════════════════════════╗
+║  BACKUPS & ÅTERSTÄLLNING                                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+Backups finns i: C:\Users\robin\Downloads\opus_seo\backups\
+
+Återställ projekt:
+  1. Unzip backup_TIMESTAMP.zip
+  2. Ersätt seo-analyst-app/ mappen
+
+Återställ databas:
+  1. Ta bort seo_analyst.db
+  2. Kopiera seo_analyst.backup_TIMESTAMP.db
+  3. Byt namn till seo_analyst.db
+
+╔════════════════════════════════════════════════════════════════╗
+║  SYSTEM STATUS                                                 ║
+╚════════════════════════════════════════════════════════════════╝
+
+Python:      3.14          ✓
+Tests:       17/17         ✓
+Database:    Initialiserad ✓
+Sample Data: 150+ links    ✓
+MCP Server:  Konfigurerad  ✓
+Backups:     3 backups     ✓
+
+╔════════════════════════════════════════════════════════════════╗
+║  SUPPORT                                                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+Problem med MCP?
+  → Starta om IntelliJ
+  → Kontrollera: %LOCALAPPDATA%\github-copilot\intellij\mcp.json
+
+Problem med tester?
+  → Högerklicka seo-analyst-app > Mark Directory as > Sources Root
+
+Problem med imports?
+  → File > Project Structure > välj .venv\Scripts\python.exe
+
+Annat problem?
+  → Läs GUI_TESTING_GUIDE.md (troubleshooting-sektion)
+
+╔════════════════════════════════════════════════════════════════╗
+║  DU ÄR REDO!                                                   ║
+║  Öppna IntelliJ och börja testa                                ║
+╚════════════════════════════════════════════════════════════════╝
+

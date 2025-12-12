@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis - LinkDB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">[LOGO: LinkDB]</div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li>[ICON] Dashboard</li>
+          <li>[ICON] Customers</li>
+          <li>[ICON] Links</li>
+          <li class="active">[ICON] Analysis</li>
+          <li>[ICON] Reports</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-title">Analysis</div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications</button>
+          <button>[ICON] Theme</button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <h1>Advanced Analysis</h1>
+          <p>Deep dive into your link portfolio analytics</p>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- ANALYSIS FILTERS -->
+        <!-- ============================================ -->
+        <div class="card mb-24">
+          <div class="card-header">Analysis Filters</div>
+          <div class="card-content">
+            <div class="flex gap-8" style="flex-wrap: wrap;">
+              
+              <!-- Customer Filter -->
+              <div>
+                <label class="form-label">Customer</label>
+                <select style="min-width: 200px;">
+                  <option>All Customers</option>
+                  <option>Acme Corp</option>
+                  <option>Tech Inc</option>
+                  <option>Global Solutions</option>
+                </select>
+              </div>
+
+              <!-- Date Range -->
+              <div>
+                <label class="form-label">Date Range</label>
+                <button>[ICON] Last 6 Months</button>
+              </div>
+
+              <!-- Metric Type -->
+              <div>
+                <label class="form-label">Metric</label>
+                <select>
+                  <option>Link Growth</option>
+                  <option>Domain Quality</option>
+                  <option>Anchor Distribution</option>
+                  <option>Publisher Types</option>
+                </select>
+              </div>
+
+              <!-- Apply -->
+              <div style="display: flex; align-items: flex-end;">
+                <button>[BUTTON: Apply Filters]</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- OVERVIEW METRICS -->
+        <!-- ============================================ -->
+        <div class="grid-4 mb-24">
+          
+          <div class="kpi-card">
+            <div class="kpi-label">Total Links Analyzed</div>
+            <div class="kpi-value">1,245</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Unique Domains</div>
+            <div class="kpi-value">156</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Domain Authority</div>
+            <div class="kpi-value">68</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Quality Score</div>
+            <div class="kpi-value">8.5/10</div>
+          </div>
+
+        </div>
+
+        <!-- ============================================ -->
+        <!-- MAIN CHARTS -->
+        <!-- ============================================ -->
+
+        <!-- Temporal Patterns -->
+        <div class="card mb-24">
+          <div class="card-header">Temporal Patterns</div>
+          <div class="card-content">
+            <div class="chart-placeholder">
+              [CHART: Line Chart - Multi-line]<br>
+              Line 1: Total Links (blue)<br>
+              Line 2: New Domains (green)<br>
+              Line 3: Avg Quality (orange)<br>
+              X-axis: Months<br>
+              Y-axis: Count/Score
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Charts -->
+        <div class="grid-2 mb-24">
+          
+          <!-- Anchor Text Distribution -->
+          <div class="card">
+            <div class="card-header">Anchor Text Distribution</div>
+            <div class="card-content">
+              <div class="chart-placeholder" style="height: 300px;">
+                [CHART: Pie Chart]<br>
+                Branded: 35%<br>
+                Exact Match: 25%<br>
+                Partial Match: 20%<br>
+                Generic: 15%<br>
+                Other: 5%
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain Quality Distribution -->
+          <div class="card">
+            <div class="card-header">Domain Quality (DA Range)</div>
+            <div class="card-content">
+              <div class="chart-placeholder" style="height: 300px;">
+                [CHART: Bar Chart]<br>
+                80-100: 45 links<br>
+                60-79: 125 links<br>
+                40-59: 85 links<br>
+                20-39: 45 links<br>
+                0-19: 12 links
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Publisher Type Analysis -->
+        <div class="card mb-24">
+          <div class="card-header">Publisher Type Breakdown</div>
+          <div class="card-content">
+            <table>
+              <thead>
+                <tr>
+                  <th>Publisher Type</th>
+                  <th>Count</th>
+                  <th>Percentage</th>
+                  <th>Avg DA</th>
+                  <th>Avg DR</th>
+                  <th>Visual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>News Sites</td>
+                  <td>560</td>
+                  <td>45%</td>
+                  <td>75</td>
+                  <td>78</td>
+                  <td>
+                    <div style="width: 100%; height: 8px; border: 1px solid #000;">
+                      <div style="width: 45%; height: 100%; background: #000;"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Blogs</td>
+                  <td>374</td>
+                  <td>30%</td>
+                  <td>62</td>
+                  <td>65</td>
+                  <td>
+                    <div style="width: 100%; height: 8px; border: 1px solid #000;">
+                      <div style="width: 30%; height: 100%; background: #000;"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Forums</td>
+                  <td>187</td>
+                  <td>15%</td>
+                  <td>48</td>
+                  <td>52</td>
+                  <td>
+                    <div style="width: 100%; height: 8px; border: 1px solid #000;">
+                      <div style="width: 15%; height: 100%; background: #000;"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Social Media</td>
+                  <td>124</td>
+                  <td>10%</td>
+                  <td>85</td>
+                  <td>88</td>
+                  <td>
+                    <div style="width: 100%; height: 8px; border: 1px solid #000;">
+                      <div style="width: 10%; height: 100%; background: #000;"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Insights & Recommendations -->
+        <div class="card">
+          <div class="card-header">AI Insights & Recommendations</div>
+          <div class="card-content">
+            
+            <div style="border: 1px solid #000; padding: 12px; margin-bottom: 12px;">
+              <div style="font-weight: bold;">[✓] Positive Trend</div>
+              <div style="margin-top: 4px;">
+                Link growth rate is accelerating (+15% vs last period). Continue current strategy.
+              </div>
+            </div>
+
+            <div style="border: 1px solid #000; padding: 12px; margin-bottom: 12px;">
+              <div style="font-weight: bold;">[⚠] Attention Needed</div>
+              <div style="margin-top: 4px;">
+                Anchor text diversity is low (65% branded). Consider more varied anchor text strategy.
+              </div>
+            </div>
+
+            <div style="border: 1px solid #000; padding: 12px;">
+              <div style="font-weight: bold;">[ℹ] Insight</div>
+              <div style="margin-top: 4px;">
+                News sites provide highest average DA (75). Focus on acquiring more news site links.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!--
+    API ENDPOINTS:
+    
+    GET /api/analysis/overview?customer_id=&date_from=&date_to=
+    GET /api/analysis/temporal?customer_id=&months=6
+    GET /api/analysis/anchors?customer_id=
+    GET /api/analysis/domain-quality?customer_id=
+    GET /api/analysis/publishers?customer_id=
+    GET /api/analysis/insights?customer_id=
+  -->
+
+</body>
+</html>

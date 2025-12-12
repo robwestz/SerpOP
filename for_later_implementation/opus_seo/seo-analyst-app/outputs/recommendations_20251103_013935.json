@@ -1,0 +1,122 @@
+[
+  {
+    "type": "anchor_policy",
+    "severity": "medium",
+    "target_url": "https://example.com/seo-guide",
+    "action": "adjust_anchor_distribution",
+    "reason": "Brand anchors too low: 14.0% < 20.0%|Generic anchors too high: 54.0% > 25.0%|URL anchors too high: 20.0% > 15.0%",
+    "metrics": {
+      "exact_pct": 2.0,
+      "partial_pct": 10.0,
+      "brand_pct": 14.000000000000002,
+      "generic_pct": 54.0,
+      "url_pct": 20.0,
+      "total_links": 50
+    },
+    "suggested_anchors": [
+      "Example Official Site",
+      "Visit Example",
+      "Example - Industry Leader"
+    ],
+    "recommendations": [
+      "Increase brand anchors by 16 percentage points",
+      "Increase partial match anchors by 20 percentage points",
+      "Reduce generic anchors by 34 percentage points"
+    ],
+    "eta_weeks": 10,
+    "priority_score": 22
+  },
+  {
+    "type": "anchor_policy",
+    "severity": "medium",
+    "target_url": "https://example.com/marketing-tips",
+    "action": "adjust_anchor_distribution",
+    "reason": "Brand anchors too low: 6.0% < 20.0%|Generic anchors too high: 58.0% > 25.0%|URL anchors too high: 18.0% > 15.0%",
+    "metrics": {
+      "exact_pct": 6.0,
+      "partial_pct": 12.0,
+      "brand_pct": 6.0,
+      "generic_pct": 57.99999999999999,
+      "url_pct": 18.0,
+      "total_links": 50
+    },
+    "suggested_anchors": [
+      "Example Official Site",
+      "Visit Example",
+      "Example - Industry Leader"
+    ],
+    "recommendations": [
+      "Increase brand anchors by 24 percentage points",
+      "Increase partial match anchors by 18 percentage points",
+      "Reduce generic anchors by 38 percentage points"
+    ],
+    "eta_weeks": 10,
+    "priority_score": 22
+  },
+  {
+    "type": "anchor_policy",
+    "severity": "medium",
+    "target_url": "https://example.com/analytics",
+    "action": "adjust_anchor_distribution",
+    "reason": "Brand anchors too low: 16.0% < 20.0%|Generic anchors too high: 52.0% > 25.0%",
+    "metrics": {
+      "exact_pct": 4.0,
+      "partial_pct": 14.000000000000002,
+      "brand_pct": 16.0,
+      "generic_pct": 52.0,
+      "url_pct": 14.000000000000002,
+      "total_links": 50
+    },
+    "suggested_anchors": [
+      "Example Official Site",
+      "Visit Example",
+      "Example - Industry Leader"
+    ],
+    "recommendations": [
+      "Increase brand anchors by 14 percentage points",
+      "Increase partial match anchors by 16 percentage points",
+      "Reduce generic anchors by 32 percentage points"
+    ],
+    "eta_weeks": 10,
+    "priority_score": 22
+  },
+  {
+    "type": "tms",
+    "severity": "medium",
+    "target_url": "https://example.com/seo-guide",
+    "action": "improve_anchor_relevance",
+    "reason": "Low topical relevance score: 0.37",
+    "metrics": {
+      "avg_tms_score": 0.3732,
+      "total_links": 50
+    },
+    "eta_weeks": 6,
+    "priority_score": 21
+  },
+  {
+    "type": "tms",
+    "severity": "medium",
+    "target_url": "https://example.com/analytics",
+    "action": "improve_anchor_relevance",
+    "reason": "Low topical relevance score: 0.38",
+    "metrics": {
+      "avg_tms_score": 0.3824,
+      "total_links": 50
+    },
+    "eta_weeks": 6,
+    "priority_score": 21
+  },
+  {
+    "type": "tms",
+    "severity": "medium",
+    "target_url": "https://example.com/marketing-tips",
+    "action": "improve_anchor_relevance",
+    "reason": "Low topical relevance score: 0.39",
+    "metrics": {
+      "avg_tms_score": 0.3887,
+      "total_links": 50
+    },
+    "eta_weeks": 6,
+    "priority_score": 21
+  }
+]

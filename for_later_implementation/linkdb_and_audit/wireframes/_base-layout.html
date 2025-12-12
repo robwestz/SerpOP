@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkDB - Base Layout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- ============================================ -->
+    <!-- SIDEBAR - 256px wide -->
+    <!-- ============================================ -->
+    <aside class="sidebar">
+      
+      <!-- Logo -->
+      <div class="sidebar-logo">
+        [LOGO: LinkDB]
+      </div>
+
+      <!-- Navigation -->
+      <nav>
+        <ul class="sidebar-nav">
+          <li class="active">
+            [ICON] Dashboard
+          </li>
+          <li>
+            [ICON] Customers
+          </li>
+          <li>
+            [ICON] Links
+          </li>
+          <li>
+            [ICON] Analysis
+          </li>
+          <li>
+            [ICON] Reports
+          </li>
+          <li>
+            [ICON] Settings
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User Profile (bottom) -->
+      <div style="position: absolute; bottom: 16px; left: 16px; right: 16px; border: 1px solid #000; padding: 8px;">
+        [AVATAR] User Name<br>
+        <small>user@email.com</small>
+      </div>
+
+    </aside>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ============================================ -->
+    <main class="main-content">
+      
+      <!-- ============================================ -->
+      <!-- HEADER - Fixed at top -->
+      <!-- ============================================ -->
+      <header class="header">
+        <div class="header-title">
+          [PAGE TITLE]
+        </div>
+        <div class="header-actions">
+          <button>[ICON] Search</button>
+          <button>[ICON] Notifications</button>
+          <button>[ICON] Theme Toggle</button>
+          <button>[ICON] User Menu</button>
+        </div>
+      </header>
+
+      <!-- ============================================ -->
+      <!-- PAGE CONTENT - Scrollable -->
+      <!-- ============================================ -->
+      <div class="page-content">
+        
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <h1>[Page Title]</h1>
+          <p>[Page description or subtitle]</p>
+          <div class="page-header-actions">
+            <button>[BUTTON: Primary Action]</button>
+            <button>[BUTTON: Secondary Action]</button>
+          </div>
+        </div>
+
+        <!-- PAGE CONTENT GOES HERE -->
+        <div>
+          [REPLACE THIS WITH PAGE SPECIFIC CONTENT]
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- NOTES FOR BACKEND DEVELOPERS -->
+  <!-- ============================================ -->
+  <!--
+    
+    DATA NEEDED FOR BASE LAYOUT:
+    
+    1. Current User:
+       - GET /api/auth/me
+       - Returns: { id, name, email, avatar_url, role }
+    
+    2. Notifications Count:
+       - GET /api/notifications/unread-count
+       - Returns: { count: number }
+    
+    3. Navigation:
+       - Static data (no API needed)
+       - Active item based on current URL
+    
+    ACTIONS:
+    
+    - Click nav item → Navigate to page
+    - Click search → Open search modal
+    - Click notifications → Open notifications panel
+    - Click theme → Toggle dark mode
+    - Click user → Open user menu dropdown
+    
+  -->
+
+</body>
+</html>
